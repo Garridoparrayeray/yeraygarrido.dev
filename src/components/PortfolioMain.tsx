@@ -19,6 +19,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import { useLanguage } from "../context/LanguageContext";
 import TearLink from "./TearLink";
+import PlusaCalendar from "./PlusaCalendar";
 import { IconGlyph, RichText } from "./IconGlyph";
 
 const ProjectModal = lazy(() => import("./ProjectModal"));
@@ -3501,6 +3502,8 @@ export default function PortfolioMain() {
                 </div>
               </div>
             </div>
+
+            <PlusaCalendar locale={language} />
           </div>
         </section>
       </main>

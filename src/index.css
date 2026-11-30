@@ -208,6 +208,75 @@ html {
   text-wrap: pretty;
 }
 
+/* Agenda de Plusa (widget externo, estilos .pcw sin capa): el #id gana y la adapta a la paleta del contacto */
+#plusa-calendar .pcw {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: left;
+  background: #111114;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+#plusa-calendar .pcw h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+#plusa-calendar .pcw p {
+  color: rgb(246 244 239 / 0.75);
+}
+#plusa-calendar .pcw-field > span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgb(246 244 239 / 0.75);
+}
+#plusa-calendar .pcw button,
+#plusa-calendar .pcw input,
+#plusa-calendar .pcw textarea {
+  border-radius: 0;
+  border-color: rgb(255 255 255 / 0.2);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+#plusa-calendar .pcw input,
+#plusa-calendar .pcw textarea {
+  background: #09090b;
+  min-height: 48px;
+}
+#plusa-calendar .pcw input:focus,
+#plusa-calendar .pcw textarea:focus {
+  border-color: #d6c7b2;
+  outline: none;
+}
+#plusa-calendar .pcw button:focus-visible {
+  outline: 2px solid #d6c7b2;
+  outline-offset: 2px;
+}
+#plusa-calendar .pcw button:disabled {
+  border-color: transparent;
+}
+#plusa-calendar .pcw-day.is-selected,
+#plusa-calendar .pcw-pill.is-selected,
+#plusa-calendar .pcw-submit {
+  background: #d6c7b2;
+  border-color: #d6c7b2;
+}
+#plusa-calendar .pcw-submit {
+  min-height: 52px;
+  padding: 0 2rem;
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  #plusa-calendar .pcw button:not(:disabled):hover {
+    border-color: #d6c7b2;
+  }
+}
+#plusa-calendar .pcw-status.is-error {
+  color: #f87171;
+}
+
 /* Full-width responsive GitHub Activity Calendar (preserves small legend squares) */
 .aw-gh-calendar .react-activity-calendar {
   width: 100% !important;
