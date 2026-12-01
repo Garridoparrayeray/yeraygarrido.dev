@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "prototipo/*": false
+    }
+  },
   "rewrites": [
     {
       "source": "/art-gallery",
