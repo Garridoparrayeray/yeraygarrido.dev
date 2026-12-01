@@ -207,9 +207,7 @@ const es = {
     privacidad: "Tu mensaje me llega directamente. Solo uso tu correo para responderte.",
   },
   uso: {
-    ruta: "/es/apps/",
     pendiente: ["visitantes en los últimos 30 días", "visitas en los últimos 30 días"],
-    ajustar: (texto: string) => texto.replace("en 30 días", "en los últimos 30 días"),
   },
   visor: {
     ampliada: "Imagen ampliada",
@@ -419,9 +417,7 @@ const eu: Textos = {
     privacidad: "Zure mezua zuzenean iristen zait. Zure posta erantzuteko bakarrik erabiltzen dut.",
   },
   uso: {
-    ruta: "/apps/",
     pendiente: ["bisitari azken 30 egunetan", "bisita azken 30 egunetan"],
-    ajustar: (texto: string) => texto,
   },
   visor: {
     ampliada: "Irudi handitua",
@@ -634,9 +630,7 @@ const en: Textos = {
     privacidad: "Your message comes straight to me. I only use your email to reply.",
   },
   uso: {
-    ruta: "/en/apps/",
     pendiente: ["visitors in the last 30 days", "visits in the last 30 days"],
-    ajustar: (texto: string) => texto,
   },
   visor: {
     ampliada: "Enlarged image",

@@ -16,10 +16,6 @@
     {
       "source": "/bide-api/:match*",
       "destination": "https://www.bideplus.eus/api/:match*"
-    },
-    {
-      "source": "/plusa-web/:match*",
-      "destination": "https://plusa.es/:match*"
     }
   ],
   "headers": [

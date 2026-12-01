@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { T } from "./textos";
+import { IDIOMA, T } from "./textos";
 import { C, rutaLegal } from "./casos/casos";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -209,26 +209,27 @@ export type Metrica = { valor: string; texto: string };
 
 const usoPlusa: Record<string, Promise<Metrica[]>> = {};
 
+const SEPARADOR_MILES = { es: ".", eu: ".", en: "," };
+
+const conMiles = (numero: number) => String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARADOR_MILES[IDIOMA]);
+
 const pedirUso = (app: string) => {
   if (!usoPlusa[app]) {
-    usoPlusa[app] = fetch(`/plusa-web${T.uso.ruta}${app}`)
+    usoPlusa[app] = fetch(`https://plusa.es/api/public/apps/${app}/uso`)
       .then((respuesta) => {
         if (!respuesta.ok) {
           throw new Error(String(respuesta.status));
         }
-        return respuesta.text();
+        return respuesta.json();
       })
-      .then((html) => {
-        const documento = new DOMParser().parseFromString(html, "text/html");
-        const lista: Metrica[] = [];
-        documento.querySelectorAll(".app-fact").forEach((dato) => {
-          const texto = (dato.querySelector("dt")?.textContent || "").trim();
-          const valor = (dato.querySelector("dd")?.textContent || "").trim();
-          if (valor && texto.includes("30")) {
-            lista.push({ valor, texto: T.uso.ajustar(texto) });
-          }
-        });
-        return lista;
+      .then((datos: { visitors: number | null; visits: number | null }) => {
+        if (datos.visitors === null || datos.visits === null) {
+          return [] as Metrica[];
+        }
+        return [
+          { valor: conMiles(datos.visitors), texto: T.uso.pendiente[0] },
+          { valor: conMiles(datos.visits), texto: T.uso.pendiente[1] },
+        ];
       })
       .catch(() => [] as Metrica[]);
   }

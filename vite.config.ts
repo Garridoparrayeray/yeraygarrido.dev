@@ -101,11 +101,6 @@ export default defineConfig(() => {
           changeOrigin: true,
           rewrite: (ruta: string) => ruta.replace(/^\/bide-api/, '/api'),
         },
-        '/plusa-web': {
-          target: 'https://plusa.es',
-          changeOrigin: true,
-          rewrite: (ruta: string) => ruta.replace(/^\/plusa-web/, ''),
-        },
       },
     },
   };
