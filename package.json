@@ -7,29 +7,24 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "sync": "node scripts/sync-content.mjs",
     "prebuild": "node scripts/sync-content.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@microsoft/clarity": "^1.0.2",
     "@vercel/analytics": "^1.6.1",
     "@vercel/speed-insights": "^1.3.1",
     "gsap": "^3.14.2",
     "lenis": "^1.3.17",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-github-calendar": "^5.0.5"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.14",
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.4",
-    "tailwindcss": "^4.1.14",
     "terser": "^5.46.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.0",
-    "vite-plugin-css-injected-by-js": "^4.0.1"
+    "vite": "^6.2.0"
   }
 }

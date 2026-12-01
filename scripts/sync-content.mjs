@@ -518,6 +518,41 @@ ${cardsHtml}
 `;
 }
 
+const PAGINAS_WEB = [
+  { ruta: "", prioridad: "1.0", frecuencia: "weekly" },
+  { ruta: "proyectos/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "bideplus/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "gasolinera-plus/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "galdutakoak/", prioridad: "0.7", frecuencia: "monthly" },
+];
+
+const IDIOMAS_WEB = ["es", "eu", "en"];
+
+function direccionWeb(idioma, ruta) {
+  if (idioma === "es") {
+    return `${SITE_URL}/${ruta}`;
+  }
+  return `${SITE_URL}/${idioma}/${ruta}`;
+}
+
+function renderPaginasWeb(todayIso) {
+  return PAGINAS_WEB.flatMap((pagina) =>
+    IDIOMAS_WEB.map((idioma) => {
+      const alternas = [
+        ...IDIOMAS_WEB.map((otro) => `    <xhtml:link rel="alternate" hreflang="${otro}" href="${direccionWeb(otro, pagina.ruta)}" />`),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${direccionWeb("es", pagina.ruta)}" />`,
+      ].join(String.fromCharCode(10));
+      return `  <url>
+    <loc>${direccionWeb(idioma, pagina.ruta)}</loc>
+${alternas}
+    <lastmod>${todayIso}</lastmod>
+    <changefreq>${pagina.frecuencia}</changefreq>
+    <priority>${pagina.prioridad}</priority>
+  </url>`;
+    })
+  ).join(String.fromCharCode(10, 10));
+}
+
 function renderSitemapXml(papers, todayIso) {
   const paperPageUrls = papers
     .map(
@@ -544,14 +579,9 @@ function renderSitemapXml(papers, todayIso) {
   }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <url>
-    <loc>${SITE_URL}/</loc>
-    <lastmod>${todayIso}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+${renderPaginasWeb(todayIso)}
 
   <!-- Academic Publications Archive & Google Scholar Landing Pages -->
   <url>

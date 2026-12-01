@@ -1,0 +1,41 @@
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import Caso from "./Caso";
+import Proyectos from "./Proyectos";
+import Legal from "./Legal";
+import { IDIOMA } from "../textos";
+import { C, claveDeRuta, esRutaLegal, esRutaProyectos } from "./casos";
+import "../trayecto.css";
+import "./caso.css";
+
+const ruta = window.location.pathname;
+const clave = claveDeRuta(ruta);
+const DATOS = { bideplus: C.bideplus, "gasolinera-plus": C.gasolinera, galdutakoak: C.galdutakoak }[clave];
+let titulo = DATOS.titulo;
+let resumen = DATOS.descripcion;
+let pagina = <Caso clave={clave} />;
+if (esRutaProyectos(ruta)) {
+  titulo = C.proyectos.titulo;
+  resumen = C.proyectos.descripcion;
+  pagina = <Proyectos />;
+}
+if (esRutaLegal(ruta)) {
+  titulo = C.legal.titulo;
+  resumen = C.legal.descripcion;
+  pagina = <Legal />;
+}
+
+document.documentElement.lang = IDIOMA;
+document.title = `${titulo} · Yeray Garrido`;
+const descripcion = document.querySelector('meta[name="description"]');
+if (descripcion) {
+  descripcion.setAttribute("content", resumen);
+}
+
+const contenedor = document.getElementById("caso") as HTMLElement;
+const arbol = <StrictMode>{pagina}</StrictMode>;
+if (contenedor.firstElementChild) {
+  hydrateRoot(contenedor, arbol);
+} else {
+  createRoot(contenedor).render(arbol);
+}

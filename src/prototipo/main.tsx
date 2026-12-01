@@ -1,10 +1,19 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import Trayecto from "./Trayecto";
+import { IDIOMA } from "./textos";
 import "./trayecto.css";
 
-createRoot(document.getElementById("trayecto") as HTMLElement).render(
+document.documentElement.lang = IDIOMA;
+
+const contenedor = document.getElementById("trayecto") as HTMLElement;
+const arbol = (
   <StrictMode>
     <Trayecto />
   </StrictMode>
 );
+if (contenedor.firstElementChild) {
+  hydrateRoot(contenedor, arbol);
+} else {
+  createRoot(contenedor).render(arbol);
+}
