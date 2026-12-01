@@ -8,6 +8,8 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { RUTA_IDEAS } from "./rutaIdeas";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin);
+// Los estados iniciales se escriben al momento: si quedan pendientes, un refresh de ScrollTrigger los deshace.
+gsap.defaults({ lazy: false });
 
 const INICIOS = [
   { anio: "2021", donde: "Fundación EDE", que: "Certificado de Profesionalidad en desarrollo web, en Bilbao: 590 horas y un 9 de media." },
@@ -16,8 +18,6 @@ const INICIOS = [
   { anio: "2024", donde: "CIFP Zornotza", que: "Grado superior de desarrollo de aplicaciones web en FP dual intensiva, hasta 2027. Sigo aquí, terminando el ciclo." },
   { anio: "2025", donde: "Glocalium", que: "Prácticas en Bilbao: dos plugins PHP desde cero, despliegues y auditorías de seguridad." },
 ];
-
-const PUEBLOS = ["Gernika-Lumo", "Kortezubi", "Gautegiz Arteaga", "Ibarrangelu", "Elantxobe"];
 
 const PASOS = [
   {
@@ -90,7 +90,7 @@ const ORDEN_ETIQUETAS: Record<string, number[][]> = {
 
 const MENU = [
   { destino: "#parada-1", texto: "Trayecto" },
-  { destino: "#parada-4", texto: "Productos" },
+  { destino: "#parada-3", texto: "Productos" },
   { destino: "#siguientes", texto: "Clientes" },
   { destino: "#siguientes", texto: "Investigación" },
   { destino: "#siguientes", texto: "Contacto" },
@@ -162,8 +162,9 @@ export default function Trayecto() {
     const onda = el.querySelector(".tr-onda") as SVGCircleElement;
     const fondo = el.querySelector(".tr-fondo") as HTMLElement;
 
-    const ancho = window.innerWidth;
-    const alto = window.innerHeight;
+    // La caja real de la portada (sin la barra de scroll): el SVG y las etiquetas comparten coordenadas.
+    const ancho = portada.clientWidth;
+    const alto = portada.clientHeight;
     const viaX = parseFloat(getComputedStyle(el).getPropertyValue("--via-x"));
     const centrado = new URLSearchParams(window.location.search).get("portada") === "centro";
     if (centrado) {
@@ -212,6 +213,11 @@ export default function Trayecto() {
       fantasma.setAttribute("d", trazo);
       morfo.setAttribute("d", trazo);
       largoRuta = ruta.getTotalLength();
+      gsap.utils.toArray<SVGCircleElement>("[data-marca]", el).forEach((marca) => {
+        const sitio = ruta.getPointAtLength(largoRuta * RUTA_IDEAS.paradas[marca.dataset.marca as keyof typeof RUTA_IDEAS.paradas].t);
+        marca.setAttribute("cx", String(sitio.x));
+        marca.setAttribute("cy", String(sitio.y));
+      });
       const muestras: { x: number; y: number }[] = [];
       for (let k = 0; k <= 500; k += 1) {
         const m = ruta.getPointAtLength((largoRuta * k) / 500);
@@ -227,6 +233,11 @@ export default function Trayecto() {
         const [px, py] = situar(parada.x, parada.y);
         const w = etiqueta.offsetWidth;
         const h = etiqueta.offsetHeight;
+        const altoTitulo = (etiqueta.querySelector("strong") as HTMLElement).offsetHeight;
+        let hueco = 16;
+        if (clave === "elantxobe") {
+          hueco = 28;
+        }
         let mejor = { x: px, y: py, sx: 0, caja: { l: px, t: py, r: px + w, b: py + h } };
         let mejorCoste = Number.POSITIVE_INFINITY;
         const opciones: number[][] = [];
@@ -238,17 +249,18 @@ export default function Trayecto() {
         opciones.forEach(([sx, sy, distancia], orden) => {
           let x = px - w / 2;
           if (sx < 0) {
-            x = px - w - 16 * distancia;
+            x = px - w - hueco * distancia;
           }
           if (sx > 0) {
-            x = px + 16 * distancia;
+            x = px + hueco * distancia;
           }
-          let y = py - h / 2;
+          // A un lado, el nombre queda a la altura del punto y la frase debajo.
+          let y = py - altoTitulo / 2;
           if (sy < 0) {
-            y = py - h - 14 * distancia;
+            y = py - h - (hueco - 2) * distancia;
           }
           if (sy > 0) {
-            y = py + 14 * distancia;
+            y = py + (hueco - 2) * distancia;
           }
           const caja = { l: x - 6, t: y - 6, r: x + w + 6, b: y + h + 6 };
           let coste = orden * 0.01;
@@ -318,6 +330,8 @@ export default function Trayecto() {
     const saltarEntrada = () => {
       if (entradaActiva && entradaActiva.progress() < 1) {
         entradaActiva.progress(1);
+        // Saltar la intro no da un golpe: portada y cabecera entran con un fundido corto.
+        gsap.fromTo([portada, el.querySelector(".tr-cab")], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "power1.out" });
       }
     };
 
@@ -398,12 +412,59 @@ export default function Trayecto() {
       gsap.ticker.lagSmoothing(0);
     }
 
+    // Botones y menú: viaje animado hasta su parada.
+    const alPulsarEnlace = (evento: MouseEvent) => {
+      const enlace = (evento.target as Element).closest('a[href^="#"]');
+      if (!enlace) {
+        return;
+      }
+      const destino = el.querySelector(enlace.getAttribute("href") as string) as HTMLElement | null;
+      if (!destino) {
+        return;
+      }
+      evento.preventDefault();
+      saltarEntrada();
+      document.body.style.overflow = "";
+      if (lenis) {
+        lenis.scrollTo(destino, { duration: 1.8 });
+        return;
+      }
+      let comportamiento: ScrollBehavior = "auto";
+      if (conMovimiento) {
+        comportamiento = "smooth";
+      }
+      destino.scrollIntoView({ behavior: comportamiento });
+    };
+    el.addEventListener("click", alPulsarEnlace);
+
+    // Al recargar se vuelve al mismo sitio del trayecto.
+    const guardarPosicion = () => {
+      try {
+        sessionStorage.setItem("trayecto-y", String(Math.round(window.scrollY)));
+      } catch {
+        // Sin almacenamiento: al recargar se empieza arriba.
+      }
+    };
+    window.addEventListener("pagehide", guardarPosicion);
+    const posicionGuardada = () => {
+      const navegacion = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (!navegacion || (navegacion.type !== "reload" && navegacion.type !== "back_forward")) {
+        return 0;
+      }
+      try {
+        return Number(sessionStorage.getItem("trayecto-y")) || 0;
+      } catch {
+        return 0;
+      }
+    };
+
     document.fonts.ready.then(() => {
       if (cancelado) {
         return;
       }
       colocarRuta();
       pintarViaje();
+      const volverA = posicionGuardada();
       ctx.add(() => {
         ScrollTrigger.create({ start: 0, end: "max", onUpdate: pintar });
 
@@ -435,10 +496,23 @@ export default function Trayecto() {
           autoAlpha: 0,
         });
 
+        // El punto del logo aterriza en Getxo o, al recargar a mitad de página, en el punto que toque ahí.
+        const destinoVuelo = () => {
+          if (volverA === 0) {
+            return { x: enGetxo.x, y: enGetxo.y };
+          }
+          let visible: Element = bola;
+          if (punto.style.opacity === "1") {
+            visible = punto;
+          }
+          const caja = visible.getBoundingClientRect();
+          return { x: caja.left + caja.width / 2, y: caja.top + caja.height / 2 };
+        };
+
         const entrada = gsap.timeline({ defaults: { ease: "power3.out" } });
         entradaActiva = entrada;
         entrada.set(logoCabecera, { autoAlpha: 0 }, 0);
-        entrada.set(bola, { visibility: "hidden" }, 0);
+        entrada.set([bola, punto], { visibility: "hidden" }, 0);
         entrada.set(".tr-cab .tr-menu, .tr-cab .tr-idiomas, .tr-cab-cv", { autoAlpha: 0 }, 0);
         entrada.from(logoEntrada, { autoAlpha: 0, scale: 0.94, transformOrigin: "50% 50%", duration: 0.6 }, 0);
         entrada.to(puntoEntrada, { morphSVG: cruz, duration: 0.3, ease: "power2.inOut" }, 0.6);
@@ -447,8 +521,8 @@ export default function Trayecto() {
         entrada.to(puntoEntrada, { morphSVG: circulo, duration: 0.25, ease: "power2.inOut" }, 1.3);
         entrada.set(vuelo, { autoAlpha: 1 }, 1.6);
         entrada.set(puntoEntrada, { autoAlpha: 0 }, 1.6);
-        entrada.to(vuelo, { x: enGetxo.x, duration: 0.9, ease: "power2.inOut" }, 1.6);
-        entrada.to(vuelo, { y: enGetxo.y, duration: 0.9, ease: "power2.in" }, 1.6);
+        entrada.to(vuelo, { x: () => destinoVuelo().x, duration: 0.9, ease: "power2.inOut" }, 1.6);
+        entrada.to(vuelo, { y: () => destinoVuelo().y, duration: 0.9, ease: "power2.in" }, 1.6);
         entrada.to(vuelo, { width: 18, height: 18, duration: 0.9, ease: "power2.inOut" }, 1.6);
         entrada.to(logoEntrada, {
           x: cajaCabecera.left - cajaLogo.left,
@@ -459,34 +533,53 @@ export default function Trayecto() {
           ease: "power3.inOut",
         }, 1.6);
         entrada.to(capaEntrada, { backgroundColor: "rgba(10, 10, 12, 0)", duration: 0.8, ease: "power2.out" }, 1.7);
-        entrada.from(fantasma, { opacity: 0, duration: 1.2 }, 1.8);
-        entrada.fromTo(
-          ".tr-nombre-visible",
-          { clipPath: "inset(-12% 100% -28% 0%)", x: -36 },
-          { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.15, stagger: 0.16, ease: "expo.out" },
-          2.4
-        );
-        entrada.from(".tr-antetitulo, .tr-lema, .tr-portada .tr-acciones", { autoAlpha: 0, y: 20, duration: 0.8, stagger: 0.1 }, 2.7);
         entrada.set(logoCabecera, { autoAlpha: 1 }, 2.5);
         entrada.set(capaEntrada, { autoAlpha: 0 }, 2.5);
         entrada.set(vuelo, { autoAlpha: 0 }, 2.5);
-        entrada.set(bola, { visibility: "visible" }, 2.5);
+        entrada.set([bola, punto], { visibility: "visible" }, 2.5);
         entrada.to(".tr-cab .tr-menu, .tr-cab .tr-idiomas, .tr-cab-cv", { autoAlpha: 1, duration: 0.6, stagger: 0.05 }, 2.4);
-        const salidaViaje = 2.5;
-        const duracionViaje = 3;
-        const momento = (t: number) => {
-          let u = 1 - Math.sqrt((1 - t) / 2);
-          if (t < 0.5) {
-            u = Math.sqrt(t / 2);
-          }
-          return salidaViaje + u * duracionViaje;
-        };
-        entrada.to(viaje, { p: tElantxobe, duration: duracionViaje, ease: "power2.inOut", onUpdate: pintarViaje }, salidaViaje);
-        gsap.utils.toArray<HTMLElement>("[data-etiqueta]", el).forEach((etiqueta) => {
-          const clave = etiqueta.dataset.etiqueta as keyof typeof RUTA_IDEAS.paradas;
-          entrada.from(etiqueta, { autoAlpha: 0, y: 10, duration: 0.6 }, momento(RUTA_IDEAS.paradas[clave].t));
-        });
-        entrada.fromTo(onda, { attr: { r: 9 }, opacity: 0.9 }, { attr: { r: 90 }, opacity: 0, duration: 1.6, ease: "power2.out" }, salidaViaje + duracionViaje);        window.addEventListener("wheel", saltarEntrada, { passive: true });
+
+        if (volverA > 0) {
+          // Recarga a mitad de página: la portada no se ve, así que la ruta queda ya hecha.
+          viaje.p = tElantxobe;
+          pintarViaje();
+        } else {
+          entrada.from(fantasma, { opacity: 0, duration: 1.2 }, 1.8);
+          entrada.fromTo(
+            ".tr-nombre-visible",
+            { clipPath: "inset(-12% 100% -28% 0%)", x: -36 },
+            { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.15, stagger: 0.16, ease: "expo.out" },
+            2.4
+          );
+          entrada.from(".tr-antetitulo, .tr-lema, .tr-portada .tr-acciones", { autoAlpha: 0, y: 20, duration: 0.8, stagger: 0.1 }, 2.7);
+          const salidaViaje = 2.5;
+          const duracionViaje = 4.2;
+          // Inversa de power2.inOut (cúbica): cada etiqueta sale cuando la bola pasa por su parada.
+          const momento = (t: number) => {
+            let u = 1 - Math.cbrt(2 * (1 - t)) / 2;
+            if (t < 0.5) {
+              u = Math.cbrt(t / 4);
+            }
+            return salidaViaje + u * duracionViaje;
+          };
+          entrada.to(viaje, { p: tElantxobe, duration: duracionViaje, ease: "power2.inOut", onUpdate: pintarViaje }, salidaViaje);
+          gsap.utils.toArray<HTMLElement>("[data-etiqueta]", el).forEach((etiqueta) => {
+            const clave = etiqueta.dataset.etiqueta as keyof typeof RUTA_IDEAS.paradas;
+            entrada.from(etiqueta, { autoAlpha: 0, y: 10, duration: 0.6 }, momento(RUTA_IDEAS.paradas[clave].t));
+          });
+          // Cada parada deja su punto blanco cuando la bola pasa por ella (Getxo, al aterrizar).
+          gsap.utils.toArray<SVGCircleElement>("[data-marca]", el).forEach((marca) => {
+            const clave = marca.dataset.marca as keyof typeof RUTA_IDEAS.paradas;
+            entrada.fromTo(
+              marca,
+              { autoAlpha: 0, scale: 0 },
+              { autoAlpha: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "back.out(2.5)" },
+              momento(RUTA_IDEAS.paradas[clave].t)
+            );
+          });
+          entrada.fromTo(onda, { attr: { r: 9 }, opacity: 0.9 }, { attr: { r: 90 }, opacity: 0, duration: 1.6, ease: "power2.out", immediateRender: false }, salidaViaje + duracionViaje);
+        }
+        window.addEventListener("wheel", saltarEntrada, { passive: true });
         window.addEventListener("touchstart", saltarEntrada, { passive: true });
         window.addEventListener("keydown", saltarEntrada);
         window.addEventListener("pointerdown", saltarEntrada);
@@ -497,7 +590,7 @@ export default function Trayecto() {
         });
         enderezar.fromTo(".tr-portada-texto", { x: 0, autoAlpha: 1 }, { x: -90, autoAlpha: 0, duration: 0.35, ease: "power2.in", immediateRender: false }, 0.02);
         enderezar.fromTo(".tr-mapa-textos", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, 0.02);
-        enderezar.fromTo(".tr-capa-fantasma", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 0.02);
+        enderezar.fromTo(".tr-capa-fantasma, .tr-marcas-mapa", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 0.02);
         enderezar.set(morfo, { opacity: 1 }, 0.2);
         enderezar.set(ruta, { opacity: 0 }, 0.2);
         enderezar.to(morfo, { morphSVG: { shape: recta, shapeIndex: 0 }, duration: 0.7, ease: "power3.inOut" }, 0.2);
@@ -519,36 +612,6 @@ export default function Trayecto() {
         });
         giroTl.fromTo(palabras.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.08, duration: 0.4, ease: "none" });
         giroTl.from(".tr-giro-nota", { autoAlpha: 0, y: 20, duration: 0.5 });
-
-        const escenaBus = el.querySelector(".tr-escena-bus") as HTMLElement;
-        const recorrido = escenaBus.querySelector(".tr-recorrido") as HTMLElement;
-        const minis = gsap.utils.toArray<HTMLElement>(".tr-mini", escenaBus);
-        gsap.set(".tr-bus", { xPercent: -50, yPercent: -50 });
-        gsap.set(".tr-respuesta", { yPercent: 110 });
-        const bus = gsap.timeline({
-          scrollTrigger: {
-            trigger: escenaBus,
-            start: "top top",
-            end: "+=170%",
-            pin: true,
-            scrub: 0.7,
-            invalidateOnRefresh: true,
-            onUpdate: (disparo) => {
-              minis.forEach((mini, i) => {
-                if (disparo.progress >= (i / (minis.length - 1)) * 0.8 - 0.001) {
-                  mini.classList.add("activa");
-                } else {
-                  mini.classList.remove("activa");
-                }
-              });
-            },
-          },
-        });
-        bus.to(".tr-bus", { x: () => recorrido.offsetWidth, ease: "none", duration: 0.8 }, 0);
-        bus.fromTo(".tr-recorrido-hecho", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 0.8 }, 0);
-        bus.to(".tr-pregunta", { yPercent: -110, duration: 0.1, ease: "power2.in" }, 0.72);
-        bus.to(".tr-respuesta", { yPercent: 0, duration: 0.12, ease: "power2.out" }, 0.8);
-        bus.to({}, { duration: 0.2 });
 
         const tour = el.querySelector(".tr-tour") as HTMLElement;
         const tarjeta = tour.querySelector(".tr-tarjeta") as HTMLElement;
@@ -657,6 +720,23 @@ export default function Trayecto() {
 
       ScrollTrigger.addEventListener("refresh", medir);
       ScrollTrigger.refresh();
+
+      // Recarga a mitad de página: bajo la capa de la intro, cada escena (y el punto) ya en su sitio.
+      if (volverA > 0) {
+        if (lenis) {
+          lenis.scrollTo(volverA, { immediate: true, force: true });
+        } else {
+          window.scrollTo(0, volverA);
+        }
+        ScrollTrigger.update();
+        ScrollTrigger.getAll().forEach((disparo) => {
+          const retraso = disparo.getTween();
+          if (retraso) {
+            retraso.progress(1);
+          }
+        });
+        pintar();
+      }
     });
 
     return () => {
@@ -665,6 +745,8 @@ export default function Trayecto() {
       window.removeEventListener("touchstart", saltarEntrada);
       window.removeEventListener("keydown", saltarEntrada);
       window.removeEventListener("pointerdown", saltarEntrada);
+      window.removeEventListener("pagehide", guardarPosicion);
+      el.removeEventListener("click", alPulsarEnlace);
       el.classList.remove("tr-centro");
       ScrollTrigger.removeEventListener("refresh", medir);
       ctx.revert();
@@ -699,7 +781,7 @@ export default function Trayecto() {
         </a>
         <nav className="tr-menu" aria-label="Secciones">
           <a href="#parada-1">Trayecto</a>
-          <a href="#parada-4">Productos</a>
+          <a href="#parada-3">Productos</a>
           <a href="#siguientes">Clientes</a>
           <a href="#siguientes">Investigación</a>
           <a href="#siguientes">Contacto</a>
@@ -768,6 +850,15 @@ export default function Trayecto() {
             </g>
             <path className="tr-ruta" />
             <path className="tr-ruta-morfo" />
+            <g className="tr-marcas-mapa">
+              {PUNTOS.map((punto) => {
+                let radio = 5;
+                if (punto.clave === "getxo") {
+                  radio = 7;
+                }
+                return <circle key={punto.clave} data-marca={punto.clave} r={radio} />;
+              })}
+            </g>
             <circle className="tr-onda" r="9" />
             <circle className="tr-bola" r="9" />
           </svg>
@@ -790,7 +881,7 @@ export default function Trayecto() {
               En este trayecto, de Getxo a Elantxobe, surgieron mis ideas y fue creciendo el programador que soy. <strong>Esta es la historia.</strong>
             </p>
             <div className="tr-acciones">
-              <a className="tr-boton tr-boton-claro" href="#parada-4">Ver productos digitales</a>
+              <a className="tr-boton tr-boton-claro" href="#parada-3">Ver productos digitales</a>
               <a className="tr-boton tr-boton-borde" href="#parada-1">Leer la historia</a>
             </div>
           </div>
@@ -824,47 +915,17 @@ export default function Trayecto() {
           </div>
         </section>
 
-        <section className="tr-capitulo" id="parada-3">
+        <section className="tr-capitulo tr-bide" id="parada-3">
           <div className="tr-cap-cab">
             <p className="tr-parada" data-ancla="si">
               Parada 3
               <span className="tr-marca-producto">Bizkaibus<span className="tr-mas">+</span></span>
-            </p>
-            <h2 className="tr-titulo">El bus que para en Elantxobe</h2>
-            <p className="tr-texto tr-aparece">
-              Todo arrancó con una queja en casa: con la app oficial de Bizkaibus costaba saber cuándo pasaba el siguiente autobús. Así nació Bizkaibus+, la primera versión: la respuesta en dos segundos.
-            </p>
-          </div>
-          <div className="tr-escena tr-escena-bus">
-            <div className="tr-frase">
-              <span className="tr-pregunta">¿Cuándo pasa el bus?</span>
-              <span className="tr-respuesta">En dos segundos lo sabes.</span>
-            </div>
-            <div className="tr-recorrido">
-              <div className="tr-recorrido-hecho" />
-              {PUEBLOS.map((pueblo, i) => {
-                let clase = "tr-mini";
-                if (i === PUEBLOS.length - 1) {
-                  clase = "tr-mini tr-mini-casa";
-                }
-                return (
-                  <div key={pueblo} className={clase} style={{ left: `${(i / (PUEBLOS.length - 1)) * 100}%` }}>
-                    <span>{pueblo}</span>
-                  </div>
-                );
-              })}
-              <div className="tr-bus">A3513</div>
-            </div>
-          </div>
-        </section>
-
-        <section className="tr-capitulo tr-bide" id="parada-4">
-          <div className="tr-cap-cab">
-            <p className="tr-parada" data-ancla="si">
-              Parada 4
               <span className="tr-marca-producto">Bideplus (Bide<span className="tr-mas">+</span>)</span>
             </p>
             <h2 className="tr-titulo">De Bizkaibus+ a Bide+</h2>
+            <p className="tr-texto tr-aparece">
+              Todo arrancó con una queja en casa: con la app oficial de Bizkaibus costaba saber cuándo pasaba el siguiente autobús. Así nació Bizkaibus+, la primera versión: la respuesta en dos segundos.
+            </p>
             <p className="tr-texto tr-aparece">
               Lo que funcionó con Bizkaibus+ lo llevé al metro, el tren, el tranvía y los autobuses de toda Euskadi, y después de Euskal Herria. Así nació Bide+ (Bideplus): dieciséis redes en una sola app, en cuatro idiomas, con horarios sin conexión y sin rastreadores.
             </p>
