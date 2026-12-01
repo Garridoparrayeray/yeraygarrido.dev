@@ -1,99 +1,36 @@
 <!doctype html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Critical Self-Hosted Production Fonts (Newsreader Condensed Display + Schibsted Grotesk + IBM Plex Mono) -->
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-var.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-var-italic.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-var.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-mono-400.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-mono-500.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-mono-600.woff2" crossorigin />
-
-  <!-- Critical Above-the-Fold LCP Image Preload with Responsive srcset -->
-  <link
-    rel="preload"
-    as="image"
-    type="image/webp"
-    href="/img/projects/bideplus_home_mobile-390w.webp?v=2026"
-    imagesrcset="/img/projects/bideplus_home_mobile-390w.webp?v=2026 390w, /img/projects/bideplus_home_mobile.webp?v=2026 780w"
-    imagesizes="165px"
-    fetchpriority="high"
-  />
-
-  <title>Yeray Garrido | Ingeniero de Software y Open Science</title>
-  <meta name="title" content="Yeray Garrido | Ingeniero de Software y Open Science" />
-  <meta name="description"
-    content="Yeray Garrido, ingeniero de software en Bilbao: creador de Bideplus (Bide+) y Gasolinera+, ingeniero en Horión e investigador con publicaciones en acceso abierto." />
+  <!--SEO:INICIO-->
+  <title>Yeray Garrido · Ingeniero de software y creador de productos digitales</title>
+  <meta name="description" content="Yeray Garrido, ingeniero de software en Bilbao: creador de Bideplus (Bide+) y Gasolinera+, ingeniero en Horión e investigador con publicaciones en acceso abierto." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://yeraygarrido.dev/" />
+  <!--SEO:FIN-->
   <meta name="author" content="Yeray Garrido" />
-
   <meta name="geo.region" content="ES-BI" />
   <meta name="geo.placename" content="Bilbao, Bizkaia" />
-  <meta name="geo.position" content="43.2630;-2.9350" />
-  <meta name="ICBM" content="43.2630, -2.9350" />
-
-  <link rel="canonical" href="https://yeraygarrido.dev/" />
-  <link rel="alternate" hreflang="es" href="https://yeraygarrido.dev/" />
-  <link rel="alternate" hreflang="x-default" href="https://yeraygarrido.dev/" />
-
-  <!-- Machine-Readable & GEO 2026 Discovery Links -->
   <link rel="alternate" type="text/plain" title="LLMs Context (GEO)" href="https://yeraygarrido.dev/llms.txt" />
   <link rel="alternate" type="application/json" title="Structured CV (JSON)" href="https://yeraygarrido.dev/cv.json" />
   <link rel="alternate" type="application/xml" title="Structured CV (XML)" href="https://yeraygarrido.dev/cv.xml" />
   <link rel="me" href="https://orcid.org/0009-0008-0459-0294" />
   <link rel="me" href="https://github.com/Garridoparrayeray" />
   <link rel="me" href="https://www.linkedin.com/in/yeray-garrido" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="profile" />
-  <meta property="profile:first_name" content="Yeray" />
-  <meta property="profile:last_name" content="Garrido" />
-  <meta property="profile:username" content="Garridoparrayeray" />
-  <meta property="og:url" content="https://yeraygarrido.dev/" />
-  <meta property="og:title" content="Yeray Garrido | Ingeniero de Software y Open Science" />
-  <meta property="og:description"
-    content="Ingeniero de Software en Bilbao. Creador de Bide+ (16 redes) y Gasolinera+ (España, Portugal y Francia), e investigador independiente con publicaciones en Zenodo." />
-  <meta property="og:image" content="https://yeraygarrido.dev/og-image.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Yeray Garrido — Ingeniero de Software" />
-  <meta property="og:site_name" content="Yeray Garrido" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:locale:alternate" content="eu_ES" />
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://yeraygarrido.dev/" />
-  <meta name="twitter:title" content="Yeray Garrido | Ingeniero de Software y Open Science" />
-  <meta name="twitter:description"
-    content="Ingeniero de Software en Bilbao. Creador de Bideplus (Bide+) y Gasolinera+ (gasolineraplus.app), backend PHP/Java/Python y publicaciones científicas en Zenodo." />
-  <meta name="twitter:image" content="https://yeraygarrido.dev/og-image.png" />
-  <meta name="twitter:image:alt" content="Yeray Garrido — Ingeniero de Software" />
-
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#09090B" />
-  <meta name="color-scheme" content="dark light" />
-
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
   <link rel="icon" type="image/png" sizes="192x192" href="/img/android-chrome-192x192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
   <link rel="manifest" href="/img/site.webmanifest" />
-
-  <link rel="preconnect" href="https://api.github.com" crossorigin />
-  <link rel="dns-prefetch" href="https://api.github.com" />
-  <link rel="dns-prefetch" href="https://github-contributions-api.jogruber.de" />
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-  <link rel="dns-prefetch" href="https://archive.yeraygarrido.dev" />
-
-  <!-- 2026 SEO & GEO Knowledge Graph (Schema.org JSON-LD) -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-var.woff2" crossorigin />
+  <style>
+    html { background-color: #0A0A0C; }
+    @view-transition { navigation: auto; }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -343,44 +280,8 @@
   }
   </script>
 </head>
-
 <body>
-  <div id="root"></div>
-
-  <noscript>
-    <main style="max-width:860px;margin:0 auto;padding:40px 24px;font-family:system-ui,sans-serif;background:#09090B;color:#F6F4EF;line-height:1.6;">
-      <h1>Yeray Garrido — Ingeniero de Software</h1>
-      <p>Bilbao, Bizkaia (España) · ORCID: <a href="https://orcid.org/0009-0008-0459-0294" style="color:#D6C7B2;">0009-0008-0459-0294</a> · Email: <a href="mailto:garridoparrayeraytx@gmail.com" style="color:#D6C7B2;">garridoparrayeraytx@gmail.com</a></p>
-      <p>Ingeniero de software. Construyo sistemas en tiempo real y productos propios con un coste de servidor mínimo: PHP 8, Java 21, C, SQLite/MySQL y React.</p>
-      <h2>Productos en producción</h2>
-      <ul>
-        <li><a href="https://www.bideplus.eus/" style="color:#D6C7B2;"><strong>Bideplus (Bide+)</strong></a>: horarios y tiempo real de 16 redes de transporte de Euskal Herria. Motor propio de predicción de llegadas: 64 % de aciertos a ±2 min frente al 39 % de la app oficial (555.744 predicciones emparejadas). Planificador de rutas «Cómo llegar» sobre 15 redes que calcula en el propio móvil (C compilado a WebAssembly): consulta mediana de 16 ms en iPhone y 65 ms en un Android de 2021, también sin conexión.</li>
-        <li><a href="https://gasolineraplus.app" style="color:#D6C7B2;"><strong>Gasolinera+</strong></a>: precios oficiales de carburantes de España, Portugal y Francia, actualizados varias veces al día, con rutas entre países e informe mensual. App en Google Play e instalable en iPhone. Código abierto.</li>
-      </ul>
-      <h2>Servicios y cómo trabajo</h2>
-      <ul>
-        <li>El cálculo, donde más barato sale: si algo puede correr en el dispositivo del usuario, no pago un servidor para hacerlo.</li>
-        <li>Medir antes de dar algo por bueno: cada mejora se compara con una línea base real (latencia, memoria o precisión).</li>
-        <li>Arquitectura sin grasa: código nativo y bases de datos bien indexadas antes que dependencias pesadas.</li>
-      </ul>
-      <h2>Experiencia</h2>
-      <ul>
-        <li><strong>Ingeniero de software en Horión</strong> (jun. 2026 – hoy): módulos completos para Horión Enterprise, un ERP multiempresa en PHP (buzón de salida con historial, adjuntos y reenvío, y enrutamiento propio).</li>
-        <li><strong>Proyecto para el Ayuntamiento de Bermeo</strong> (CIFP Zornotza, 2026): sistema de gestión de objetos perdidos en un sprint de 15 días, con aplicación de escritorio en Java, portal web, MariaDB y Docker.</li>
-      </ul>
-      <h2>Investigación abierta (Zenodo)</h2>
-      <ul>
-        <!-- AUTO-PAPERS-NOSCRIPT:START -->
-        <li><a href="/papers/journey-planning-on-device/" style="color:#D6C7B2;">Multi-criteria journey planning on the passenger&#x27;s device: design and validation for fifteen merged regional transit networks (12 pp.)</a> (DOI 10.5281/zenodo.24442212)</li>
-        <li><a href="/papers/paired-evaluation/" style="color:#D6C7B2;">Accuracy of open-data versus operator real-time bus arrival predictions: a paired evaluation of the Bide+ method in Biscay, Spain</a> (DOI 10.5281/zenodo.24286027)</li>
-        <li><a href="/papers/three-layer-method/" style="color:#D6C7B2;">Predicting bus arrivals when the feed reports positions but not delays: a reproducible three-layer method with an open reference implementation</a> (DOI 10.5281/zenodo.24286302)</li>
-        <li><a href="/papers/memoria-bide-eta/" style="color:#D6C7B2;">Predicción de llegadas de autobuses con posiciones en tiempo real y horarios interpolados (200 pp.)</a> (DOI 10.5281/zenodo.24041572)</li>
-        <!-- AUTO-PAPERS-NOSCRIPT:END -->
-      </ul>
-      <p>Archivo académico completo: <a href="/papers/" style="color:#D6C7B2;">yeraygarrido.dev/papers/</a> · API pública: <a href="/cv.json" style="color:#D6C7B2;">cv.json</a> · <a href="/cv.xml" style="color:#D6C7B2;">cv.xml</a> · <a href="/llms.txt" style="color:#D6C7B2;">llms.txt</a></p>
-    </main>
-  </noscript>
-  <script type="module" src="/src/main.tsx"></script>
+  <div id="trayecto"></div>
+  <script type="module" src="/src/prototipo/main.tsx"></script>
 </body>
-
 </html>

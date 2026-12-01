@@ -1,73 +1,3 @@
-/**
- * ==============================================================================
- * YERAY GARRIDO — STATIC PAGES DESIGN SYSTEM & STYLESHEET
- * ==============================================================================
- * Arquitectura Piramidal (Inverted Pyramid CSS - ITCSS):
- *
- *  [1] SETTINGS & VARIABLES  -> Tokens de diseño, colores, tipografías, bordes
- *  [2] GENERIC & RESET       -> Declaraciones @font-face, normalización y box-sizing
- *  [3] ELEMENTS & BASE       -> Estilos sobre etiquetas HTML puras (html, body, h1, p, a, code)
- *  [4] OBJECTS & LAYOUT      -> Estructuras y contenedores globales (.topbar, .wrap, footer)
- *  [5] COMPONENTS            -> Bloques de interfaz reutilizables (.brand, .btn, .card, .panel)
- *  [6] UTILITIES & OVERRIDES -> Clases de utilidad mínima (.ico)
- * ==============================================================================
- */
-
-
-/* ==============================================================================
-   [1] SETTINGS & VARIABLES
-   Tokens globales de color, superficies, bordes y tipografía editorial/técnica.
-   ============================================================================== */
-:root {
-  /* Paleta base y superficies oscuras */
-  --bg: #09090B;
-  --surface: #111114;
-  --surface-card: #141417;
-  --surface-hover: #1A1A20;
-
-  /* Colores de texto y contraste */
-  --ivory: #F6F4EF;
-  --ivory-muted: rgba(246, 244, 239, 0.72);
-  --ivory-faint: rgba(246, 244, 239, 0.45);
-
-  /* Acentos de marca y acabados */
-  --champagne: #D6C7B2;
-  --border: rgba(255, 255, 255, 0.14);
-  --border-focus: rgba(214, 199, 178, 0.45);
-
-  /* Tokens específicos para documentos/papel académico */
-  --paper-bg: #F6F4EF;
-  --paper-ink: #09090B;
-  --paper-accent: #7A6648;
-  --paper-border: rgba(9, 9, 11, 0.15);
-
-  /* Familias tipográficas autoalojadas */
-  --font-editorial: "Newsreader", Georgia, serif;
-  --font-sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-}
-
-
-/* ==============================================================================
-   [2] GENERIC & RESET
-   Definición de fuentes tipográficas locales y reseteo universal del modelo de caja.
-   ============================================================================== */
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-var.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-var-italic.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: italic;
-  font-display: swap;
-}
-
 @font-face {
   font-family: "Schibsted Grotesk";
   src: url("/fonts/schibsted-var.woff2") format("woff2");
@@ -76,560 +6,447 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+:root {
+  --noche: #0A0A0C;
+  --superficie: #111114;
+  --hueso: #F5F3EE;
+  --champan: #D5C6B1;
+  --gris: rgba(245, 243, 238, 0.66);
+  --tenue: rgba(245, 243, 238, 0.13);
+  --margen: clamp(20px, 6vw, 96px);
 }
 
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html {
+  background-color: var(--noche);
+  -webkit-text-size-adjust: 100%;
+}
 
-/* ==============================================================================
-   [3] ELEMENTS & BASE
-   Reglas aplicadas a selectores de etiqueta pura sin depender de clases.
-   ============================================================================== */
-html, body {
+body {
   margin: 0;
-  padding: 0;
-  background-color: var(--bg);
-  color: var(--ivory);
-  font-family: var(--font-sans);
-  line-height: 1.65;
-  font-variant-emoji: text;
+  color: var(--hueso);
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  background-color: var(--noche);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
+  text-underline-offset: 4px;
 }
 
-h1 {
-  font-family: var(--font-editorial);
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 72;
-  font-weight: 700;
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin: 0 0 20px;
-  color: var(--ivory);
+:focus-visible {
+  outline: 2px solid var(--champan);
+  outline-offset: 4px;
 }
 
-h2 {
-  font-family: var(--font-editorial);
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 72;
-  font-weight: 700;
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  margin: 0 0 14px;
-  color: var(--ivory);
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-p {
-  margin: 0 0 16px;
+.ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
 
-code {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-}
-
-
-/* ==============================================================================
-   [4] OBJECTS & LAYOUT
-   Estructuras de layout globales, márgenes contenedores y rejillas maestras.
-   ============================================================================== */
-/* Cabecera superior institucional */
 .topbar {
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(10, 10, 12, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(245, 243, 238, 0.06);
 }
 
 .topbar-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px 24px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-/* Envoltorio de contenido principal */
-.wrap {
-  max-width: 1200px;
+  gap: 28px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 56px 24px 88px;
+  padding: 18px var(--margen);
 }
 
-/* Rejilla de metadatos tabulares */
-.meta-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
-  background: var(--surface);
-  margin: 32px 0;
-}
-
-.meta-cell {
-  padding: 18px 20px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-/* Rejilla de tarjetas / navegación de destinos */
-.grid-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin: 24px 0 36px;
-}
-
-/* Pie de página institucional */
-footer.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 24px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ivory-muted);
-}
-
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-
-/* ==============================================================================
-   [5] COMPONENTS
-   Bloques de interfaz modulares y reutilizables.
-   ============================================================================== */
-/* Identidad de marca en barra de navegación */
 .brand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-editorial);
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 72;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 14px;
-  color: var(--ivory);
+  text-decoration: none;
 }
 
 .brand img {
-  height: 32px;
   width: auto;
-  object-fit: contain;
+  height: 28px;
 }
 
-/* Enlaces y acciones de navegación superior */
+.brand span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  justify-content: flex-end;
+  gap: 8px 26px;
+  margin-left: auto;
 }
 
 .nav-links a {
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  color: var(--ivory-muted);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--gris);
+  transition: color 0.3s;
 }
 
 .nav-links a:hover {
-  border-color: var(--champagne);
-  color: var(--ivory);
+  color: var(--hueso);
 }
 
-/* Selector trilingüe integrado */
-.lang-switcher {
-  display: inline-flex;
-  border: 1px solid var(--border);
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14vh var(--margen) 12vh;
 }
 
-.lang-btn {
-  background: transparent;
-  border: none;
-  border-right: 1px solid var(--border);
-  color: var(--ivory-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  padding: 10px 12px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.lang-btn:last-child {
-  border-right: none;
-}
-
-.lang-btn:hover {
-  color: var(--ivory);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.lang-btn.active {
-  background: var(--champagne);
-  color: var(--bg);
-  font-weight: 600;
-}
-
-/* Tipografía de jerarquía (Eyebrow & Lead) */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--champagne);
-  margin: 0 0 14px;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--champan);
+}
+
+h1 {
+  max-width: 24ch;
+  margin: 20px 0 30px -0.03em;
+  font-size: clamp(2.2rem, 4.4vw, 4.6rem);
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.wrap:has(.paper-card) > h1 {
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.048em;
+}
+
+h2 {
+  font-weight: 850;
+  letter-spacing: -0.03em;
 }
 
 .lead {
-  font-size: 18px;
-  color: var(--ivory-muted);
-  max-width: 72ch;
-  margin: 0 0 32px;
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--gris);
 }
 
-/* Metadatos y etiquetas descriptivas */
+.lead strong {
+  color: var(--hueso);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 8vh 0 0;
+}
+
+.meta-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--tenue);
+}
+
 .meta-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--champagne);
-  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--champan);
 }
 
 .meta-val {
-  font-size: 15px;
-  color: var(--ivory);
-  word-break: break-word;
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
-/* Botones estándar de acción */
+.meta-val a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.meta-val a:hover {
+  color: var(--champan);
+}
+
+.paper-card {
+  padding: 9vh 0;
+  margin-top: 9vh;
+  border-top: 1px solid var(--tenue);
+}
+
+.paper-card:last-of-type {
+  padding-bottom: 0;
+}
+
+.paper-card + .paper-card {
+  margin-top: 0;
+}
+
+.paper-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  font-size: 0.92rem;
+  color: var(--gris);
+}
+
+.badge-solid {
+  font-weight: 700;
+  color: var(--champan);
+}
+
+.badge-topic {
+  font-weight: 600;
+  color: var(--hueso);
+}
+
+.paper-card h2 {
+  max-width: 30ch;
+  margin: 18px 0 18px;
+  font-size: clamp(1.7rem, 2.8vw, 2.8rem);
+  line-height: 1.02;
+}
+
+.paper-card h2 a {
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.paper-card h2 a:hover {
+  color: var(--champan);
+}
+
+.paper-card > p {
+  max-width: 72ch;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--gris);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin: 28px 0 40px;
+  margin: 36px 0 0;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 12px 22px;
-  font-family: var(--font-sans);
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 600;
-  font-size: 15px;
-  border: 1px solid var(--border);
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--hueso);
+  background-color: transparent;
+  border: 1px solid rgba(245, 243, 238, 0.32);
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.btn:hover {
+  border-color: var(--hueso);
 }
 
 .btn-primary {
-  background: var(--ivory);
-  color: var(--bg);
-  border-color: var(--ivory);
+  color: var(--noche);
+  background-color: var(--hueso);
+  border-color: var(--hueso);
 }
 
 .btn-primary:hover {
-  background: var(--champagne);
-  border-color: var(--champagne);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--ivory);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.btn-secondary:hover {
-  background: var(--ivory);
-  color: var(--bg);
+  background-color: var(--champan);
+  border-color: var(--champan);
 }
 
 .btn-accent {
-  background: transparent;
-  color: var(--champagne);
-  border-color: rgba(214, 199, 178, 0.5);
+  color: var(--champan);
+  border-color: rgba(213, 198, 177, 0.55);
 }
 
 .btn-accent:hover {
-  background: var(--champagne);
-  color: var(--bg);
+  color: var(--noche);
+  background-color: var(--champan);
+  border-color: var(--champan);
 }
 
-/* Panel modular de contenido */
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 28px;
-  margin-bottom: 24px;
+  margin-top: 9vh;
+  padding-top: 7vh;
+  border-top: 1px solid var(--tenue);
 }
 
 .panel h2 {
-  font-size: 20px;
-  margin: 0 0 14px;
+  margin: 0 0 24px;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1;
 }
 
-.panel p {
-  color: var(--ivory-muted);
-  font-size: 16px;
+.panel > p {
+  max-width: 72ch;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--gris);
 }
 
-.panel p:last-child {
-  margin-bottom: 0;
-}
-
-/* Fila de etiquetas y chips */
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 32px;
 }
 
 .tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 5px 10px;
-  border: 1px solid var(--border);
-  color: var(--ivory-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--hueso);
+  border: 1px solid rgba(245, 243, 238, 0.28);
 }
 
 a.tag:hover {
-  color: var(--ivory);
-  border-color: var(--champagne);
-}
-
-/* Badges de publicaciones académicas */
-.badge-solid {
-  background: var(--ivory);
-  color: var(--bg);
-  padding: 4px 10px;
-  font-weight: 600;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.badge-topic {
-  border: 1px solid rgba(214, 199, 178, 0.45);
-  color: var(--champagne);
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-/* Tarjeta de paper académico */
-.paper-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 32px;
-  margin-bottom: 24px;
-}
-
-.paper-card-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 14px;
-  color: var(--ivory-muted);
-}
-
-.paper-card h2 a:hover {
-  color: var(--champagne);
-}
-
-/* Bloque numérico editorial (p. ej. error 404) */
-.big-display {
-  font-family: var(--font-editorial);
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 72;
-  font-weight: 300;
-  font-style: italic;
-  font-size: clamp(5.5rem, 15vw, 11rem);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  color: var(--ivory);
-  margin: 0 0 20px;
-  user-select: none;
-}
-
-/* Cuadro de llamada técnica (p. ej. ruta solicitada) */
-.path-callout {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 16px 20px;
-  margin-bottom: 36px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.path-callout-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--champagne);
-}
-
-.path-callout-val {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  color: var(--ivory);
-  word-break: break-all;
-}
-
-/* Tarjeta interactiva de destino (404 y accesos directos) */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
-}
-
-.card:hover {
-  border-color: var(--champagne);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-}
-
-.card-header {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--champagne);
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.card-header svg {
-  color: var(--ivory-muted);
-  transition: transform 0.2s, color 0.2s;
-}
-
-.card:hover .card-header svg {
-  color: var(--champagne);
-  transform: translateX(4px);
-}
-
-.card h2 {
-  font-size: 21px;
-  margin: 0 0 8px;
-}
-
-.card p {
-  font-size: 14px;
-  color: var(--ivory-muted);
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Visor BibTeX y botón de copiado */
-pre.bibtex {
-  margin: 0;
-  padding: 20px;
-  background: #070709;
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ivory);
-  overflow-x: auto;
-  line-height: 1.6;
+  border-color: var(--champan);
+  color: var(--champan);
 }
 
 .bibtex-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .copy-btn {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 8px 14px;
-  background: transparent;
-  color: var(--champagne);
-  border: 1px solid rgba(214, 199, 178, 0.45);
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--hueso);
+  background-color: transparent;
+  border: 1px solid rgba(245, 243, 238, 0.32);
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: border-color 0.25s;
 }
 
 .copy-btn:hover {
-  background: var(--champagne);
-  color: var(--bg);
+  border-color: var(--hueso);
 }
 
+.bibtex {
+  margin: 0;
+  padding: clamp(18px, 3vw, 32px);
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--noche);
+  background-color: var(--hueso);
+}
 
-/* ==============================================================================
-   [6] UTILITIES & OVERRIDES
-   Clases de apoyo técnico y elementos gráficos en línea.
-   ============================================================================== */
-.ico {
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  vertical-align: -0.12em;
-  flex-shrink: 0;
+.site-footer {
+  border-top: 1px solid var(--tenue);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 40px var(--margen) 48px;
+  font-size: 0.95rem;
+  color: var(--gris);
+}
+
+.footer-inner a {
+  color: var(--hueso);
+}
+
+@media (max-width: 900px) {
+  .meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    gap: 16px;
+  }
+
+  .nav-links {
+    gap: 6px 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.92rem;
+  }
+
+  .wrap {
+    padding-top: 9vh;
+  }
+
+  .meta-grid {
+    gap: 20px;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

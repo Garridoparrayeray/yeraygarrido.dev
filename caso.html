@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--SEO:INICIO-->
+  <title>Yeray Garrido</title>
+  <meta name="description" content="" />
+  <!--SEO:FIN-->
+  <meta name="author" content="Yeray Garrido" />
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-var.woff2" crossorigin />
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
+  <style>
+    html { background-color: #0A0A0C; }
+    @view-transition { navigation: auto; }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  </style>
+  <script>
+    if (/\/bideplus\/?$/.test(location.pathname)) {
+      document.documentElement.style.backgroundColor = "#01573C";
+    }
+    if (/\/gasolinera-plus\/?$/.test(location.pathname)) {
+      document.documentElement.style.backgroundColor = "#141210";
+    }
+  </script>
+</head>
+<body>
+  <div id="caso"></div>
+  <script type="module" src="/src/prototipo/casos/main.tsx"></script>
+</body>
+</html>

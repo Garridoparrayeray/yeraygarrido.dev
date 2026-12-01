@@ -1,0 +1,513 @@
+.cs {
+  min-height: 100vh;
+  background-color: var(--noche);
+}
+
+.cs-bide {
+  --gris: rgba(245, 243, 238, 0.86);
+  background-color: var(--bide-fondo);
+}
+
+.cs-gas {
+  background-color: #141210;
+}
+
+.cs-cab {
+  gap: 28px;
+}
+
+.cs-bide .cs-cab {
+  background-color: rgba(1, 60, 41, 0.78);
+}
+
+.cs-gas .cs-cab {
+  background-color: rgba(20, 18, 16, 0.78);
+}
+
+.cs-volver {
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--gris);
+  transition: color 0.3s;
+}
+
+.cs-volver:hover {
+  color: var(--hueso);
+}
+
+@keyframes cs-entrar {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+.cs-main {
+  animation: cs-entrar 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 96px);
+}
+
+.cs-portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: center;
+  gap: 6vw;
+  min-height: 100svh;
+  padding: 130px 0 9vh;
+}
+
+.cs-ambito {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--champan);
+}
+
+.cs-gas .cs-ambito {
+  color: #FF9447;
+}
+
+.cs .cs-titulo {
+  max-width: none;
+  margin: 20px 0 30px -0.04em;
+  font-size: clamp(3rem, 7vw, 7rem);
+}
+
+.cs-portada .tr-acciones {
+  margin-top: 34px;
+}
+
+.cs-portada .tr-metricas {
+  max-width: 640px;
+  margin-top: 44px;
+}
+
+.cs-portada-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.cs-portada-visual .tr-directo {
+  width: 100%;
+  margin: 0;
+}
+
+.cs-triptico {
+  width: auto;
+  max-height: 72svh;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 243, 238, 0.12);
+}
+
+.cs-seccion {
+  padding: 12vh 0;
+  border-top: 1px solid var(--tenue);
+}
+
+.cs-h2 {
+  max-width: 22ch;
+  margin: 0 0 30px;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.cs-seccion .tr-acciones,
+.cs-pie .tr-acciones {
+  margin-top: 32px;
+}
+
+.cs-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 300px);
+  background-color: #1E1B18;
+}
+
+.cs-hitos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 56px;
+}
+
+.cs-hito .tr-movil {
+  max-width: 260px;
+  margin-bottom: 24px;
+}
+
+.cs-fichas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 56px;
+  margin-top: 56px;
+}
+
+.cs-ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.cs-ficha-etiqueta {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--champan);
+}
+
+.cs-gas .cs-ficha-etiqueta {
+  color: #FF9447;
+}
+
+.cs-ficha-titulo {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.cs-ficha-texto {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--gris);
+}
+
+.cs-ficha-dato {
+  display: inline-block;
+  padding: 5px 11px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  border: 1px solid rgba(245, 243, 238, 0.32);
+}
+
+.cs-gas .cs-ficha-dato {
+  color: #FFB27A;
+  border-color: rgba(255, 122, 26, 0.6);
+}
+
+.cs-nota-final {
+  margin-top: 64px;
+}
+
+.cs .tr-papeles {
+  margin-top: 48px;
+  padding: 0;
+}
+
+.cs .tr-cifras {
+  margin: 0;
+}
+
+.cs-informes {
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--tenue);
+}
+
+.cs-informe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 24px 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--tenue);
+  transition: color 0.3s;
+}
+
+.cs-informe strong {
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 750;
+}
+
+.cs-informe span {
+  color: var(--gris);
+}
+
+.cs-informe:hover strong {
+  color: #FF9447;
+}
+
+.cs-bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 6vw;
+}
+
+.cs-fotos {
+  display: flex;
+  justify-content: center;
+}
+
+.cs-fotos img {
+  width: auto;
+  max-height: 70svh;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 243, 238, 0.12);
+}
+
+.cs-fotos-dobles {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.cs-fotos-dobles img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+.cs-diapos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.cs-diapos img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+.cs-pie {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6vw;
+  padding: 14vh 0 12vh;
+  border-top: 1px solid var(--tenue);
+}
+
+.cs-siguiente {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.cs-siguiente span {
+  font-weight: 650;
+  color: var(--champan);
+}
+
+.cs-siguiente strong {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 850;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  transition: color 0.3s;
+}
+
+.cs-siguiente:hover strong {
+  color: var(--champan);
+}
+
+.pr-cabeza {
+  padding: 130px 0 7vh;
+}
+
+.pr-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 32px;
+  margin: 0;
+  padding: 0 0 12vh;
+  list-style: none;
+}
+
+.pr-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pr-enlace {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.pr-imagen {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #17171B;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(245, 243, 238, 0.1);
+}
+
+.pr-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pr-enlace:hover .pr-imagen img {
+  transform: scale(1.03);
+}
+
+.pr-sin-imagen {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding: 24px;
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--champan);
+}
+
+.pr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--champan);
+}
+
+.pr-titulo {
+  font-size: clamp(1.4rem, 1.9vw, 1.8rem);
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.pr-texto {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--gris);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.pr-accion {
+  font-weight: 700;
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
+}
+
+.pr-enlace:hover .pr-titulo {
+  color: var(--champan);
+}
+
+.pr-codigo {
+  align-self: flex-start;
+  font-size: 0.92rem;
+  color: var(--gris);
+}
+
+@media (max-width: 1023px) {
+  .pr-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pr-lista {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .cs .tr-idiomas {
+    display: flex;
+  }
+
+  .cs-cab {
+    gap: 16px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .cs-volver {
+    font-size: 0.95rem;
+  }
+
+  .cs-portada {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 120px 0 10vh;
+  }
+
+  .cs-portada-visual {
+    justify-content: flex-start;
+  }
+
+  .cs-triptico {
+    max-height: 60svh;
+  }
+
+  .cs-hitos {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-fichas {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .cs-ficha {
+    grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .cs-bloque {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .cs-fotos {
+    justify-content: flex-start;
+  }
+
+  .cs-diapos {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-pie {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cs-volver span {
+    display: none;
+  }
+
+  .cs-ficha {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-ficha .tr-movil {
+    max-width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-main {
+    animation: none;
+  }
+}
