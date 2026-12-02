@@ -22,7 +22,8 @@ const es = {
   parada: (n: number) => `Parada ${n}`,
   nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Plusa", "Investigación", "Servicios"],
   portada: {
-    antetitulo: "Ingeniero de software · Webs, apps y software a medida",
+    antetitulo: "Ingeniero de software · Creador de Plusa",
+    subtitulo: "Webs, apps y software a medida.",
     lema: "En este trayecto, de Getxo a Elantxobe, nacieron las ideas detrás de Plusa y sus apps.",
     lemaFuerte: "Esta es la historia.",
     verProductos: "Ver mis productos",
@@ -271,7 +272,8 @@ const eu: Textos = {
   parada: (n: number) => `${n}. geltokia`,
   nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Plusa", "Ikerketa", "Zerbitzuak"],
   portada: {
-    antetitulo: "Software ingeniaria · Webak, appak eta neurrira egindako softwarea",
+    antetitulo: "Software ingeniaria · Plusaren sortzailea",
+    subtitulo: "Webak, appak eta neurrira egindako softwarea.",
     lema: "Getxotik Elantxoberako ibilbide honetan sortu ziren Plusa eta bere appen atzean dauden ideiak.",
     lemaFuerte: "Hau da istorioa.",
     verProductos: "Nire produktuak ikusi",
@@ -513,7 +515,8 @@ const en: Textos = {
   parada: (n: number) => `Stop ${n}`,
   nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Plusa", "Research", "Services"],
   portada: {
-    antetitulo: "Software Engineer · Websites, apps & custom software",
+    antetitulo: "Software Engineer · Creator of Plusa",
+    subtitulo: "Websites, apps & custom software.",
     lema: "Along this route, from Getxo to Elantxobe, the ideas behind Plusa and its apps were born.",
     lemaFuerte: "This is the story.",
     verProductos: "See my products",

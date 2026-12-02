@@ -1347,7 +1347,7 @@ export default function Trayecto() {
                 { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.0, stagger: 0.14, ease: "expo.out" },
                 0.04
               );
-              tlMapa.from(".tr-antetitulo, .tr-lema, .tr-portada .tr-acciones, .tr-pruebas", {
+              tlMapa.from(".tr-antetitulo, .tr-subtitulo, .tr-lema, .tr-portada .tr-acciones, .tr-pruebas", {
                 autoAlpha: 0,
                 y: 16,
                 duration: 0.68,
@@ -2118,6 +2118,7 @@ export default function Trayecto() {
               <span className="tr-nombre-visible" aria-hidden="true">Yeray</span>
               <span className="tr-nombre-visible" aria-hidden="true">Garrido</span>
             </h1>
+            <p className="tr-subtitulo">{T.portada.subtitulo}</p>
             <p className="tr-lema">
               {T.portada.lema} <strong>{T.portada.lemaFuerte}</strong>
             </p>
