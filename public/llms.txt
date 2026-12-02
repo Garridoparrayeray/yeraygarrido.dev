@@ -17,6 +17,8 @@ Yeray Garrido builds backend and web software (PHP 8, Java 21, Python, C, React 
 
 ## Live Software Products
 
+- [Plusa](https://plusa.es/): Brand and app ecosystem created by Yeray Garrido, made in the Basque Country. One mobile launcher for the whole "+" family (Bideplus, Gasolinera+, Gastro+ and Gastro+ Business) plus a private panel to run them. Case study: https://yeraygarrido.dev/plusa/
+
 - [Bideplus (Bide+)](https://www.bideplus.eus/): Searchable name: Bideplus (search engines drop the "+" in "Bide+"). Also written Bide+, and called Bizkaibus+ in the research papers (same app and same prediction method). Installable real-time public transport PWA with schedules, live arrivals, covering 16 transit networks across Euskal Herria (Bizkaibus, Metro Bilbao, Euskotren, Renfe Cercanías, Bilbobus, Dbus, Tuvisa, Alavabus, Lurraldebus, and more); the «Cómo llegar» multimodal route planner currently routes over 15 of them. Features an empirically validated real-time ETA engine achieving 64% accuracy (±2 min) versus 39% for the official Bizkaibus app across 555,744 paired GPS ground-truth evaluations.
 - [Bideplus on Wikidata (Q142213325)](https://www.wikidata.org/wiki/Q142213325): Structured knowledge graph entry for Bideplus (Bide+).
 - [Bideplus on Instagram (@bideplus.eus)](https://www.instagram.com/bideplus.eus/): Official social channel for Bideplus.

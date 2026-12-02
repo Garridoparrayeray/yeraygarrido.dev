@@ -90,13 +90,20 @@
         "jobTitle": [
           "Software Engineer",
           "Ingeniero de Software",
-          "Independent Researcher"
+          "Independent Researcher",
+          "Founder of Plusa",
+          "Creador de Plusa"
         ],
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Horión Castillo Ingeniería Informática SL",
-          "alternateName": "Horión Software Engineering"
-        },
+        "worksFor": [
+          {
+            "@type": "Organization",
+            "name": "Horión Castillo Ingeniería Informática SL",
+            "alternateName": "Horión Software Engineering"
+          },
+          {
+            "@id": "https://plusa.es/#organization"
+          }
+        ],
         "hasOccupation": {
           "@type": "Occupation",
           "name": "Software Engineer",
@@ -161,6 +168,47 @@
         ]
       },
       {
+        "@type": "Organization",
+        "@id": "https://plusa.es/#organization",
+        "name": "Plusa",
+        "url": "https://plusa.es/",
+        "logo": "https://yeraygarrido.dev/img/logos/plusa.png",
+        "description": "Familia de aplicaciones hecha en Euskal Herria: Bideplus (Bide+), Gasolinera+, Gastro+ y Gastro+ Business, con un lanzador móvil común y un panel privado para gestionarlas.",
+        "founder": {
+          "@id": "https://yeraygarrido.dev/#person"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://archive.yeraygarrido.dev/#website",
+        "name": "YGArchive",
+        "url": "https://archive.yeraygarrido.dev/",
+        "description": "Archivo fotográfico personal de Yeray Garrido: fauna, naturaleza y calle, con tira de negativo en escritorio y carrete vertical en móvil.",
+        "author": {
+          "@id": "https://yeraygarrido.dev/#person"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://yeraygarrido.dev/galdutakoak/#code",
+        "name": "Galdutakoak",
+        "description": "Aplicación Java (JavaFX) y sistema con Docker para el servicio de objetos perdidos del Ayuntamiento de Bermeo. Reto de 1.º de DAW en CIFP Zornotza, 2026.",
+        "codeRepository": "https://github.com/Garridoparrayeray/Talde14_Erronka_CIFPZornotzaLHII",
+        "programmingLanguage": [
+          "Java",
+          "JavaFX"
+        ],
+        "author": [
+          {
+            "@id": "https://yeraygarrido.dev/#person"
+          },
+          {
+            "@type": "Person",
+            "name": "Eder Martin"
+          }
+        ]
+      },
+      {
         "@type": "SoftwareApplication",
         "@id": "https://www.bideplus.eus/#app",
         "name": "Bideplus",
@@ -175,7 +223,7 @@
           "https://www.instagram.com/bideplus.eus/"
         ],
         "publisher": {
-          "@id": "https://www.bideplus.eus/#organization"
+          "@id": "https://plusa.es/#organization"
         },
         "applicationCategory": "TravelApplication",
         "operatingSystem": "Web, iOS (PWA), Android (PWA)",
@@ -204,6 +252,9 @@
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "EUR"
+        },
+        "publisher": {
+          "@id": "https://plusa.es/#organization"
         }
       },
       {

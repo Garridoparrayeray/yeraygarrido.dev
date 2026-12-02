@@ -526,6 +526,7 @@ const PAGINAS_WEB = [
   { ruta: "gasolinera-plus/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "ygarchive/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "galdutakoak/", prioridad: "0.7", frecuencia: "monthly" },
+  { ruta: "legal/", prioridad: "0.3", frecuencia: "yearly" },
 ];
 
 const IDIOMAS_WEB = ["es", "eu", "en"];

@@ -30,6 +30,57 @@ const prefijo = (idioma) => {
 
 const direccion = (idioma, ruta) => `${SITIO}/${prefijo(idioma)}${ruta}`;
 
+const SOBRE = {
+  plusa: "https://plusa.es/#organization",
+  bideplus: "https://www.bideplus.eus/#app",
+  "gasolinera-plus": "https://gasolineraplus.app/#app",
+  ygarchive: "https://archive.yeraygarrido.dev/#website",
+  galdutakoak: "https://yeraygarrido.dev/galdutakoak/#code",
+};
+const PERSONA = { "@type": "Person", "@id": `${SITIO}/#person`, name: "Yeray Garrido", url: `${SITIO}/` };
+const LD = /(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/;
+let grafoInicio = [];
+
+const enJson = (datos) => JSON.stringify(datos).replace(/</g, "\\u003c");
+
+const grafoPagina = (idioma, pagina, datos) => {
+  const propia = direccion(idioma, pagina.ruta);
+  let tipo = "WebPage";
+  if (pagina.clave === "proyectos") {
+    tipo = "CollectionPage";
+  }
+  const web = {
+    "@type": tipo,
+    "@id": `${propia}#webpage`,
+    url: propia,
+    name: datos.titulo,
+    description: datos.descripcion,
+    inLanguage: idioma,
+    isPartOf: { "@id": `${SITIO}/#website` },
+    author: { "@id": PERSONA["@id"] },
+    breadcrumb: { "@id": `${propia}#breadcrumb` },
+  };
+  const migas = {
+    "@type": "BreadcrumbList",
+    "@id": `${propia}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Yeray Garrido", item: direccion(idioma, "") },
+      { "@type": "ListItem", position: 2, name: datos.nombre, item: propia },
+    ],
+  };
+  const grafo = [web, migas, PERSONA];
+  const sobre = SOBRE[pagina.clave];
+  if (sobre) {
+    const nodo = grafoInicio.find((candidato) => candidato["@id"] === sobre);
+    if (!nodo) {
+      throw new Error(`Falta el nodo ${sobre} en el JSON-LD de index.html`);
+    }
+    web.about = { "@id": sobre };
+    grafo.push(nodo);
+  }
+  return { "@context": "https://schema.org", "@graph": grafo };
+};
+
 const etiquetas = (idioma, pagina, datos) => {
   const propia = direccion(idioma, pagina.ruta);
   const imagen = `${SITIO}/og/${pagina.imagen}-${idioma}.jpg`;
@@ -56,6 +107,9 @@ const etiquetas = (idioma, pagina, datos) => {
     `<meta name="twitter:description" content="${escapar(datos.descripcion)}" />`,
     `<meta name="twitter:image" content="${imagen}" />`,
   ];
+  if (pagina.clave !== "inicio") {
+    lineas.push(`<script type="application/ld+json">${enJson(grafoPagina(idioma, pagina, datos))}</script>`);
+  }
   return lineas.join("\n  ");
 };
 
@@ -136,6 +190,16 @@ const plantillas = {
   "index.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "index.html"), "utf8"))),
   "caso.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "caso.html"), "utf8"))),
 };
+
+const bloqueInicio = plantillas["index.html"].match(LD);
+if (!bloqueInicio) {
+  throw new Error("index.html no tiene JSON-LD");
+}
+const datosInicio = JSON.parse(bloqueInicio[2]);
+grafoInicio = datosInicio["@graph"];
+const perfil = grafoInicio.find((nodo) => nodo["@type"] === "ProfilePage");
+perfil.dateModified = new Date().toISOString();
+plantillas["index.html"] = plantillas["index.html"].replace(LD, (_, apertura, contenido, cierre) => `${apertura}${enJson(datosInicio)}${cierre}`);
 
 for (const nombre of Object.keys(plantillas)) {
   if (!plantillas[nombre].includes("<!--SEO:INICIO-->")) {

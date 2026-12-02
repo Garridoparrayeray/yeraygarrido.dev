@@ -76,7 +76,7 @@ const es = {
   },
   plusa: {
     titulo: "Plusa",
-    tituloPagina: "Plusa",
+    tituloPagina: "Plusa, la marca y el lanzador de mis apps",
     ambito: "Marca y ecosistema de apps · Euskal Herria",
     rol: "Marca y ecosistema de apps",
     entrada: "La casa común de la familia +: una marca, un lanzador móvil para llevar todos los servicios en un solo icono y un panel privado para gestionarlos.",
@@ -152,7 +152,7 @@ const es = {
   },
   galdutakoak: {
     titulo: "Galdutakoak",
-    tituloPagina: "Galdutakoak",
+    tituloPagina: "Galdutakoak, objetos perdidos de Bermeo",
     ambito: "CIFP Zornotza · Ayuntamiento de Bermeo · 2026",
     rol: "Aplicación Java y Docker",
     descripcion: "Galdutakoak: la aplicación Java y el sistema con Docker para el servicio de objetos perdidos del Ayuntamiento de Bermeo, un reto de 1º de DAW en CIFP Zornotza.",
@@ -183,7 +183,7 @@ const es = {
   },
   ygarchive: {
     titulo: "YGArchive",
-    tituloPagina: "YGArchive",
+    tituloPagina: "YGArchive, mi archivo de fotografía",
     ambito: "Fotografía · Archivo personal · 2026",
     rol: "Web fotográfica propia",
     entrada: "Mi archivo fotográfico hecho desde cero: tira de negativo en escritorio y carrete vertical a pantalla completa en móvil.",
@@ -245,7 +245,7 @@ const eu: TextosCasos = {
   },
   plusa: {
     titulo: "Plusa",
-    tituloPagina: "Plusa",
+    tituloPagina: "Plusa, nire appen marka eta abiarazlea",
     ambito: "Marka eta app-ekosistema · Euskal Herria",
     rol: "Marka eta app-ekosistema",
     entrada: "+ familiaren etxe komuna: marka bat, zerbitzu guztiak ikono bakar batean eramateko mugikorreko abiarazlea eta dena kudeatzeko panel pribatua.",
@@ -297,7 +297,7 @@ const eu: TextosCasos = {
     tituloPagina: "Gasolinera+, Plusaren aplikazioa",
     ambito: "Energia eta ibilgailua · Espainia · Frantzia · Portugal",
     entrada: "Zure ondoko gasolindegirik merkeena, gaurko prezio ofizialekin, eta zure autoak benetan zenbat gastatzen duen.",
-    descripcion: "Gasolinera+: gaurko prezio ofizialak Espainian, Frantzian eta Portugalen, mugikorrean kalkulatutako ibilbideak eta zure autoaren benetako kontsumoa. Doan eta kode publikoarekin.",
+    descripcion: "Gasolinera+: gaurko prezio ofizialak Espainian, Frantzian eta Portugalen, ibilbideak mugikorrean eta zure autoaren benetako kontsumoa. Doan eta kode publikoarekin.",
     origenTitulo: "Bide+ hazten ari zen bitartean jaio zen",
     funciones: [
       { etiqueta: "01 · Merkeena, gertu", titulo: "Zure ondoko gasolindegirik merkeenak, gaurko prezioarekin.", texto: "Erregaiaren eguneko prezioak eta mapa pantaila berean, distantziaren, ordutegiaren eta erregaiaren arabera iragazita.", dato: "Eguneko prezio ofizialak" },
@@ -321,7 +321,7 @@ const eu: TextosCasos = {
   },
   galdutakoak: {
     titulo: "Galdutakoak",
-    tituloPagina: "Galdutakoak",
+    tituloPagina: "Galdutakoak, Bermeoko galdutako objektuak",
     ambito: "CIFP Zornotza · Bermeoko Udala · 2026",
     rol: "Java aplikazioa eta Docker",
     descripcion: "Galdutakoak: Java aplikazioa eta Dockerrekin muntatutako sistema Bermeoko Udalaren galdutako objektuen zerbitzurako, CIFP Zornotzako DAWko 1. mailako erronka.",
@@ -352,7 +352,7 @@ const eu: TextosCasos = {
   },
   ygarchive: {
     titulo: "YGArchive",
-    tituloPagina: "YGArchive",
+    tituloPagina: "YGArchive, nire argazki-artxiboa",
     ambito: "Argazkilaritza · Artxibo pertsonala · 2026",
     rol: "Argazki-web propioa",
     entrada: "Hutsetik egindako nire argazki-artxiboa: negatibo-zerrenda mahaigainean eta pantaila osoko erroilu bertikala mugikorrean.",
@@ -412,7 +412,7 @@ const en: TextosCasos = {
   },
   plusa: {
     titulo: "Plusa",
-    tituloPagina: "Plusa",
+    tituloPagina: "Plusa, the brand and launcher for my apps",
     ambito: "App brand & ecosystem · Basque Country",
     rol: "App brand & ecosystem",
     entrada: "The common home for the + family: one brand, a mobile launcher keeping every service inside a single icon, and a private dashboard to run them all.",
@@ -488,7 +488,7 @@ const en: TextosCasos = {
   },
   galdutakoak: {
     titulo: "Galdutakoak",
-    tituloPagina: "Galdutakoak",
+    tituloPagina: "Galdutakoak, lost property for Bermeo",
     ambito: "CIFP Zornotza · Bermeo Town Hall · 2026",
     rol: "Java application and Docker",
     descripcion: "Galdutakoak: the Java application and Docker-based system for Bermeo Town Hall's lost property service, a first-year DAW challenge at CIFP Zornotza.",
@@ -519,7 +519,7 @@ const en: TextosCasos = {
   },
   ygarchive: {
     titulo: "YGArchive",
-    tituloPagina: "YGArchive",
+    tituloPagina: "YGArchive, my photography archive",
     ambito: "Photography · Personal archive · 2026",
     rol: "Personal photography website",
     entrada: "My personal photography archive built from scratch: a horizontal filmstrip on desktop and a full-screen vertical reel on mobile.",
