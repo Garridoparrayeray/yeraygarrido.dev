@@ -2577,6 +2577,45 @@ img[data-ampliar="si"] {
   margin-top: 28px;
 }
 
+.tr-horion-logros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tr-horion-logro {
+  padding-top: 18px;
+  border-top: 1px solid var(--tenue);
+}
+
+.tr-horion-num {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--champan);
+}
+
+.tr-horion-logro h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.15rem, 1.4vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--hueso);
+}
+
+.tr-horion-logro p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--gris);
+}
+
 .tr-paralelo {
   display: flex;
   flex-direction: column;
@@ -3863,6 +3902,12 @@ img[data-ampliar="si"] {
   .tr-cifras {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+  }
+
+  .tr-horion-logros {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 28px;
   }
 
   .tr-carril {

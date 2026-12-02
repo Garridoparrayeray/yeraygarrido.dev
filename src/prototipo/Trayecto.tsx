@@ -2348,6 +2348,15 @@ export default function Trayecto() {
             <p className="tr-parada" data-ancla="si">{T.parada(3)}</p>
             <h2 className="tr-titulo">Horión</h2>
             <p className="tr-texto tr-aparece">{T.p4.texto}</p>
+            <ul className="tr-horion-logros">
+              {T.p4.logros.map((logro, idx) => (
+                <li key={logro.que} className="tr-horion-logro tr-aparece">
+                  <span className="tr-horion-num">{String(idx + 1).padStart(2, "0")}</span>
+                  <h3>{logro.que}</h3>
+                  <p>{logro.como}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="tr-paralelo" aria-hidden="true">
             <div className="tr-carril">
