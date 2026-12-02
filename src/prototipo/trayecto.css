@@ -173,11 +173,24 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
 }
 
 .tr-logo circle {
-  transition: fill 0.4s;
+  transition: fill 0.4s, opacity 0.4s ease;
+}
+
+.tr-cab:not(.cs-cab) .tr-logo-quesitos {
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 .tr-cab.en-bide .tr-logo circle {
   fill: #3FB68B;
+}
+
+.tr-cab.en-plusa .tr-logo-punto {
+  opacity: 0;
+}
+
+.tr-cab.en-plusa .tr-logo-quesitos {
+  opacity: 1;
 }
 
 .tr-cab-parada {

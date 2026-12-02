@@ -1052,6 +1052,7 @@ export default function Trayecto() {
         escribirPanel(numeroParada, numero);
         escribirPanel(nombreParada, nombre);
         etiquetaParada.classList.toggle("visible", seccion !== null);
+        cabecera.classList.toggle("en-plusa", seccion?.id === "parada-6");
         enlacesMenu.forEach((enlace) => {
           enlace.classList.toggle("actual", menu !== "" && enlace.getAttribute("href") === menu);
         });
@@ -1965,7 +1966,13 @@ export default function Trayecto() {
         <a className="tr-logo" href="#inicio" aria-label={T.cabecera.inicio}>
           <svg viewBox="-87.8 -859.8 2196.3 969.7" aria-hidden="true">
             <path fill="#F5F3EE" d={LETRAS_YG} />
-            <circle cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
+            <circle className="tr-logo-punto" cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
+            <g className="tr-logo-quesitos" transform="rotate(-53 1924.7 -73.9)">
+              <path fill="#FFFFFF" d="M1924.7,-73.9 L1924.7,-163.8 A89.9,89.9 0 0,1 2014.6,-73.9 Z" />
+              <path fill="#FF7A1A" d="M1924.7,-73.9 L2014.6,-73.9 A89.9,89.9 0 0,1 1924.7,16.0 Z" />
+              <path fill="#E2577C" d="M1924.7,-73.9 L1924.7,16.0 A89.9,89.9 0 0,1 1834.8,-73.9 Z" />
+              <path fill="#3FB68B" d="M1924.7,-73.9 L1834.8,-73.9 A89.9,89.9 0 0,1 1924.7,-163.8 Z" />
+            </g>
           </svg>
         </a>
         <p className="tr-cab-parada">
