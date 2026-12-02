@@ -70,6 +70,7 @@ const es = {
   },
   plusa: {
     titulo: "Plusa",
+    tituloPagina: "Plusa",
     ambito: "Marca y ecosistema de apps · Euskal Herria",
     rol: "Marca y ecosistema de apps",
     entrada: "La casa común de la familia +: una marca, un lanzador móvil para llevar todos los servicios en un solo icono y un panel privado para gobernarlos.",
@@ -111,9 +112,10 @@ const es = {
   },
   bideplus: {
     titulo: "Bideplus (Bide+)",
+    tituloPagina: "Bideplus, una app de Plusa",
     ambito: "Movilidad · Euskal Herria",
     entrada: "Todo el transporte público de Euskal Herria en una sola app: horarios, tiempo real y rutas.",
-    descripcion: "Bideplus (Bide+): de una queja en casa a 16 redes de transporte de Euskal Herria en una sola app, con tiempo real y el método publicado en abierto.",
+    descripcion: "Una queja en casa que se convirtió en Bideplus: 16 redes de transporte de Euskal Herria en una app gratuita, con tiempo real. La app está en bideplus.eus.",
     funciones: [
       { etiqueta: "01 · En tu parada, en directo", titulo: "Cuándo llega el próximo autobús, en tiempo real.", texto: "Ves al instante las próximas salidas de tu parada: línea, destino, minutos reales y si el vehículo va adelantado o con retraso.", dato: "Datos en tiempo real en tu parada" },
       { etiqueta: "02 · El viaje, en vivo", titulo: "Sigue el recorrido parada a parada.", texto: "Comprueba dónde está tu vehículo ahora mismo, qué paradas ha pasado y cuánto falta exactamente hasta tu destino.", dato: "Seguimiento en vivo parada a parada" },
@@ -125,6 +127,7 @@ const es = {
   },
   gasolinera: {
     titulo: "Gasolinera+",
+    tituloPagina: "Gasolinera+, una app de Plusa",
     ambito: "Energía y vehículo · España · Francia · Portugal",
     entrada: "La gasolinera más barata cerca de ti, con los precios oficiales de hoy, y lo que gasta de verdad tu coche.",
     descripcion: "Gasolinera+: los precios oficiales de hoy en España, Francia y Portugal, rutas calculadas en el móvil y el consumo real de tu coche. Gratis y con el código público.",
@@ -151,6 +154,7 @@ const es = {
   },
   galdutakoak: {
     titulo: "Galdutakoak",
+    tituloPagina: "Galdutakoak",
     ambito: "CIFP Zornotza · Ayuntamiento de Bermeo · 2026",
     rol: "Aplicación Java y Docker",
     descripcion: "Galdutakoak: la aplicación Java y el sistema con Docker para el servicio de objetos perdidos del Ayuntamiento de Bermeo, un reto de 1º de DAW en CIFP Zornotza.",
@@ -196,6 +200,7 @@ const eu: TextosCasos = {
   },
   plusa: {
     titulo: "Plusa",
+    tituloPagina: "Plusa",
     ambito: "Marka eta app-ekosistema · Euskal Herria",
     rol: "Marka eta app-ekosistema",
     entrada: "+ familiaren etxe komuna: marka bat, zerbitzu guztiak ikono bakar batean eramateko mugikorreko abiarazlea eta dena gobernatzeko panel pribatua.",
@@ -237,9 +242,10 @@ const eu: TextosCasos = {
   },
   bideplus: {
     titulo: "Bideplus (Bide+)",
+    tituloPagina: "Bideplus, Plusa-ren aplikazioa",
     ambito: "Mugikortasuna · Euskal Herria",
     entrada: "Euskal Herriko garraio publiko osoa aplikazio bakarrean: ordutegiak, denbora errealean eta ibilbideak.",
-    descripcion: "Bideplus (Bide+): etxeko kexa batetik Euskal Herriko 16 garraio-sare aplikazio bakarrean, denbora errealarekin eta metodoa irekian argitaratuta.",
+    descripcion: "Etxeko kexa bat Bideplus bihurtu zen: Euskal Herriko 16 garraio-sare doako aplikazio batean, denbora errealean. Aplikazioa bideplus.eus-en dago.",
     funciones: [
       { etiqueta: "01 · Zure geltokian, zuzenean", titulo: "Hurrengo autobusa noiz datorren, denbora errealean.", texto: "Zure geltokiko hurrengo irteerak berehala ikusten dituzu: linea, helmuga, geratzen diren minutuak eta aurreratuta edo atzeratuta datorren.", dato: "Zure geltokiko datu erreala" },
       { etiqueta: "02 · Bidaia, zuzenean", titulo: "Jarraitu zure autobusa geltokiz geltoki.", texto: "Ikusi non dagoen ibilgailua orain bertan, zein geltoki pasatu dituen eta zenbat geratzen zaion zure helmugara iristeko.", dato: "Ibilbidea zuzenean eguneratua" },
@@ -251,6 +257,7 @@ const eu: TextosCasos = {
   },
   gasolinera: {
     titulo: "Gasolinera+",
+    tituloPagina: "Gasolinera+, Plusa-ren aplikazioa",
     ambito: "Energia eta ibilgailua · Espainia · Frantzia · Portugal",
     entrada: "Zure ondoko gasolindegirik merkeena, gaurko prezio ofizialekin, eta zure autoak benetan zenbat gastatzen duen.",
     descripcion: "Gasolinera+: gaurko prezio ofizialak Espainian, Frantzian eta Portugalen, mugikorrean kalkulatutako ibilbideak eta zure autoaren benetako kontsumoa. Doan eta kode publikoarekin.",
@@ -277,6 +284,7 @@ const eu: TextosCasos = {
   },
   galdutakoak: {
     titulo: "Galdutakoak",
+    tituloPagina: "Galdutakoak",
     ambito: "CIFP Zornotza · Bermeoko Udala · 2026",
     rol: "Java aplikazioa eta Docker",
     descripcion: "Galdutakoak: Java aplikazioa eta Dockerrekin muntatutako sistema Bermeoko Udalaren galdutako objektuen zerbitzurako, CIFP Zornotzako DAWko 1. mailako erronka.",
@@ -320,6 +328,7 @@ const en: TextosCasos = {
   },
   plusa: {
     titulo: "Plusa",
+    tituloPagina: "Plusa",
     ambito: "App brand & ecosystem · Basque Country",
     rol: "App brand & ecosystem",
     entrada: "The common home for the + family: a brand, an installable mobile launcher keeping every service in one icon, and a private dashboard to run them all.",
@@ -361,9 +370,10 @@ const en: TextosCasos = {
   },
   bideplus: {
     titulo: "Bideplus (Bide+)",
+    tituloPagina: "Bideplus, an app by Plusa",
     ambito: "Mobility · Basque Country",
     entrada: "All the public transport in the Basque Country in one app: timetables, real time and routes.",
-    descripcion: "Bideplus (Bide+): from a complaint at home to 16 Basque transport networks in one app, with real-time data and an openly published method.",
+    descripcion: "A complaint at home that became Bideplus: 16 Basque transport networks in one free app, with real-time data. The app lives at bideplus.eus.",
     funciones: [
       { etiqueta: "01 · Live at your stop", titulo: "When the next bus is due, in real time.", texto: "See upcoming departures from your stop right away: line, destination, live minutes and whether the vehicle is running early or late.", dato: "Live real-time stop arrivals" },
       { etiqueta: "02 · Your trip, live", titulo: "Follow the journey stop by stop.", texto: "Check where your vehicle is right now, which stops it has passed and how long is left until your destination.", dato: "Stop-by-stop live tracking" },
@@ -375,6 +385,7 @@ const en: TextosCasos = {
   },
   gasolinera: {
     titulo: "Gasolinera+",
+    tituloPagina: "Gasolinera+, an app by Plusa",
     ambito: "Energy and vehicles · Spain · France · Portugal",
     entrada: "The cheapest petrol station near you, at today's official prices, and what your car really costs to run.",
     descripcion: "Gasolinera+: today's official fuel prices in Spain, France and Portugal, routes worked out on your phone and your car's real consumption. Free, with public code.",
@@ -401,6 +412,7 @@ const en: TextosCasos = {
   },
   galdutakoak: {
     titulo: "Galdutakoak",
+    tituloPagina: "Galdutakoak",
     ambito: "CIFP Zornotza · Bermeo Town Hall · 2026",
     rol: "Java application and Docker",
     descripcion: "Galdutakoak: the Java application and Docker-based system for Bermeo Town Hall's lost property service, a first-year DAW challenge at CIFP Zornotza.",

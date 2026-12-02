@@ -133,7 +133,7 @@ const es = {
     barras: ["Bideplus", "App oficial de Bizkaibus", "Horario publicado"],
     nota: "555.744 predicciones emparejadas durante seis días en 59 paradas de Bizkaia.",
     texto3: "Además, Bide+ tiene un planificador de rutas propio que funciona dentro del móvil, horarios sin conexión, cuatro idiomas y ningún rastreador.",
-    abrir: "Abrir Bideplus",
+    abrir: "Abrir bideplus.eus",
     estudio: "Leer el estudio",
   },
   directo: {
@@ -377,7 +377,7 @@ const eu: Textos = {
     barras: ["Bideplus", "Bizkaibusen app ofiziala", "Argitaratutako ordutegia"],
     nota: "555.744 iragarpen parekatu, sei egunez, Bizkaiko 59 geltokitan.",
     texto3: "Gainera, Bide+ek ibilbide-planifikatzaile propioa du mugikorraren barruan, konexiorik gabeko ordutegiak, lau hizkuntza eta jarraitzailerik ez.",
-    abrir: "Bideplus ireki",
+    abrir: "bideplus.eus ireki",
     estudio: "Ikerketa irakurri",
   },
   directo: {
@@ -614,7 +614,7 @@ const en: Textos = {
     barras: ["Bideplus", "Official Bizkaibus app", "Published timetable"],
     nota: "555,744 paired predictions over six days at 59 stops in Bizkaia.",
     texto3: "Bide+ also has its own journey planner that runs on the phone, offline timetables, four languages and no trackers.",
-    abrir: "Open Bideplus",
+    abrir: "Open bideplus.eus",
     estudio: "Read the study",
   },
   directo: {
