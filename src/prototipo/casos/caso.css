@@ -565,6 +565,22 @@
   fill: #FF7A1A;
 }
 
+.cs-bermeo .cs-entrada {
+  background-color: #0A0A0C;
+}
+
+.cs-bermeo .cs-entrada-punto {
+  fill: #355BFF;
+}
+
+.cs-plusa .cs-entrada {
+  background-color: #0D0D0F;
+}
+
+.cs-entrada-cruz-plusa {
+  opacity: 0;
+}
+
 .cs-marca-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 260px);

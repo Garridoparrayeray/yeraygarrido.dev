@@ -38,6 +38,8 @@ const APP_USO_CASO: Partial<Record<ClaveCaso, string>> = {
   "gasolinera-plus": "gasolinera-plus",
 };
 
+const CASOS_CON_ENTRADA = new Set<ClaveCaso>(["bideplus", "gasolinera-plus", "galdutakoak", "plusa"]);
+
 const BARRAS = [
   { clase: "bide", valor: 64 },
   { clase: "oficial", valor: 39 },
@@ -606,6 +608,7 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
   const [ampliada, setAmpliada] = useState<Imagen | null>(null);
   const raiz = useRef<HTMLDivElement>(null);
   const appUso = APP_USO_CASO[clave];
+  const conEntrada = CASOS_CON_ENTRADA.has(clave);
   useEffect(() => {
     const el = raiz.current;
     if (!el) {
@@ -738,15 +741,60 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
     };
 
     let giroCarga: gsap.core.Tween | null = null;
-    if (appUso && capaCarga && conMovimiento) {
-      const puntoCarga = capaCarga.querySelector<SVGPathElement>(".cs-entrada-punto");
-      const circulo = "M1834.8,-73.9a89.9,89.9 0 1,0 179.8,0a89.9,89.9 0 1,0 -179.8,0z";
-      const cruz = "M1897.7,-178.9h54v78h78v54h-78v78h-54v-78h-78v-54h78z";
+    const esperarListo = () =>
+      appUso ? Promise.all([document.fonts.ready, esperarUsoApp(appUso)]) : document.fonts.ready;
+
+    if (conEntrada && capaCarga && conMovimiento) {
       let listo = false;
-      Promise.all([document.fonts.ready, esperarUsoApp(appUso)]).then(() => {
+      esperarListo().then(() => {
         listo = true;
       });
-      if (puntoCarga) {
+      const cruzPlusa = capaCarga.querySelector<SVGGElement>(".cs-entrada-cruz-plusa");
+      const quesitosCarga = capaCarga.querySelector<SVGGElement>(".cs-entrada-quesitos");
+      const puntoCarga = capaCarga.querySelector<SVGPathElement>(".cs-entrada-punto");
+
+      if (cruzPlusa && quesitosCarga) {
+        gsap.set(cruzPlusa, { autoAlpha: 0, scale: 0.62, svgOrigin: "1924.7 -73.9" });
+        const cerrarPlusa = () => {
+          if (cancelado) {
+            return;
+          }
+          const cierre = gsap.timeline({
+            onComplete: () => {
+              window.requestAnimationFrame(() => arrancarAnimaciones());
+            },
+          });
+          cierre.to(cruzPlusa, { autoAlpha: 0, scale: 0.62, svgOrigin: "1924.7 -73.9", duration: 0.18, ease: "power2.in" }, 0);
+          cierre.to(quesitosCarga, { autoAlpha: 1, scale: 1, svgOrigin: "1924.7 -73.9", duration: 0.2, ease: "power2.out" }, 0.04);
+        };
+        const girarPlusa = () => {
+          if (cancelado) {
+            return;
+          }
+          giroCarga = gsap.to(cruzPlusa, {
+            rotation: "+=360",
+            svgOrigin: "1924.7 -73.9",
+            duration: 0.52,
+            ease: "power2.inOut",
+            onComplete: () => {
+              if (cancelado) {
+                return;
+              }
+              if (!listo) {
+                girarPlusa();
+              } else {
+                cerrarPlusa();
+              }
+            },
+          });
+        };
+        const inicioPlusa = gsap.timeline();
+        inicioPlusa.to(quesitosCarga, { autoAlpha: 0, scale: 0.55, svgOrigin: "1924.7 -73.9", duration: 0.18, ease: "power2.in" }, 0.1);
+        inicioPlusa.to(cruzPlusa, { autoAlpha: 1, scale: 1.08, svgOrigin: "1924.7 -73.9", duration: 0.22, ease: "power2.out" }, 0.14);
+        inicioPlusa.call(girarPlusa, [], 0.2);
+      } else if (puntoCarga) {
+        const circulo = "M1834.8,-73.9a89.9,89.9 0 1,0 179.8,0a89.9,89.9 0 1,0 -179.8,0z";
+        const cruz = "M1897.7,-178.9h54v78h78v54h-78v78h-54v-78h-78v-54h78z";
         const cerrarCarga = () => {
           if (cancelado) {
             return;
@@ -785,12 +833,12 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
         inicioCarga.to(puntoCarga, { scale: 1.16, svgOrigin: "1924.7 -73.9", duration: 0.2, ease: "power2.out" }, 0.12);
         inicioCarga.call(girarCarga, [], 0.18);
       } else {
-        Promise.all([document.fonts.ready, esperarUsoApp(appUso)]).then(() => {
+        esperarListo().then(() => {
           window.requestAnimationFrame(() => arrancarAnimaciones());
         });
       }
-    } else if (appUso) {
-      Promise.all([document.fonts.ready, esperarUsoApp(appUso)]).then(() => {
+    } else if (conEntrada) {
+      esperarListo().then(() => {
         window.requestAnimationFrame(() => arrancarAnimaciones());
       });
     } else {
@@ -806,7 +854,7 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
       limpiarCifras.forEach((fn) => fn());
       ctx.revert();
     };
-  }, [clave, appUso]);
+  }, [clave, appUso, conEntrada]);
   const alPulsar = (evento: MouseEvent<HTMLDivElement>) => {
     const imagen = (evento.target as Element).closest("img[data-ampliar]") as HTMLImageElement | null;
     if (imagen) {
@@ -828,11 +876,29 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
   }
   return (
     <div className={`tr cs ${TEMAS[clave]}`} onClick={alPulsar} ref={raiz}>
-      {appUso && (
+      {conEntrada && (
         <div className="tr-entrada cs-entrada" aria-hidden="true">
           <svg className="tr-entrada-logo" viewBox="-87.8 -859.8 2196.3 969.7">
             <path fill="#F5F3EE" d={LETRAS_YG} />
-            <path className="cs-entrada-punto" fill="#D5C6B1" d="M1834.8,-73.9a89.9,89.9 0 1,0 179.8,0a89.9,89.9 0 1,0 -179.8,0z" />
+            {clave === "plusa" ? (
+              <>
+                <g className="cs-entrada-quesitos" transform="rotate(-53 1924.7 -73.9)">
+                  <path fill="#FFFFFF" d="M1924.7,-73.9 L1924.7,-163.8 A89.9,89.9 0 0,1 2014.6,-73.9 Z" />
+                  <path fill="#FF7A1A" d="M1924.7,-73.9 L2014.6,-73.9 A89.9,89.9 0 0,1 1924.7,16.0 Z" />
+                  <path fill="#E2577C" d="M1924.7,-73.9 L1924.7,16.0 A89.9,89.9 0 0,1 1834.8,-73.9 Z" />
+                  <path fill="#3FB68B" d="M1924.7,-73.9 L1834.8,-73.9 A89.9,89.9 0 0,1 1924.7,-163.8 Z" />
+                </g>
+                <g className="cs-entrada-cruz-plusa">
+                  <g transform="translate(1924.7 -73.9) scale(0.56) rotate(-8)">
+                    {PIEZAS_PLUSA.map((pieza) => (
+                      <rect key={pieza.clave} x={pieza.x} y={pieza.y} width={pieza.w} height={pieza.h} rx="10" fill={pieza.color} />
+                    ))}
+                  </g>
+                </g>
+              </>
+            ) : (
+              <path className="cs-entrada-punto" fill="#D5C6B1" d="M1834.8,-73.9a89.9,89.9 0 1,0 179.8,0a89.9,89.9 0 1,0 -179.8,0z" />
+            )}
           </svg>
         </div>
       )}
