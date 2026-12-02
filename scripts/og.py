@@ -157,13 +157,14 @@ body {{ width: 1584px; height: 396px; }}
 .texto {{ position: absolute; left: 760px; top: 52px; right: 64px; }}
 .lema {{ font-family: Bricolage, sans-serif; font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }}
 .sub {{ margin-top: 12px; font-size: 24px; font-weight: 400; color: #CFC8C0; }}
+.sub strong {{ font-weight: 600; color: #FFFFFF; }}
 .chips {{ position: absolute; right: 64px; bottom: 50px; }}
 .chip {{ height: 58px; font-size: 21px; padding: 0 22px 0 9px; }}
 .chip img {{ width: 40px; height: 40px; border-radius: 10px; }}
 .franja {{ height: 12px; }}
 </style></head><body>
 <div class="logo">{LOGO_YG}</div>
-<div class="texto"><p class="lema">{lema}</p><p class="sub">{sub}</p></div>
+<div class="texto"><p class="lema">{lema}</p><p class="sub">{sub} · <strong>yeraygarrido.dev</strong></p></div>
 <div class="chips">{chips_familia()}</div>
 <div class="franja">{franja(COLORES_FAMILIA)}</div>
 </body></html>"""
@@ -177,7 +178,8 @@ def kofi():
     html_bloques = "".join(f'<div class="app"><img src="{ICONOS[clave]}" /><div><strong>{nombre}</strong><span>{texto}</span></div></div>' for clave, nombre, texto in bloques)
     return f"""<!doctype html><html><head><meta charset="utf-8" /><style>{BASE}
 body {{ width: 1500px; height: 500px; }}
-.apps {{ position: absolute; left: 90px; right: 90px; top: 0; bottom: 14px; display: flex; align-items: center; justify-content: space-between; }}
+.apps {{ position: absolute; left: 90px; right: 90px; top: 0; bottom: 70px; display: flex; align-items: center; justify-content: space-between; }}
+.web {{ position: absolute; right: 90px; bottom: 44px; font-size: 25px; font-weight: 600; color: #CFC8C0; }}
 .app {{ display: flex; align-items: center; gap: 34px; width: 620px; }}
 .app img {{ flex: none; width: 176px; height: 176px; border-radius: 40px; }}
 .app strong {{ display: block; font-family: Bricolage, sans-serif; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; }}
@@ -185,6 +187,7 @@ body {{ width: 1500px; height: 500px; }}
 .franja {{ height: 14px; }}
 </style></head><body>
 <div class="apps">{html_bloques}</div>
+<span class="web">yeraygarrido.dev</span>
 <div class="franja">{franja(["#FF7A1A", "#3FB68B"])}</div>
 </body></html>"""
 
