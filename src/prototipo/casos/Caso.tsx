@@ -140,7 +140,7 @@ function FranjaPlusa() {
 
 function CasoPlusa() {
   const capturas = [
-    { src: "/img/trayecto/plusa-panel.webp", alt: C.plusa.capturas[0], ancho: 1440, alto: 900 },
+    { src: "/img/trayecto/plusa-panel.webp", alt: C.plusa.capturas[0], ancho: 1440, alto: 1047 },
     { src: "/img/trayecto/plusa-lanzador.webp", alt: C.plusa.capturas[1], ancho: 1440, alto: 900 },
     { src: "/img/trayecto/plusa-web.webp", alt: C.plusa.capturas[2], ancho: 1440, alto: 900 },
   ];
