@@ -322,6 +322,8 @@ export default function Trayecto() {
   const crecimientoRef = useRef<HTMLDivElement>(null);
   const introFolletoRef = useRef<gsap.core.Timeline | null>(null);
   const folletoAnimadoRef = useRef(false);
+  const enCrecimientoRef = useRef(false);
+  const proyectoCrecimientoRef = useRef<0 | 1>(0);
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [ampliada, setAmpliada] = useState<Imagen | null>(null);
   const [proyectoCrecimiento, setProyectoCrecimiento] = useState<0 | 1>(0);
@@ -349,6 +351,11 @@ export default function Trayecto() {
   }, []);
 
   useEffect(() => {
+    proyectoCrecimientoRef.current = proyectoCrecimiento;
+    const cab = raiz.current?.querySelector(".tr-cab");
+    if (cab) {
+      cab.classList.toggle("en-bermeo", enCrecimientoRef.current && proyectoCrecimiento === 1);
+    }
     const idFrame = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
@@ -1075,6 +1082,18 @@ export default function Trayecto() {
           },
         });
       });
+      const crecimientoEl = el.querySelector("#parada-3") as HTMLElement | null;
+      if (crecimientoEl) {
+        ScrollTrigger.create({
+          trigger: crecimientoEl,
+          start: "top 58%",
+          end: "bottom 38%",
+          onToggle: (disparo) => {
+            enCrecimientoRef.current = disparo.isActive;
+            cabecera.classList.toggle("en-bermeo", disparo.isActive && proyectoCrecimientoRef.current === 1);
+          },
+        });
+      }
       const kmCabecera = el.querySelector(".tr-cab-km") as HTMLElement;
       let kmPintado = 0;
       if (escritorio) {

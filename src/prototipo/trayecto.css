@@ -185,6 +185,10 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
   fill: #3FB68B;
 }
 
+.tr-cab.en-bermeo .tr-logo circle {
+  fill: #355BFF;
+}
+
 .tr-cab.en-plusa .tr-logo-punto {
   opacity: 0;
 }

@@ -44,11 +44,19 @@ const BARRAS = [
   { clase: "horario", valor: 16 },
 ];
 
-const FOTOS_FOLLETO = [
-  [{ src: "/img/trayecto/triptico-equipo.webp", ancho: 700, alto: 1620, alt: "" }],
-  [{ src: "/img/trayecto/triptico-portal.webp", ancho: 700, alto: 1624, alt: "" }, { src: "/img/trayecto/bermeo-portal.webp", ancho: 1400, alto: 740, alt: T.p3.capturaPortal }],
-  [{ src: "/img/trayecto/triptico-java.webp", ancho: 700, alto: 1620, alt: "" }, { src: "/img/trayecto/bermeo-panel.webp", ancho: 1400, alto: 801, alt: T.p3.capturaPanel }],
-  [{ src: "/img/trayecto/triptico-arquitectura.webp", ancho: 700, alto: 1624, alt: "" }],
+const VISTAS_BERMEO = [
+  { src: "/img/trayecto/bermeo-panel.webp", ancho: 1400, alto: 801 },
+  { src: "/img/trayecto/bermeo-portal.webp", ancho: 1400, alto: 740 },
+  { src: "/img/trayecto/bermeo-modelo-datos.webp", ancho: 1600, alto: 969 },
+  { src: "/img/trayecto/diapo-arquitectura.webp", ancho: 1600, alto: 901 },
+];
+
+const TRIPTICO_BERMEO = [
+  { src: "/img/trayecto/triptico-portada.webp", ancho: 700, alto: 1624 },
+  { src: "/img/trayecto/triptico-equipo.webp", ancho: 700, alto: 1620 },
+  { src: "/img/trayecto/triptico-portal.webp", ancho: 700, alto: 1624 },
+  { src: "/img/trayecto/triptico-java.webp", ancho: 700, alto: 1620 },
+  { src: "/img/trayecto/triptico-arquitectura.webp", ancho: 700, alto: 1624 },
 ];
 
 const DIAPOS = ["diapo-portada", "diapo-arquitectura", "diapo-ecodiseno", "diapo-retos"];
@@ -387,42 +395,84 @@ function CasoGaldutakoak() {
         titulo={C.galdutakoak.titulo}
         entrada={T.p3.texto}
         acciones={<Externo className="tr-boton tr-boton-claro" href="https://github.com/Garridoparrayeray/Talde14_Erronka_CIFPZornotzaLHII">{T.p3.codigo}</Externo>}
-        visual={<img className="cs-triptico" data-ampliar="si" src="/img/trayecto/triptico-portada.webp" alt={C.galdutakoak.portada} width={700} height={1624} decoding="async" />}
-      />
-      {FOLLETO.map((paso, i) => {
-        let claseFotos = "cs-fotos";
-        if (FOTOS_FOLLETO[i].length > 1) {
-          claseFotos = "cs-fotos cs-fotos-dobles";
+        extra={
+          <ul className="tr-metricas">
+            {CIFRAS_BERMEO.map((cifra) => (
+              <li key={cifra.texto}>
+                <strong>{cifra.valor}</strong> <span>{cifra.texto}</span>
+              </li>
+            ))}
+          </ul>
         }
-        return (
-          <section key={paso.titulo} className="cs-seccion cs-bloque">
-            <div>
-              <h2 className="cs-h2">{paso.titulo}</h2>
-              <p className="tr-texto">{paso.texto}</p>
+        visual={
+          <figure className="cs-bermeo-ventana">
+            <div className="cs-bermeo-barra" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>Galdutakoak · JavaFX</span>
             </div>
-            <div className={claseFotos}>
-              {FOTOS_FOLLETO[i].map((foto) => (
-                <img key={foto.src} data-ampliar="si" src={foto.src} alt={foto.alt || paso.titulo} width={foto.ancho} height={foto.alto} loading="lazy" decoding="async" />
-              ))}
-            </div>
-          </section>
-        );
-      })}
+            <img data-ampliar="si" src="/img/trayecto/bermeo-panel.webp" alt={C.galdutakoak.portada} width={1400} height={801} decoding="async" />
+          </figure>
+        }
+      />
       <section className="cs-seccion">
-        <ul className="tr-cifras">
-          {CIFRAS_BERMEO.map((cifra) => (
-            <li key={cifra.texto} className="tr-cifra" data-valor={cifra.valor}>
-              <span className="tr-cifra-num">{cifra.valor}</span>
-              <span className="tr-cifra-texto">{cifra.texto}</span>
+        <h2 className="cs-h2">{C.galdutakoak.appTitulo}</h2>
+        <p className="tr-texto">{C.galdutakoak.appTexto}</p>
+        <div className="cs-bermeo-vistas">
+          {C.galdutakoak.vistas.map((vista, i) => (
+            <article key={vista.etiqueta} className="cs-bermeo-vista">
+              <figure className="cs-bermeo-captura">
+                <img
+                  data-ampliar="si"
+                  src={VISTAS_BERMEO[i].src}
+                  alt={vista.titulo}
+                  width={VISTAS_BERMEO[i].ancho}
+                  height={VISTAS_BERMEO[i].alto}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div className="cs-bermeo-vista-texto">
+                <p className="cs-ficha-etiqueta">{vista.etiqueta}</p>
+                <h3>{vista.titulo}</h3>
+                <p className="cs-ficha-texto">{vista.texto}</p>
+                <span className="cs-ficha-dato">{vista.dato}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.galdutakoak.historiaTitulo}</h2>
+        <ul className="cs-bermeo-historia">
+          {FOLLETO.map((paso) => (
+            <li key={paso.titulo} className="cs-pilar">
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
             </li>
           ))}
         </ul>
+        <div className="cs-bermeo-triptico">
+          {TRIPTICO_BERMEO.map((panel, i) => (
+            <img
+              key={panel.src}
+              data-ampliar="si"
+              src={panel.src}
+              alt={C.galdutakoak.tripticoAlt[i]}
+              width={panel.ancho}
+              height={panel.alto}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </div>
       </section>
       <section className="cs-seccion">
         <h2 className="cs-h2">{C.galdutakoak.presentacionTitulo}</h2>
         <p className="tr-texto">{T.p3.presentacion}</p>
         <p className="tr-texto">{C.galdutakoak.presentacionTexto}</p>
-        <div className="cs-diapos">
+        <div className="cs-diapos cs-diapos-bermeo">
           {DIAPOS.map((diapo, i) => (
             <img key={diapo} data-ampliar="si" src={`/img/trayecto/${diapo}.webp`} alt={C.galdutakoak.diapos[i]} width={1600} height={901} loading="lazy" decoding="async" />
           ))}
