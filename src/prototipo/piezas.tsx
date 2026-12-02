@@ -135,6 +135,7 @@ export const animarCifra = (nodo: HTMLElement, disparador?: HTMLElement, retraso
   let disparadorScroll: ScrollTrigger | null = null;
   const arrancar = () => {
     const cuenta = { n: 0 };
+    nodo.style.width = `${nodo.getBoundingClientRect().width}px`;
     nodo.textContent = formatear(0);
     animacion = gsap.to(cuenta, {
       n: meta,
@@ -146,6 +147,7 @@ export const animarCifra = (nodo: HTMLElement, disparador?: HTMLElement, retraso
       },
       onComplete: () => {
         nodo.textContent = texto;
+        nodo.style.width = "";
       },
     });
   };
@@ -167,6 +169,7 @@ export const animarCifra = (nodo: HTMLElement, disparador?: HTMLElement, retraso
       animacion.kill();
     }
     nodo.textContent = texto;
+    nodo.style.width = "";
   };
 };
 
@@ -338,7 +341,6 @@ export type Metrica = { valor: string; texto: string };
 type UsoCrudo = { visitors: number; visits: number } | null;
 
 const usoCrudoPlusa: Record<string, Promise<UsoCrudo>> = {};
-const usoCrudoResuelto: Record<string, UsoCrudo | undefined> = {};
 
 const SEPARADOR_MILES = { es: ".", eu: ".", en: "," };
 
@@ -355,17 +357,11 @@ const pedirUsoCrudo = (app: string): Promise<UsoCrudo> => {
       })
       .then((datos: { visitors: number | null; visits: number | null }) => {
         if (typeof datos.visitors !== "number" || typeof datos.visits !== "number") {
-          usoCrudoResuelto[app] = null;
           return null;
         }
-        const resultado = { visitors: datos.visitors, visits: datos.visits };
-        usoCrudoResuelto[app] = resultado;
-        return resultado;
+        return { visitors: datos.visitors, visits: datos.visits };
       })
-      .catch(() => {
-        usoCrudoResuelto[app] = null;
-        return null;
-      });
+      .catch(() => null);
   }
   return usoCrudoPlusa[app];
 };
@@ -382,12 +378,13 @@ const aMetricasUso = (datos: UsoCrudo): Metrica[] => {
 
 const pedirUso = (app: string): Promise<Metrica[]> => pedirUsoCrudo(app).then(aMetricasUso);
 
+const USO_PENDIENTE: Metrica[] = T.uso.pendiente.map((texto) => ({ valor: "…", texto }));
+
 // Slugs públicos activos en plusa.es/api/public/apps/<slug>/uso.
 // Cuando expongas plusa.es o yeraygarrido.dev en esa API, añade aquí su slug y se suman automáticamente.
 export const APPS_USO_GLOBAL = ["bide-plus", "gasolinera-plus"];
 
 let usoGlobalPromesa: Promise<UsoCrudo> | null = null;
-let usoGlobalResuelto: UsoCrudo | undefined = undefined;
 
 const pedirUsoGlobal = (): Promise<UsoCrudo> => {
   if (!usoGlobalPromesa) {
@@ -402,9 +399,10 @@ const pedirUsoGlobal = (): Promise<UsoCrudo> => {
           conDatos = true;
         }
       });
-      const total = conDatos ? { visitors, visits } : null;
-      usoGlobalResuelto = total;
-      return total;
+      if (!conDatos) {
+        return null;
+      }
+      return { visitors, visits };
     });
   }
   return usoGlobalPromesa;
@@ -459,9 +457,7 @@ const aPruebasPortada = (total: UsoCrudo): Metrica[] => {
 const PRUEBAS_CARGANDO: Metrica[] = T.portada.pruebas;
 
 export function PruebasPortada() {
-  const [items, setItems] = useState<Metrica[]>(() =>
-    usoGlobalResuelto !== undefined ? aPruebasPortada(usoGlobalResuelto) : PRUEBAS_CARGANDO
-  );
+  const [items, setItems] = useState<Metrica[]>(PRUEBAS_CARGANDO);
   useEffect(() => {
     let activo = true;
     pedirUsoGlobal().then((total) => {
@@ -487,9 +483,7 @@ export function PruebasPortada() {
 }
 
 export function MetricasVivas({ app, fijas }: { app: string; fijas: Metrica[] }) {
-  const [uso, setUso] = useState<Metrica[]>(() =>
-    usoCrudoResuelto[app] !== undefined ? aMetricasUso(usoCrudoResuelto[app] as UsoCrudo) : []
-  );
+  const [uso, setUso] = useState<Metrica[]>(USO_PENDIENTE);
   useEffect(() => {
     let activo = true;
     pedirUso(app).then((lista) => {

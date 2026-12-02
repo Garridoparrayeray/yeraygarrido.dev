@@ -699,6 +699,7 @@ export default function Trayecto() {
         }
         etiqueta.style.alignItems = eje;
       });
+      el.classList.add("tr-etq-listas");
       const punto = ruta.getPointAtLength(largoRuta * tElantxobe);
       enElantxobe = { x: punto.x, y: punto.y };
       onda.setAttribute("cx", String(enElantxobe.x));
@@ -1417,10 +1418,9 @@ export default function Trayecto() {
         entrada.set(logoCabecera, { autoAlpha: 0 }, 0);
         entrada.set([bola, punto], { visibility: "hidden" }, 0);
         entrada.set(".tr-cab .tr-menu, .tr-cab .tr-idiomas, .tr-cab-accion", { autoAlpha: 0 }, 0);
-        entrada.from(logoEntrada, { autoAlpha: 0, scale: 0.93, transformOrigin: "50% 50%", duration: 0.45 }, 0);
-        entrada.to(puntoEntrada, { morphSVG: cruz, duration: 0.24, ease: "power2.inOut" }, 0.42);
-        entrada.to(puntoEntrada, { scale: 1.16, svgOrigin: "1924.7 -73.9", duration: 0.22, ease: "power2.out" }, 0.48);
-        entrada.call(girarCruz, [], 0.52);
+        entrada.to(puntoEntrada, { morphSVG: cruz, duration: 0.24, ease: "power2.inOut" }, 0);
+        entrada.to(puntoEntrada, { scale: 1.16, svgOrigin: "1924.7 -73.9", duration: 0.22, ease: "power2.out" }, 0.06);
+        entrada.call(girarCruz, [], 0.1);
 
         window.addEventListener("wheel", acelerarEntrada, { passive: true });
         window.addEventListener("scroll", acelerarSiScroll, { passive: true });
@@ -1476,7 +1476,7 @@ export default function Trayecto() {
               scrollTrigger: { trigger: giro, start: "top top", end: "+=65%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
             });
             giroTl.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.04, duration: 1.0, ease: "none" }, 0);
-            giroTl.fromTo(palabras.words, { opacity: 0.16, y: 14 }, { opacity: 1, y: 0, stagger: 0.075, duration: 0.42, ease: "power2.out" }, 0.04);
+            giroTl.fromTo(palabras.words, { opacity: 0.5, y: 14 }, { opacity: 1, y: 0, stagger: 0.075, duration: 0.42, ease: "power2.out" }, 0.04);
             giroTl.fromTo(".tr-giro-regla", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, ">-0.1");
             giroTl.from(".tr-giro-nota", { autoAlpha: 0, y: 20, duration: 0.5, ease: "power2.out" }, ">-0.25");
             giroTl.to({}, { duration: 0.2 });
@@ -1486,7 +1486,7 @@ export default function Trayecto() {
               scrollTrigger: { trigger: giro, start: "top 86%", once: true },
             });
             giroMovil.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.65, ease: "power2.out" }, 0);
-            giroMovil.fromTo(palabras.words, { opacity: 0.16, y: 12 }, { opacity: 1, y: 0, stagger: 0.028, duration: 0.36, ease: "power3.out" }, 0.04);
+            giroMovil.fromTo(palabras.words, { opacity: 0.5, y: 12 }, { opacity: 1, y: 0, stagger: 0.028, duration: 0.36, ease: "power3.out" }, 0.04);
             giroMovil.fromTo(".tr-giro-regla", { scaleX: 0 }, { scaleX: 1, duration: 0.48, ease: "power3.out" }, 0.32);
             giroMovil.from(".tr-giro-nota", { autoAlpha: 0, y: 14, duration: 0.45, ease: "power3.out" }, 0.42);
           }

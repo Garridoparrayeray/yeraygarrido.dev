@@ -824,6 +824,11 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
   color: var(--gris);
   white-space: nowrap;
   pointer-events: none;
+  visibility: hidden;
+}
+
+.tr-etq-listas .tr-etq {
+  visibility: visible;
 }
 
 .tr-etq {
@@ -928,6 +933,14 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
   place-items: center;
   background-color: var(--noche);
   pointer-events: none;
+  animation: tr-entrada-fin 0.4s ease 7s forwards;
+}
+
+@keyframes tr-entrada-fin {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 .tr-entrada-logo {
@@ -1035,7 +1048,6 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
   font-size: 1.24rem;
   font-weight: 850;
   letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
   color: var(--hueso);
 }
 
@@ -1264,7 +1276,7 @@ img[data-ampliar="si"] {
   gap: 32px;
   padding: 4vh 0;
   border-top: 1px solid var(--tenue);
-  opacity: 0.32;
+  opacity: 0.62;
   transform: translate3d(-18px, 0, 0);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1846,7 +1858,7 @@ img[data-ampliar="si"] {
   color: var(--hueso);
   border: 0;
   background: transparent;
-  opacity: 0.34;
+  opacity: 0.75;
   cursor: pointer;
   transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1865,7 +1877,7 @@ img[data-ampliar="si"] {
 }
 
 .tr-crecimiento-tabs button:hover {
-  opacity: 0.72;
+  opacity: 0.9;
 }
 
 .tr-crecimiento-tabs button[aria-selected="true"] {

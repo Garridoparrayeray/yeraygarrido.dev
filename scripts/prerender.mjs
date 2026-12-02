@@ -133,8 +133,8 @@ const trasPintar = (html) => {
 };
 
 const plantillas = {
-  "index.html": enLinea(fs.readFileSync(path.join(DIST, "index.html"), "utf8")),
-  "caso.html": enLinea(fs.readFileSync(path.join(DIST, "caso.html"), "utf8")),
+  "index.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "index.html"), "utf8"))),
+  "caso.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "caso.html"), "utf8"))),
 };
 
 for (const nombre of Object.keys(plantillas)) {

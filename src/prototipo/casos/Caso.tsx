@@ -77,10 +77,10 @@ function Externo({ href, className, children }: { href: string; className: strin
   );
 }
 
-function Movil({ src, alt }: { src: string; alt: string }) {
+function Movil({ src, alt, carga = "lazy" }: { src: string; alt: string; carga?: "lazy" | "eager" }) {
   return (
     <figure className="tr-movil">
-      <img data-ampliar="si" src={src} alt={alt} width={540} loading="lazy" decoding="async" />
+      <img data-ampliar="si" src={src} alt={alt} width={540} loading={carga} decoding="async" />
     </figure>
   );
 }
@@ -170,7 +170,7 @@ function CasoPlusa() {
             ))}
           </ul>
         }
-        visual={<Movil src="/img/trayecto/plusa-app-inicio.webp" alt={C.plusa.funciones[2].titulo} />}
+        visual={<Movil src="/img/trayecto/plusa-app-inicio.webp" alt={C.plusa.funciones[2].titulo} carga="eager" />}
       />
       <FranjaPlusa />
       <div className="cs-plusa-claro">
