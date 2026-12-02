@@ -253,7 +253,7 @@ const eu: TextosCasos = {
     visitar: "plusa.es bisitatu",
     marcaTitulo: "Zergatik jaio zen Plusa",
     marcaTexto1: "Bide+ eta Gasolinera+ martxan zeudenean, yeraygarrido.dev eta YGArchiverekin batera, etxe komun bat behar zen: marka bakarra, arau berberak eta dena zaintzeko leku bakarra.",
-    marcaTexto2: "Logoak erdian «+» bat osatzen duten lau pieza ditu — familiako app bakoitzeko bat (Bide+, Gasolinera+, Gastro+ eta Gastro+ Business). Edozein app irekitzean, bere pieza bakarrik pizten da.",
+    marcaTexto2: "Logoak erdian «+» bat osatzen duten lau pieza ditu — familiako app bakoitzeko bat (Bide+, Gasolinera+, Gastro+ eta Gastro+ Business). Edozein app irekitzean, dagokion pieza bakarrik pizten da.",
     pilares: [
       { titulo: "Denontzat", texto: "Letra handia, kontraste altua eta lehen aldian ulertzen diren pantailak." },
       { titulo: "Zure datuak, zurean", texto: "Iragarkirik gabe, jarraipen-tresnarik gabe eta daturik saldu gabe. Pribatua zure mugikorrean geratzen da." },
@@ -266,10 +266,10 @@ const eu: TextosCasos = {
       { etiqueta: "02 · Lasterbide zuzenak", titulo: "Zuzenean gehien begiratzen duzun pantailara.", texto: "Gorde sarbide zehatzak — Gogokoenak, Abisuak, Nora zoaz?, Bizkaibus+ edo Prezioen mapa — ukitu alferrikakorik gabe.", dato: "Sarbide zuzenak" },
       { etiqueta: "03 · Neurrira egindako hasiera", titulo: "Zure app guztiak leku bakarrean.", texto: "Hasierako pantailak aktibatutako zerbitzuak bakarrik erakusten ditu, sareta edo zerrenda moduan, nahi duzunean editatzeko.", dato: "Ikono bakarra" },
       { etiqueta: "04 · Erdiko «+» botoia", titulo: "Gogokoenak eta prezioen mapa ukitu bakarrean.", texto: "Sakatu «+» edozein pantailatik zure geltoki gogokoenera edo gasolindegirik merkeenera berehala salto egiteko.", dato: "Sarbide azkarra" },
-      { etiqueta: "05 · Hizkuntzak eta abisuak", titulo: "Lau hizkuntza, konturik sortu gabe.", texto: "Aldatu berehala euskara, gaztelania, ingelesa eta frantsesaren artean, eguneratu ezer galdu gabe edo idatzi zuzenean.", dato: "EU · ES · EN · FR" },
+      { etiqueta: "05 · Hizkuntzak eta abisuak", titulo: "Lau hizkuntza, konturik sortu gabe.", texto: "Aldatu berehala euskararen, gaztelaniaren, ingelesaren eta frantsesaren artean, eguneratu ezer galdu gabe edo idatzi zuzenean.", dato: "EU · ES · EN · FR" },
       { etiqueta: "06 · Panel pribatua", titulo: "Barne-kudeaketa babestua mugikorretik.", texto: "Bi urratseko sarbide pribatua gorabeherak, kontsultak eta zerbitzu bakoitzaren egoera edonoiz kontrolatzeko.", dato: "Sarbide babestua" },
     ],
-    panelTitulo: "App guztiak gobernatzeko panel pribatu bat",
+    panelTitulo: "App guztiak kudeatzeko panel pribatu bat",
     panelTexto: "Web publikoaren atzean panel bakarra dago app bakoitzaren bisitak eta egoera zuzenean ikusteko, kontsultei erantzuteko eta bilerak antolatzeko.",
     capturas: [
       "Plusaren panel pribatua aplikazio guztien egoera eta zuzeneko trafikoarekin",
@@ -279,14 +279,14 @@ const eu: TextosCasos = {
   },
   bideplus: {
     titulo: "Bideplus (Bide+)",
-    tituloPagina: "Bideplus, Plusa-ren aplikazioa",
+    tituloPagina: "Bideplus, Plusaren aplikazioa",
     ambito: "Mugikortasuna · Euskal Herria",
     entrada: "Euskal Herriko garraio publiko osoa aplikazio bakarrean: ordutegiak, denbora errealean eta ibilbideak.",
     descripcion: "Etxeko kexa bat Bideplus bihurtu zen: Euskal Herriko 16 garraio-sare doako aplikazio batean, denbora errealean. Aplikazioa bideplus.eus-en dago.",
     funciones: [
       { etiqueta: "01 · Zure geltokian, zuzenean", titulo: "Hurrengo autobusa noiz datorren, denbora errealean.", texto: "Zure geltokiko hurrengo irteerak berehala ikusten dituzu: linea, helmuga, geratzen diren minutuak eta aurreratuta edo atzeratuta datorren.", dato: "Zure geltokiko datu erreala" },
       { etiqueta: "02 · Bidaia, zuzenean", titulo: "Jarraitu zure autobusa geltokiz geltoki.", texto: "Ikusi non dagoen ibilgailua orain bertan, zein geltoki pasatu dituen eta zenbat geratzen zaion zure helmugara iristeko.", dato: "Ibilbidea zuzenean eguneratua" },
-      { etiqueta: "03 · Ordutegiak eta linea mapan", titulo: "Linea osoa, geltoki guztiak eta ordutegiak.", texto: "Aukeratu linea edo geltoki bat eta ikusi bere ibilbide osoa mapan, irteera-ordutegiekin eta beste sareekiko loturekin.", dato: "OpenStreetMap mapa irekia" },
+      { etiqueta: "03 · Ordutegiak eta linea mapan", titulo: "Linea osoa, geltoki guztiak eta ordutegiak.", texto: "Aukeratu linea edo geltoki bat eta ikusi haren ibilbide osoa mapan, irteera-ordutegiekin eta beste sareekiko loturekin.", dato: "OpenStreetMap mapa irekia" },
       { etiqueta: "04 · Zure gogokoen abisuak", titulo: "Zure sare eta geltokietako gorabeherak, berehala.", texto: "Gorde zure geltoki eta linea gogokoenak eta jaso operadoreen abisuak eta aldaketak pantaila bakarrean.", dato: "Operadore bakoitzaren abisu ofizialak" },
     ],
     metodoTitulo: "Metodoa, argitaratuta",
@@ -294,7 +294,7 @@ const eu: TextosCasos = {
   },
   gasolinera: {
     titulo: "Gasolinera+",
-    tituloPagina: "Gasolinera+, Plusa-ren aplikazioa",
+    tituloPagina: "Gasolinera+, Plusaren aplikazioa",
     ambito: "Energia eta ibilgailua · Espainia · Frantzia · Portugal",
     entrada: "Zure ondoko gasolindegirik merkeena, gaurko prezio ofizialekin, eta zure autoak benetan zenbat gastatzen duen.",
     descripcion: "Gasolinera+: gaurko prezio ofizialak Espainian, Frantzian eta Portugalen, mugikorrean kalkulatutako ibilbideak eta zure autoaren benetako kontsumoa. Doan eta kode publikoarekin.",
@@ -331,7 +331,7 @@ const eu: TextosCasos = {
     vistas: [
       { etiqueta: "01 · Kudeaketa aplikazioa", titulo: "Udaleko langileen panela", texto: "23 pantaila eta 9 modulu: inbentarioa, erregistroa, bat-etortze automatikoak dituzten erreklamazioak, emanaldi sinatuak, auditoria eta offline modua.", dato: "23 pantaila · 9 modulu" },
       { etiqueta: "02 · Herritarren ataria", titulo: "Katalogoa eta erreklamazioak online", texto: "Euskarazko eta gaztelaniazko web publikoa galdutako objektuak kontsultatzeko eta erreklamazioak irekitzeko, modu ilunarekin eta irisgarritasun zainduarekin.", dato: "Euskara eta gaztelania · Ekodiseinua A+" },
-      { etiqueta: "03 · Hedapena", titulo: "Sistema osoa komando bakarrean", texto: "Web ataria, nabigatzailetik irekitzen den mahaigaineko aplikazioa eta datu-base partekatua batera sinkronizatuta, instalazio konplexurik gabe.", dato: "4 zerbitzu · Komando 1" },
+      { etiqueta: "03 · Hedapena", titulo: "Sistema osoa komando bakarrean", texto: "Web ataria, nabigatzailetik irekitzen den mahaigaineko aplikazioa eta datu-base partekatua batera sinkronizatuta, instalazio konplexurik gabe.", dato: "4 zerbitzu · Komando bakarra" },
     ],
     historiaTitulo: "Erronka eta triptikoa",
     tripticoAlt: [

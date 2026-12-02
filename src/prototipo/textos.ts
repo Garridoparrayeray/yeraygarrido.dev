@@ -266,7 +266,7 @@ const eu: Textos = {
   },
   menu: ["Ibilbidea", "Proiektuak", "Ikerketa", "Zerbitzuak"],
   submenu: {
-    plusa: "Plusa eta bere appak",
+    plusa: "Plusa eta haren appak",
     recientes: "Azken argitalpenak",
   },
   parada: (n: number) => `${n}. geltokia`,
@@ -274,7 +274,7 @@ const eu: Textos = {
   portada: {
     antetitulo: "Software ingeniaria · Plusaren sortzailea",
     subtitulo: "Webak, appak eta neurrira egindako softwarea.",
-    lema: "Getxotik Elantxoberako ibilbide honetan sortu ziren Plusa eta bere appen atzean dauden ideiak.",
+    lema: "Getxotik Elantxoberako ibilbide honetan sortu ziren Plusaren eta haren appen atzean dauden ideiak.",
     lemaFuerte: "Hau da istorioa.",
     verProductos: "Nire produktuak ikusi",
     leerHistoria: "Istorioa irakurri",
@@ -282,7 +282,7 @@ const eu: Textos = {
     pruebas: [
       { valor: "2 app", texto: "argitaratuta Plusan eta 2 bidean" },
       { valor: "16 sare", texto: "integratuta Euskal Herrian" },
-      { valor: "4 txosten", texto: "tekniko ireki DOIrekin" },
+      { valor: "4 txosten", texto: "tekniko ireki DOIarekin" },
     ],
     usuarios30: "erabiltzaile azken 30 egunetan",
     visitas30: "bisita azken 30 egunetan",
@@ -299,7 +299,7 @@ const eu: Textos = {
   p1: {
     titulo: "Baina hau lehenago hasi zen",
     texto1: "Romon hazi nintzen, Getxon, eta han ikasi nuen batxilergora arte. Batxilergoa ez zen nirea; programazioa, bai. Horregatik, lehenik Fundación EDEren ziurtagiria egin nuen, eta gero 42 Urdulizen sartu nintzen.",
-    texto2: "Beste garatzaile bat bezala hasi nintzen: ziurtagiriak, lehen lanak eta ikasteko proiektu asko.",
+    texto2: "Beste edozein garatzaile bezala hasi nintzen: ziurtagiriak, lehen lanak eta ikasteko proiektu asko.",
     retrato: "Yeray Garrido bere argazki-kamerarekin",
     foto42: "Yeray Garrido 42 Urdulizeko campusean",
     fotos: "Nire argazkiak, YGArchiven",
@@ -338,14 +338,14 @@ const eu: Textos = {
   p3: {
     texto: "CIFP Zornotzako DAWko 1. mailako erronka bat, benetako behar batetik sortua: Bermeoko Udalaren galdutako objektuen zerbitzua digitalizatzea, 2026ko apirilean eta maiatzean.",
     folleto: [
-      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen Bermeoko Udalarentzat. Eder Martinek herritarren web ataria diseinatu zuen, eta nik kudeaketa-aplikazioa eta sistema osoa martxan jartzea." },
+      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen Bermeoko Udalarentzat. Eder Martinek herritarren web ataria diseinatu zuen, eta nik kudeaketa-aplikazioa egin eta sistema osoa martxan jarri nuen." },
       { titulo: "Herritarren ataria", texto: "Alde publikoa: aurkitutako objektuen katalogoa eta galdutakoa erreklamatzeko formularioa, euskaraz eta gaztelaniaz." },
       { titulo: "Aplikazioa, bi aste eta erditan", texto: "23 pantaila eta 9 modulu: objektuen erregistroa, bat-etortze automatikoak dituzten erreklamazioak, sinatutako agiriarekin egindako emanaldiak, historia eta offline modua." },
       { titulo: "Komando bakar batean prest", texto: "Web ataria, langileen aplikazioa eta datu-basea batera abiarazten dira komando bakar batekin, eta nabigatzailetik bertatik erabiltzen dira." },
     ],
     folletoCorto: [
-      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen: Eder Martinek herritarrentzako web ataria egin zuen, eta nik udal-langileentzako mahaigaineko aplikazioa eta dena Dockerrekin martxan jartzea." },
-      { titulo: "Aplikazioa, bi aste eta erditan", texto: "Javan, JavaFXekin: 23 pantaila eta 9 modulu, objektuen erregistrotik sinatutako agiriarekin egindako entregara. Eta sistema osoa komando bakar batekin abiarazten da." },
+      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen: Eder Martinek herritarrentzako web ataria egin zuen, eta nik udal-langileentzako mahaigaineko aplikazioa egin eta dena Dockerrekin martxan jarri nuen." },
+      { titulo: "Aplikazioa, bi aste eta erditan", texto: "Javan, JavaFXekin: 23 pantaila eta 9 modulu, objektuen erregistrotik sinatutako agiriarekin egindako emanaldira. Eta sistema osoa komando bakar batekin abiarazten da." },
     ],
     triptico: "Galdutakoak triptikoa zabaltzen: arkitektura, Java aplikazioa eta web ataria",
     carasFolleto: ["Azala", "Kontrazala", "Barrualdea"],
@@ -371,7 +371,7 @@ const eu: Textos = {
   },
   p5: {
     titulo: "Etxeko kexa batetik 16 sarera",
-    texto1: "Dena etxeko kexa batekin hasi zen: Bizkaibusen app ofizialarekin zaila zen hurrengo autobusa noiz pasatzen zen jakitea. 2026ko uztailaren 16an Bizkaibus+en lehen bertsioa igo nuen, bi segundotan erantzuten zuena.",
+    texto1: "Dena etxeko kexa batekin hasi zen: Bizkaibusen app ofizialarekin zaila zen hurrengo autobusa noiz pasatzen zen jakitea. 2026ko uztailaren 16an Bizkaibus+en lehen bertsioa argitaratu nuen, bi segundotan erantzuten zuena.",
     texto2: "Bizkaibusekin funtzionatu zuena gainerakoetara eraman nuen.",
     pasos: [
       { etiqueta: "01 · 2026ko uztaila", titulo: "Bizkaibus+: Elantxoben gelditzen den autobusa.", texto: "Lehen bertsioa: hurrengo Bizkaibusa noiz pasatzen den jakiteko pantaila bat, bi segundotan erantzunarekin.", dato: "1 sare" },
@@ -470,7 +470,7 @@ const eu: Textos = {
   contacto: {
     nombre: "Kontaktua",
     titulo: "Zerbait eraikiko dugu?",
-    texto: "Bazkide tekniko bat bilatzen baduzu, elkarlanean aritu, hitzaldi batera gonbidatu edo produktu bat abiarazi nahi baduzu, idatzi edo hartu tartea.",
+    texto: "Bazkide tekniko bat bilatzen baduzu, elkarlanean aritu, hitzaldi batera gonbidatu edo produktu bat abiarazi nahi baduzu, idatzi edo hartu hitzordua.",
     redesEtiqueta: "Jarraitu edo idatzi",
   },
   formulario: {
