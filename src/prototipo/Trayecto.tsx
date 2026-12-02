@@ -1347,7 +1347,7 @@ export default function Trayecto() {
                 { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.0, stagger: 0.14, ease: "expo.out" },
                 0.04
               );
-              tlMapa.from(".tr-antetitulo, .tr-subtitulo, .tr-lema, .tr-portada .tr-acciones, .tr-pruebas", {
+              tlMapa.from(".tr-antetitulo, .tr-subtitulo, .tr-lema, .tr-portada .tr-acciones, .tr-portada-enlaces, .tr-pruebas", {
                 autoAlpha: 0,
                 y: 16,
                 duration: 0.68,
@@ -2126,6 +2126,11 @@ export default function Trayecto() {
               <a className="tr-boton tr-boton-claro" href="#parada-5">{T.portada.verProductos}</a>
               <a className="tr-boton tr-boton-borde" href="#parada-1">{T.portada.leerHistoria}</a>
             </div>
+            <p className="tr-portada-enlaces">
+              <a href={`/CV_YerayGarrido_${IDIOMA}.pdf`} target="_blank" rel="noopener noreferrer">{T.portada.cv}</a>
+              <span className="tr-portada-enlaces-movil" aria-hidden="true">·</span>
+              <a className="tr-portada-enlaces-movil" href="#contacto">{T.cabecera.contacto}</a>
+            </p>
             <PruebasPortada />
             </div>
           </div>
