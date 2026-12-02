@@ -87,10 +87,10 @@ const es = {
   p3: {
     texto: "Un reto de 1º de DAW en CIFP Zornotza nacido de una necesidad real: digitalizar el servicio de objetos perdidos del Ayuntamiento de Bermeo, en abril y mayo de 2026.",
     folleto: [
-      { titulo: "Un reto con un cliente real", texto: "Lo hicimos entre dos. Eder Martin hizo el portal web donde la ciudadanía consulta lo que se ha encontrado y lo reclama. Yo hice la aplicación de escritorio para el personal del Ayuntamiento y la puesta en marcha de todo con Docker." },
-      { titulo: "El portal, de Eder", texto: "La parte pública: un catálogo de objetos encontrados y un formulario para reclamar lo que has perdido, en euskera y en castellano." },
-      { titulo: "La aplicación, en dos semanas y media", texto: "En Java con JavaFX: 23 pantallas y 9 módulos, del registro de objetos a la entrega con documento firmado, las reclamaciones con coincidencias automáticas, la auditoría y el modo sin conexión. Por dentro, MVC con acceso a datos por DAO, contraseñas cifradas con BCrypt, pruebas con JUnit y un .exe que se instala sin tener Java." },
-      { titulo: "Todo con un solo comando", texto: "Con Docker, el sistema entero (la base de datos MariaDB, la aplicación, el portal web y un panel para la base de datos) se pone en marcha con un solo comando. Lo más difícil fue que una aplicación de escritorio necesita una pantalla y un contenedor no la tiene. Lo resolví con noVNC: la aplicación se abre en el navegador." },
+      { titulo: "Un reto con un cliente real", texto: "Lo hicimos entre dos para el Ayuntamiento de Bermeo. Eder Martin diseñó el portal web ciudadano y yo la aplicación de gestión y la puesta en marcha de todo el sistema." },
+      { titulo: "El portal ciudadano", texto: "La parte pública: catálogo de objetos encontrados y formulario para reclamar lo perdido, en euskera y castellano." },
+      { titulo: "La aplicación, en dos semanas y media", texto: "23 pantallas y 9 módulos: registro de objetos, reclamaciones con coincidencias automáticas, entregas con documento firmado, historial y modo sin conexión." },
+      { titulo: "Listo con un solo comando", texto: "El portal web, la aplicación del personal y la base de datos arrancan juntos con un único comando y se usan directamente desde el navegador." },
     ],
     folletoCorto: [
       { titulo: "Un reto con un cliente real", texto: "Lo hicimos entre dos: Eder Martin hizo el portal web para la ciudadanía y yo, la aplicación de escritorio para el personal del Ayuntamiento y la puesta en marcha de todo con Docker." },
@@ -331,10 +331,10 @@ const eu: Textos = {
   p3: {
     texto: "CIFP Zornotzako DAWko 1. mailako erronka bat, benetako behar batetik sortua: Bermeoko Udalaren galdutako objektuen zerbitzua digitalizatzea, 2026ko apirilean eta maiatzean.",
     folleto: [
-      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen. Eder Martinek web ataria egin zuen, herritarrek aurkitutakoa kontsultatu eta erreklamatzeko. Nik udal-langileentzako mahaigaineko aplikazioa egin nuen, eta dena Dockerrekin martxan jarri." },
-      { titulo: "Ataria, Ederrena", texto: "Alde publikoa: aurkitutako objektuen katalogoa eta galdu duzuna erreklamatzeko formularioa, euskaraz eta gaztelaniaz." },
-      { titulo: "Aplikazioa, bi aste eta erditan", texto: "Javan, JavaFXekin: 23 pantaila eta 9 modulu, objektuen erregistrotik sinatutako agiriarekin egindako entregara, bat-etortze automatikoak dituzten erreklamazioak, auditoria eta konexiorik gabeko modua. Barrutik, MVC eta DAO bidezko datu-sarbidea, BCryptekin zifratutako pasahitzak, JUnit probak eta Java izan gabe instalatzen den .exe bat." },
-      { titulo: "Dena komando bakar batekin", texto: "Dockerrekin, sistema osoa (MariaDB datu-basea, aplikazioa, web ataria eta datu-basearentzako panel bat) komando bakar batekin abiarazten da. Zailena zen mahaigaineko aplikazio batek pantaila behar duela, eta edukiontzi batek ez duela. noVNCrekin konpondu nuen: aplikazioa nabigatzailean irekitzen da." },
+      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen Bermeoko Udalarentzat. Eder Martinek herritarren web ataria diseinatu zuen, eta nik kudeaketa-aplikazioa eta sistema osoa martxan jartzea." },
+      { titulo: "Herritarren ataria", texto: "Alde publikoa: aurkitutako objektuen katalogoa eta galdutakoa erreklamatzeko formularioa, euskaraz eta gaztelaniaz." },
+      { titulo: "Aplikazioa, bi aste eta erditan", texto: "23 pantaila eta 9 modulu: objektuen erregistroa, bat-etortze automatikoak dituzten erreklamazioak, sinatutako agiriarekin egindako emanaldiak, historia eta offline modua." },
+      { titulo: "Komando bakar batean prest", texto: "Web ataria, langileen aplikazioa eta datu-basea batera abiarazten dira komando bakar batekin, eta nabigatzailetik bertatik erabiltzen dira." },
     ],
     folletoCorto: [
       { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen: Eder Martinek herritarrentzako web ataria egin zuen, eta nik udal-langileentzako mahaigaineko aplikazioa eta dena Dockerrekin martxan jartzea." },
@@ -568,10 +568,10 @@ const en: Textos = {
   p3: {
     texto: "A first-year DAW challenge at CIFP Zornotza, born from a real need: digitising Bermeo Town Hall's lost property service, in April and May 2026.",
     folleto: [
-      { titulo: "A challenge with a real client", texto: "There were two of us. Eder Martin built the web portal where citizens browse what has been found and claim it. I built the desktop application for the Town Hall staff and set everything up with Docker." },
-      { titulo: "The portal, by Eder", texto: "The public side: a catalogue of found items and a form to claim what you have lost, in Basque and Spanish." },
-      { titulo: "The application, in two and a half weeks", texto: "In Java with JavaFX: 23 screens and 9 modules, from logging items to handing them over with a signed document, claims with automatic matching, auditing and an offline mode. Under the hood: MVC with DAO data access, BCrypt-hashed passwords, JUnit tests and an .exe that installs without Java." },
-      { titulo: "Everything with a single command", texto: "With Docker, the whole system (the MariaDB database, the application, the web portal and a database admin panel) starts with a single command. The hardest part was that a desktop application needs a screen, and a container doesn't have one. I solved it with noVNC: the application opens in the browser." },
+      { titulo: "A challenge with a real client", texto: "Built by a team of two for Bermeo Town Hall. Eder Martin built the public citizen portal, and I built the staff management app and full system setup." },
+      { titulo: "The citizen portal", texto: "The public side: a catalogue of found items and a form to claim lost property, in Basque and Spanish." },
+      { titulo: "The app, in two and a half weeks", texto: "23 screens and 9 modules: item logging, automatic claim matching, signed handovers, audit trail and offline mode." },
+      { titulo: "Ready in one command", texto: "The web portal, staff desktop app and database launch together in a single command and run straight from the browser." },
     ],
     folletoCorto: [
       { titulo: "A challenge with a real client", texto: "There were two of us: Eder Martin built the web portal for citizens, and I built the desktop application for the Town Hall staff and set everything up with Docker." },

@@ -226,18 +226,6 @@ function CasoPlusa() {
             <img key={captura.src} data-ampliar="si" src={captura.src} alt={captura.alt} width={captura.ancho} height={captura.alto} loading="lazy" decoding="async" />
           ))}
         </div>
-      </section>
-      <section className="cs-seccion">
-        <h2 className="cs-h2">{C.plusa.stackTitulo}</h2>
-        <p className="tr-texto">{C.plusa.stackTexto}</p>
-        <dl className="tr-claves cs-stack">
-          {C.plusa.stack.map((pieza) => (
-            <div key={pieza.que} className="tr-clave">
-              <dt>{pieza.que}</dt>
-              <dd>{pieza.como}</dd>
-            </div>
-          ))}
-        </dl>
         <div className="tr-acciones">
           <Externo className="tr-boton tr-boton-claro" href="https://plusa.es/">{C.plusa.visitar}</Externo>
         </div>
@@ -534,18 +522,6 @@ function CasoYGArchive() {
             <img key={captura.src} data-ampliar="si" src={captura.src} alt={captura.alt} width={captura.ancho} height={captura.alto} loading="lazy" decoding="async" />
           ))}
         </div>
-      </section>
-      <section className="cs-seccion">
-        <h2 className="cs-h2">{C.ygarchive.stackTitulo}</h2>
-        <p className="tr-texto">{C.ygarchive.stackTexto}</p>
-        <dl className="tr-claves cs-stack">
-          {C.ygarchive.stack.map((pieza) => (
-            <div key={pieza.que} className="tr-clave">
-              <dt>{pieza.que}</dt>
-              <dd>{pieza.como}</dd>
-            </div>
-          ))}
-        </dl>
         <div className="tr-acciones">
           <Externo className="tr-boton tr-boton-claro" href="https://archive.yeraygarrido.dev/">{C.ygarchive.visitar}</Externo>
         </div>
