@@ -10,6 +10,7 @@ const IDIOMAS = ["es", "eu", "en"];
 const LOCALES = { es: "es_ES", eu: "eu_ES", en: "en_GB" };
 const PAGINAS = [
   { clave: "inicio", ruta: "", plantilla: "index.html", contenedor: "trayecto", imagen: "inicio" },
+  { clave: "plusa", ruta: "plusa/", plantilla: "caso.html", contenedor: "caso", imagen: "proyectos" },
   { clave: "bideplus", ruta: "bideplus/", plantilla: "caso.html", contenedor: "caso", imagen: "bideplus" },
   { clave: "gasolinera-plus", ruta: "gasolinera-plus/", plantilla: "caso.html", contenedor: "caso", imagen: "gasolinera-plus" },
   { clave: "galdutakoak", ruta: "galdutakoak/", plantilla: "caso.html", contenedor: "caso", imagen: "galdutakoak" },

@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "../textos";
-import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, Visor, inclinarFotos, irConTelon, type Imagen } from "../piezas";
-import { CIFRAS_BERMEO, FOLLETO, METRICAS_BIDE, METRICAS_GAS, PAPELES } from "../historia";
+
+gsap.registerPlugin(ScrollTrigger);
+import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, Visor, animarCifra, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "../piezas";
+import { CIFRAS_BERMEO, FOLLETO, METRICAS_BIDE, METRICAS_GAS, PAPELES, PIEZAS_PLUSA } from "../historia";
 import { C, COLORES_CASO, ORDEN_CASOS, rutaCaso, rutaInicio, type ClaveCaso } from "./casos";
 
-const ANCLAS: Record<ClaveCaso, string> = { bideplus: "#parada-5", "gasolinera-plus": "#parada-6", galdutakoak: "#parada-3" };
+const ANCLAS: Record<ClaveCaso, string> = { plusa: "#parada-6", bideplus: "#parada-5", "gasolinera-plus": "#parada-6", galdutakoak: "#parada-3" };
 
-const TITULOS: Record<ClaveCaso, string> = { bideplus: C.bideplus.titulo, "gasolinera-plus": C.gasolinera.titulo, galdutakoak: C.galdutakoak.titulo };
+const TITULOS: Record<ClaveCaso, string> = { plusa: C.plusa.titulo, bideplus: C.bideplus.titulo, "gasolinera-plus": C.gasolinera.titulo, galdutakoak: C.galdutakoak.titulo };
 
-const TEMAS: Record<ClaveCaso, string> = { bideplus: "cs-bide", "gasolinera-plus": "cs-gas", galdutakoak: "cs-bermeo" };
+const TEMAS: Record<ClaveCaso, string> = { plusa: "cs-plusa", bideplus: "cs-bide", "gasolinera-plus": "cs-gas", galdutakoak: "cs-bermeo" };
 
 const BARRAS = [
   { clase: "bide", valor: 64 },
@@ -78,6 +82,90 @@ function Portada({ ambito, titulo, entrada, acciones, extra, visual }: { ambito:
       </div>
       <div className="cs-portada-visual">{visual}</div>
     </section>
+  );
+}
+
+function CasoPlusa() {
+  const capturas = [
+    { src: "/img/trayecto/plusa-panel.webp", alt: C.plusa.capturas[0], ancho: 1440, alto: 900 },
+    { src: "/img/trayecto/plusa-lanzador.webp", alt: C.plusa.capturas[1], ancho: 1440, alto: 900 },
+    { src: "/img/trayecto/plusa-web.webp", alt: C.plusa.capturas[2], ancho: 1440, alto: 900 },
+  ];
+  return (
+    <>
+      <Portada
+        ambito={C.plusa.ambito}
+        titulo={C.plusa.titulo}
+        entrada={C.plusa.entrada}
+        acciones={<Externo className="tr-boton tr-boton-claro" href="https://plusa.es/">{C.plusa.visitar}</Externo>}
+        visual={<Movil src="/img/trayecto/plusa-app-inicio.webp" alt={C.plusa.funciones[2].titulo} />}
+      />
+      <section className="cs-seccion">
+        <div className="cs-marca-grid">
+          <div>
+            <h2 className="cs-h2">{C.plusa.marcaTitulo}</h2>
+            <p className="tr-texto">{C.plusa.marcaTexto1}</p>
+            <p className="tr-texto">{C.plusa.marcaTexto2}</p>
+          </div>
+          <div className="cs-plusa-emblema" aria-hidden="true">
+            <svg viewBox="-320 -320 640 640">
+              <g transform="rotate(-8)">
+                {PIEZAS_PLUSA.map((pieza) => (
+                  <rect key={pieza.clave} x={pieza.x} y={pieza.y} width={pieza.w} height={pieza.h} rx="10" fill={pieza.color} />
+                ))}
+              </g>
+            </svg>
+          </div>
+        </div>
+        <ul className="cs-pilares">
+          {C.plusa.pilares.map((pilar) => (
+            <li key={pilar.titulo} className="cs-pilar">
+              <h3>{pilar.titulo}</h3>
+              <p>{pilar.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.plusa.movilTitulo}</h2>
+        <p className="tr-texto">{C.plusa.movilTexto}</p>
+        <Fichas
+          fichas={C.plusa.funciones}
+          imagenes={[
+            "/img/trayecto/plusa-app-elegir.webp",
+            "/img/trayecto/plusa-app-atajos-config.webp",
+            "/img/trayecto/plusa-app-inicio.webp",
+            "/img/trayecto/plusa-app-atajos.webp",
+            "/img/trayecto/plusa-app-mas.webp",
+            "/img/trayecto/plusa-movil-portal.webp",
+          ]}
+        />
+      </section>
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.plusa.panelTitulo}</h2>
+        <p className="tr-texto">{C.plusa.panelTexto}</p>
+        <div className="cs-diapos cs-diapos-plusa">
+          {capturas.map((captura) => (
+            <img key={captura.src} data-ampliar="si" src={captura.src} alt={captura.alt} width={captura.ancho} height={captura.alto} loading="lazy" decoding="async" />
+          ))}
+        </div>
+      </section>
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.plusa.stackTitulo}</h2>
+        <p className="tr-texto">{C.plusa.stackTexto}</p>
+        <dl className="tr-claves cs-stack">
+          {C.plusa.stack.map((pieza) => (
+            <div key={pieza.que} className="tr-clave">
+              <dt>{pieza.que}</dt>
+              <dd>{pieza.como}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="tr-acciones">
+          <Externo className="tr-boton tr-boton-claro" href="https://plusa.es/">{C.plusa.visitar}</Externo>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -190,6 +278,27 @@ function CasoGas() {
         </ul>
       </section>
       <section className="cs-seccion">
+        <div className="cs-play">
+          <div className="cs-play-texto">
+            <p className="cs-play-etiqueta">{C.gasolinera.playEtiqueta}</p>
+            <h2 className="cs-h2">{C.gasolinera.playTitulo}</h2>
+            <p className="tr-texto">{C.gasolinera.playTexto}</p>
+          </div>
+          <div className="cs-play-insignia" aria-label={`${C.gasolinera.playInsigniaSub} ${C.gasolinera.playInsigniaTienda}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.6 2.3c-.3.3-.6.9-.6 1.6v16.2c0 .7.3 1.3.6 1.6l.1.1 9.1-9.1v-.2L3.7 2.2l-.1.1z" fill="#3FB68B" />
+              <path d="M15.8 15.7l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0z" fill="#FFD166" />
+              <path d="M15.9 15.6L12.8 12.5 3.6 21.7c.3.4.9.4 1.6 0l10.7-6.1z" fill="#E2577C" />
+              <path d="M15.9 9.4L5.2 3.3c-.7-.4-1.3-.4-1.6 0l9.2 9.2 3.1-3.1z" fill="#FF7A1A" />
+            </svg>
+            <span>
+              <small>{C.gasolinera.playInsigniaSub}</small>
+              <strong>{C.gasolinera.playInsigniaTienda}</strong>
+            </span>
+          </div>
+        </div>
+      </section>
+      <section className="cs-seccion">
         <h2 className="cs-h2">{codigo.titulo}</h2>
         <p className="tr-texto">{codigo.texto}</p>
         <div className="tr-acciones">
@@ -232,7 +341,7 @@ function CasoGaldutakoak() {
       <section className="cs-seccion">
         <ul className="tr-cifras">
           {CIFRAS_BERMEO.map((cifra) => (
-            <li key={cifra.texto} className="tr-cifra">
+            <li key={cifra.texto} className="tr-cifra" data-valor={cifra.valor}>
               <span className="tr-cifra-num">{cifra.valor}</span>
               <span className="tr-cifra-texto">{cifra.texto}</span>
             </li>
@@ -254,6 +363,18 @@ function CasoGaldutakoak() {
 }
 
 export function Cabecera({ volver, rutaIdioma }: { volver: string; rutaIdioma: (codigo: Idioma) => string }) {
+  const irAtras = (evento: MouseEvent<HTMLAnchorElement>) => {
+    if (window.history.length > 1 && document.referrer) {
+      try {
+        const origen = new URL(document.referrer);
+        if (origen.origin === window.location.origin) {
+          evento.preventDefault();
+          window.history.back();
+        }
+      } catch {
+      }
+    }
+  };
   return (
     <header className="tr-cab cs-cab">
       <a className="tr-logo" href={rutaInicio("")} aria-label={T.cabecera.inicio}>
@@ -262,7 +383,7 @@ export function Cabecera({ volver, rutaIdioma }: { volver: string; rutaIdioma: (
           <circle cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
         </svg>
       </a>
-      <a className="cs-volver" href={volver}>
+      <a className="cs-volver" href={volver} onClick={irAtras}>
         <span aria-hidden="true">←</span> {C.comun.volver}
       </a>
       <div className="tr-idiomas" role="group" aria-label={T.cabecera.idioma}>
@@ -308,18 +429,134 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
   const [ampliada, setAmpliada] = useState<Imagen | null>(null);
   const raiz = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!raiz.current) {
+    const el = raiz.current;
+    if (!el) {
       return;
     }
-    return inclinarFotos(raiz.current);
-  }, []);
+    const limpiarInclinacion = inclinarFotos(el);
+    const limpiarAmpliar = etiquetaAmpliar(el);
+    const limpiarBase = () => {
+      limpiarInclinacion();
+      limpiarAmpliar();
+    };
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      return limpiarBase;
+    }
+    const limpiarCifras: (() => void)[] = [];
+    const ctx = gsap.context(() => {
+      const portadaTexto = gsap.utils.toArray<HTMLElement>(".cs-portada-texto > *", el);
+      if (portadaTexto.length > 0) {
+        gsap.from(portadaTexto, {
+          autoAlpha: 0,
+          y: 20,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+      }
+      const portadaVisual = el.querySelector<HTMLElement>(".cs-portada-visual");
+      if (portadaVisual) {
+        gsap.from(portadaVisual, {
+          autoAlpha: 0,
+          y: 26,
+          scale: 0.985,
+          duration: 0.8,
+          delay: 0.16,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+      }
+      gsap.utils.toArray<HTMLElement>(".cs-portada .tr-metricas strong", el).forEach((dato, i) => {
+        limpiarCifras.push(animarCifra(dato, undefined, 0.28 + i * 0.08));
+      });
+
+      gsap.utils.toArray<HTMLElement>(".cs-seccion .cs-h2, .cs-seccion > .tr-texto, .cs-bloque > div", el).forEach((nodo) => {
+        gsap.from(nodo, {
+          autoAlpha: 0,
+          y: 22,
+          duration: 0.65,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: nodo, start: "top 90%", once: true },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>(".cs-ficha, .cs-pilar, .cs-hito, .cs-play, .cs-fotos img, .cs-diapos img, .cs-informe, .cs-stack .tr-clave, .tr-papel, .cs-plusa-emblema", el).forEach((nodo) => {
+        gsap.from(nodo, {
+          autoAlpha: 0,
+          y: 28,
+          duration: 0.7,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: nodo, start: "top 90%", once: true },
+        });
+      });
+
+      const emblema = el.querySelector<HTMLElement>(".cs-plusa-emblema");
+      if (emblema) {
+        const piezas = gsap.utils.toArray<SVGRectElement>("rect", emblema);
+        gsap.from(piezas, {
+          autoAlpha: 0,
+          scale: 0.78,
+          svgOrigin: "0 0",
+          duration: 0.7,
+          stagger: 0.09,
+          ease: "power3.out",
+          scrollTrigger: { trigger: emblema, start: "top 88%", once: true },
+        });
+      }
+
+      gsap.utils.toArray<HTMLElement>(".tr-barra", el).forEach((fila, i) => {
+        const barra = fila.querySelector<HTMLElement>(".tr-relleno");
+        const valor = fila.querySelector<HTMLElement>(".tr-valor");
+        const retraso = i * 0.12;
+        if (barra) {
+          gsap.from(barra, {
+            scaleX: 0,
+            duration: 1.05,
+            delay: retraso,
+            ease: "power3.out",
+            scrollTrigger: { trigger: fila, start: "top 90%", once: true },
+          });
+        }
+        if (valor) {
+          limpiarCifras.push(animarCifra(valor, fila, retraso));
+        }
+      });
+
+      gsap.utils.toArray<HTMLElement>(".tr-cifra", el).forEach((cifra, i) => {
+        const numero = cifra.querySelector<HTMLElement>(".tr-cifra-num");
+        gsap.from(cifra, {
+          autoAlpha: 0,
+          y: 20,
+          duration: 0.65,
+          delay: i * 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: cifra, start: "top 90%", once: true },
+        });
+        if (numero) {
+          limpiarCifras.push(animarCifra(numero, cifra, i * 0.08));
+        }
+      });
+    }, el);
+    return () => {
+      limpiarBase();
+      limpiarCifras.forEach((fn) => fn());
+      ctx.revert();
+    };
+  }, [clave]);
   const alPulsar = (evento: MouseEvent<HTMLDivElement>) => {
     const imagen = (evento.target as Element).closest("img[data-ampliar]") as HTMLImageElement | null;
     if (imagen) {
       setAmpliada({ src: imagen.currentSrc || imagen.src, alt: imagen.alt });
     }
   };
-  let cuerpo = <CasoBide />;
+  let cuerpo = <CasoPlusa />;
+  if (clave === "bideplus") {
+    cuerpo = <CasoBide />;
+  }
   if (clave === "gasolinera-plus") {
     cuerpo = <CasoGas />;
   }

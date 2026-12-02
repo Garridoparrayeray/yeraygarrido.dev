@@ -1,10 +1,10 @@
 import { IDIOMA, type Idioma } from "../textos";
 
-export type ClaveCaso = "bideplus" | "gasolinera-plus" | "galdutakoak";
+export type ClaveCaso = "plusa" | "bideplus" | "gasolinera-plus" | "galdutakoak";
 
-export const ORDEN_CASOS: ClaveCaso[] = ["bideplus", "gasolinera-plus", "galdutakoak"];
+export const ORDEN_CASOS: ClaveCaso[] = ["plusa", "bideplus", "gasolinera-plus", "galdutakoak"];
 
-export const COLORES_CASO: Record<ClaveCaso, string> = { bideplus: "#01573C", "gasolinera-plus": "#141210", galdutakoak: "#0A0A0C" };
+export const COLORES_CASO: Record<ClaveCaso, string> = { plusa: "#0F0F12", bideplus: "#01573C", "gasolinera-plus": "#FF7A1A", galdutakoak: "#0A0A0C" };
 
 export const rutaCaso = (clave: ClaveCaso, idioma: Idioma = IDIOMA) => {
   if (idioma === "es") {
@@ -61,12 +61,53 @@ const es = {
     codigo: "Ver el código",
   },
   comun: {
-    volver: "Volver al trayecto",
+    volver: "Atrás",
     verCaso: "Ver el caso completo",
     siguiente: "Siguiente caso",
     escribir: "Escribirme",
     funciones: "Qué hace",
     todosProyectos: "Ver todos los proyectos",
+  },
+  plusa: {
+    titulo: "Plusa",
+    ambito: "Marca y ecosistema de apps · Euskal Herria",
+    rol: "Marca y ecosistema de apps",
+    entrada: "La casa común de la familia +: una marca, un lanzador móvil para llevar todos los servicios en un solo icono y un panel privado para gobernarlos.",
+    descripcion: "Plusa: la marca, la web, el lanzador móvil instalable y el panel privado de operaciones que reúnen Bide+, Gasolinera+, Gastro+ y Gastro+ Business.",
+    visitar: "Visitar plusa.es",
+    marcaTitulo: "Por qué nace la marca y el logo de cuatro piezas",
+    marcaTexto1: "Plusa no salió de un plan de empresa. Cuando Bide+ y Gasolinera+ ya estaban en marcha junto a yeraygarrido.dev y YGArchive, hacía falta una casa común: una sola marca, las mismas reglas y un panel privado para cuidar de todas sin hacer dos veces el mismo trabajo.",
+    marcaTexto2: "El símbolo empezó siendo un «+» color arena, pero se quedaba corto. Tras varias iteraciones quedaron cuatro piezas que forman un «+» en el centro — una por cada app de la familia (Bide+, Gasolinera+, Gastro+ y Gastro+ Business). Cuando abres cualquier app, solo se enciende su pieza.",
+    pilares: [
+      { titulo: "Para todos", texto: "Letra grande, contraste alto y pantallas pensadas para entenderse a la primera sin tutoriales." },
+      { titulo: "Tus datos, en tu dispositivo", texto: "Sin anuncios, sin rastreadores y sin vender datos. Lo sensible se queda siempre en tu móvil." },
+      { titulo: "Euskera primero", texto: "Cada producto nace en euskera y castellano (y en francés e inglés cuando el territorio lo pide), no traducido al final." },
+    ],
+    movilTitulo: "La app de Plusa en el móvil: tus servicios y atajos a medida",
+    movilTexto: "Plusa se instala en el móvil como aplicación web (PWA) para llevar toda la familia + en un único icono. Eliges qué apps usas, configuras accesos directos a las pantallas que más miras y el botón central «+» te lleva a ellas en un toque.",
+    funciones: [
+      { etiqueta: "01 · Elige qué apps usas", titulo: "Solo las apps que necesitas, y el logo responde.", texto: "En el primer paso tocas las apps que vas a usar (Bide+, Gasolinera+, y próximamente Gastro+ y Gastro+ Business). Arriba, en el logo de Plusa, solo se encienden las piezas de las que has elegido.", dato: "Logo dinámico · A tu medida" },
+      { etiqueta: "02 · Elige tus atajos directos", titulo: "Directo a la pantalla que más consultas.", texto: "Escoge accesos concretos dentro de cada app — Tus favoritos, Avisos, ¿A dónde vas?, Mapa de la red, Bizkaibus+ o Mapa de precios — para no dar ni un toque de más.", dato: "Accesos profundos por servicio" },
+      { etiqueta: "03 · Tu inicio personalizado", titulo: "Todas tus apps en un solo icono.", texto: "Tu pantalla principal reúne únicamente los servicios que has activado, con vista en cuadrícula o lista y botón de editar cuando quieras cambiar algo.", dato: "PWA instalable · Un solo icono" },
+      { etiqueta: "04 · El botón «+» y Tus atajos", titulo: "Tus favoritos y el mapa de precios, en un toque.", texto: "Desde la barra inferior, pulsar el «+» central despliega Tus atajos para saltar al instante a tu parada favorita o a las gasolineras más baratas cerca de ti.", dato: "Cajón rápido desde cualquier vista" },
+      { etiqueta: "05 · Idiomas y actualizaciones", titulo: "Cuatro idiomas y actualización sin perder nada.", texto: "Cambia al instante entre euskera, castellano, inglés y francés, descarga la última versión de Plusa manteniendo tus apps y atajos intactos o escríbeme directo.", dato: "EU · ES · EN · FR · Sin cuenta" },
+      { etiqueta: "06 · Portal privado con 2FA", titulo: "Acceso protegido con contraseña y Google Authenticator.", texto: "Entrada blindada con verificación en dos pasos (código TOTP de 6 cifras) para gestionar todo el ecosistema desde el móvil.", dato: "2FA · Google Authenticator" },
+    ] as Ficha[],
+    panelTitulo: "Gestión de las aplicaciones de Plusa",
+    panelTexto: "Detrás de la web pública vive un panel privado y modular para gestionar toda la familia desde un solo sitio: seguir el estado de cada app, atender consultas, organizar reuniones y sumar nuevos módulos a medida que crecen los productos.",
+    capturas: [
+      "Panel de control privado de Plusa con tráfico en vivo de Vercel, monitores 4/4 y listado de aplicaciones",
+      "Lanzador de aplicaciones de Plusa en escritorio con acceso directo a toda la familia +",
+      "Web pública de Plusa en escritorio con el logo de cuatro piezas y los principios de la marca",
+    ],
+    stackTitulo: "Qué hemos usado por dentro",
+    stackTexto: "Una base compartida y ligera para que añadir una app o un idioma nuevo nunca obligue a reescribir lo anterior.",
+    stack: [
+      { que: "Backend y API compartida", como: "PHP 8 con tipado estricto y base de datos SQL relacional para consultas, agenda pública, auditoría, monitores y el endpoint de métricas en vivo de 30 días." },
+      { que: "Seguridad y operaciones", como: "Acceso al portal con 2FA (Google Authenticator TOTP), control de roles y permisos, registro auditable e integración en vivo con la API de Vercel y GitHub." },
+      { que: "Frontend, diseño y PWA", como: "HTML semántico, CSS propio de alto contraste, JavaScript modular sin dependencias pesadas, cuatro idiomas nativos y manifiesto PWA instalable." },
+      { que: "Widgets embebibles", como: "El calendario de reservas (PlusaCalendar) y las métricas de uso en directo se sirven desde Plusa y se integran directamente en yeraygarrido.dev." },
+    ],
   },
   bideplus: {
     titulo: "Bideplus (Bide+)",
@@ -102,6 +143,11 @@ const es = {
       { titulo: "Informe mensual de combustibles en Portugal", fuente: "DGEG Portugal", enlace: "https://gasolineraplus.app/pt/postos/relatorio" },
       { titulo: "Archivo histórico de precios medios", fuente: "Series mensuales", enlace: "https://gasolineraplus.app/gasolineras/informe/historico" },
     ],
+    playEtiqueta: "Próximamente en Google Play",
+    playTitulo: "Gasolinera+, muy pronto también en Android.",
+    playTexto: "La misma app, los mismos precios oficiales de cada día en España, Francia y Portugal y el mismo garaje privado sin cuenta, pronto lista para instalar directamente desde Google Play.",
+    playInsigniaSub: "Próximamente en",
+    playInsigniaTienda: "Google Play",
   },
   galdutakoak: {
     titulo: "Galdutakoak",
@@ -141,12 +187,53 @@ const eu: TextosCasos = {
     codigo: "Kodea ikusi",
   },
   comun: {
-    volver: "Ibilbidera itzuli",
+    volver: "Atzera",
     verCaso: "Kasu osoa ikusi",
     siguiente: "Hurrengo kasua",
     escribir: "Idatzi niri",
     funciones: "Zer egiten duen",
     todosProyectos: "Proiektu guztiak ikusi",
+  },
+  plusa: {
+    titulo: "Plusa",
+    ambito: "Marka eta app-ekosistema · Euskal Herria",
+    rol: "Marka eta app-ekosistema",
+    entrada: "+ familiaren etxe komuna: marka bat, zerbitzu guztiak ikono bakar batean eramateko mugikorreko abiarazlea eta dena gobernatzeko panel pribatua.",
+    descripcion: "Plusa: Bide+, Gasolinera+, Gastro+ eta Gastro+ Business biltzen dituen marka, weba, mugikorreko abiarazlea eta kudeaketa-panel pribatua.",
+    visitar: "plusa.es bisitatu",
+    marcaTitulo: "Zergatik jaio zen marka eta lau piezako logoa",
+    marcaTexto1: "Plusa ez zen enpresa-plan batetik sortu. Bide+ eta Gasolinera+ martxan zeudenean, yeraygarrido.dev eta YGArchiverekin batera, etxe komun bat behar zen: marka bakarra, arau berberak eta panel pribatu bat lan bera birritan ez egiteko.",
+    marcaTexto2: "Hasieran harea koloreko «+» sinple bat zen, baina motz geratu zen. Hainbat saiakeraren ondoren, erdian «+» bat osatzen duten lau pieza geratu ziren — familiako app bakoitzeko bat. Edozein app irekitzean, bere pieza bakarrik pizten da.",
+    pilares: [
+      { titulo: "Denontzat", texto: "Letra handia, kontraste altua eta lehen aldian ulertzeko moduko pantailak." },
+      { titulo: "Zure datuak, zurean", texto: "Iragarkirik gabe, jarraipen-tresnarik gabe eta daturik saldu gabe. Sentikorra zure mugikorrean geratzen da." },
+      { titulo: "Euskara lehenik", texto: "Produktu bakoitza euskaraz eta gaztelaniaz jaiotzen da (eta frantsesez eta ingelesez lurraldeak eskatzen duenean), ez bukaeran itzulita." },
+    ],
+    movilTitulo: "Plusaren mugikorreko appa: zure zerbitzuak eta lasterbideak neurrira",
+    movilTexto: "Plusa mugikorrean instalatzen da (PWA) + familia osoa ikono bakar batean eramateko. Erabiltzen dituzun appak eta pantaila gogokoenak aukeratzen dituzu, eta erdiko «+» botoiak ukitu bakarrean eramaten zaitu haietara.",
+    funciones: [
+      { etiqueta: "01 · Aukeratu erabiltzen dituzun appak", titulo: "Behar dituzun appak bakarrik, eta logoak erantzuten du.", texto: "Lehen urratsean erabiliko dituzun appak markatzen dituzu (Bide+, Gasolinera+, eta laster Gastro+ eta Gastro+ Business). Goiko logoan hautatu dituzunen piezak bakarrik pizten dira.", dato: "Logo dinamikoa · Zure neurrira" },
+      { etiqueta: "02 · Aukeratu zuzeneko lasterbideak", titulo: "Zuzenean gehien begiratzen duzun pantailara.", texto: "Hautatu app bakoitzeko sarbide zehatzak — Gogokoenak, Abisuak, Nora zoaz?, Sarearen mapa, Bizkaibus+ edo Prezioen mapa — ukitu alferrikakorik gabe.", dato: "Zerbitzu bakoitzeko sarbide zuzenak" },
+      { etiqueta: "03 · Zure hasiera pertsonalizatua", titulo: "Zure app guztiak ikono bakar batean.", texto: "Hasierako pantailak aktibatu dituzun zerbitzuak bakarrik biltzen ditu, sareta edo zerrenda ikuspegiarekin eta edozein unetan editatzeko aukerarekin.", dato: "PWA instalagarria · Ikono bakarra" },
+      { etiqueta: "04 · «+» botoia eta Zure lasterbideak", titulo: "Gogokoenak eta prezioen mapa, ukitu bakarrean.", texto: "Beheko barratik, erdiko «+» botoiak Zure lasterbideak irekitzen ditu, berehala zure geltoki gogokoenera edo gertuko gasolindegietara joateko.", dato: "Lasterbide-tiradera edozein pantailatik" },
+      { etiqueta: "05 · Hizkuntzak eta eguneraketak", titulo: "Lau hizkuntza eta eguneraketa ezer galdu gabe.", texto: "Aldatu berehala euskara, gaztelania, ingelesa eta frantsesaren artean, deskargatu azken bertsioa zure ezarpenak mantenduz edo idatzi zuzenean.", dato: "EU · ES · EN · FR · Konturik gabe" },
+      { etiqueta: "06 · 2FA bidez babestutako ataria", titulo: "Sarbide pribatua pasahitzarekin eta Google Authenticatorrekin.", texto: "Bi urratseko egiaztapenarekin (6 zifrako TOTP) ekosistema osoa mugikorretik kudeatzeko.", dato: "2FA · Google Authenticator" },
+    ],
+    panelTitulo: "Plusaren aplikazioen kudeaketa",
+    panelTexto: "Web publikoaren atzean panel pribatu eta modular bat dago familia osoa leku bakarretik kudeatzeko: app bakoitzaren egoera jarraitu, kontsultei erantzun, bilerak antolatu eta produktuak hazi ahala modulu berriak gehitu.",
+    capturas: [
+      "Plusaren kontrol-panel pribatua Vercelen zuzeneko trafikoarekin, 4/4 monitoreekin eta aplikazioen zerrendarekin",
+      "Plusaren mahaigaineko aplikazio-abiarazlea + familia osorako sarbide zuzenarekin",
+      "Plusaren web publikoa mahaigainean lau piezako logoarekin eta markaren printzipioekin",
+    ],
+    stackTitulo: "Zer erabili dugun barruan",
+    stackTexto: "Oinarri partekatu eta arina, aplikazio edo hizkuntza berri bat gehitzean aurrekoa berridatzi behar ez izateko.",
+    stack: [
+      { que: "Backend eta API partekatua", como: "PHP 8 tipatze zorrotzarekin eta SQL datu-base erlazionala kontsultetarako, agenda publikorako, auditoriarako, monitoreetarako eta 30 eguneko zuzeneko metriketarako." },
+      { que: "Segurtasuna eta operazioak", como: "Atarirako sarbidea 2FArekin (Google Authenticator TOTP), rol eta baimenen kontrola, erregistro auditagarria eta Vercel zein GitHub APIekin lotura zuzena." },
+      { que: "Frontend, diseinua eta PWA", como: "HTML semantikoa, kontraste altuko CSS propioa, JavaScript modularra menpekotasun astunik gabe, lau hizkuntza natibo eta PWA instalagarria." },
+      { que: "Widget txertagarriak", como: "Bilera-egutegia (PlusaCalendar) eta zuzeneko erabilera-datuak Plusatik zerbitzatzen dira eta zuzenean yeraygarrido.dev-en txertatzen dira." },
+    ],
   },
   bideplus: {
     titulo: "Bideplus (Bide+)",
@@ -182,6 +269,11 @@ const eu: TextosCasos = {
       { titulo: "Portugalgo erregaien hileroko txostena", fuente: "DGEG Portugal", enlace: "https://gasolineraplus.app/pt/postos/relatorio" },
       { titulo: "Batez besteko prezioen artxibo historikoa", fuente: "Hileroko serieak", enlace: "https://gasolineraplus.app/gasolineras/informe/historico" },
     ],
+    playEtiqueta: "Laster Google Playn",
+    playTitulo: "Gasolinera+, laster Androiden ere bai.",
+    playTexto: "Aplikazio bera, Espainia, Frantzia eta Portugalgo eguneko prezio ofizial berberak eta konturik gabeko garaje pribatua, laster Google Playtik zuzenean instalatzeko prest.",
+    playInsigniaSub: "Laster eskuragarri",
+    playInsigniaTienda: "Google Play",
   },
   galdutakoak: {
     titulo: "Galdutakoak",
@@ -219,12 +311,53 @@ const en: TextosCasos = {
     codigo: "See the code",
   },
   comun: {
-    volver: "Back to the journey",
+    volver: "Back",
     verCaso: "See the full case study",
     siguiente: "Next case study",
     escribir: "Write to me",
     funciones: "What it does",
     todosProyectos: "See all projects",
+  },
+  plusa: {
+    titulo: "Plusa",
+    ambito: "App brand & ecosystem · Basque Country",
+    rol: "App brand & ecosystem",
+    entrada: "The common home for the + family: a brand, an installable mobile launcher keeping every service in one icon, and a private dashboard to run them all.",
+    descripcion: "Plusa: the brand, corporate site, installable mobile launcher and private operations dashboard uniting Bide+, Gasolinera+, Gastro+ and Gastro+ Business.",
+    visitar: "Visit plusa.es",
+    marcaTitulo: "Why the brand exists and the four-piece logo",
+    marcaTexto1: "Plusa wasn't born out of a business plan. Once Bide+ and Gasolinera+ were live alongside yeraygarrido.dev and YGArchive, they needed a common home: one brand, shared rules and a private dashboard so nothing had to be built twice.",
+    marcaTexto2: "The emblem started as a plain sand-coloured «+», but soon felt too small for a growing family of apps. After several studies, four pieces remained forming a «+» at the centre — one for each app. Whenever you open any app, only its piece lights up.",
+    pilares: [
+      { titulo: "For everyone", texto: "Large type, high contrast and screens designed to make sense on the very first try." },
+      { titulo: "Your data stays yours", texto: "No ads, no trackers and zero data selling. Sensitive information never leaves your phone." },
+      { titulo: "Basque first", texto: "Every product is built natively in Basque and Spanish (plus French and English where needed), never bolted on later." },
+    ],
+    movilTitulo: "The Plusa mobile app: your services and shortcuts, tailored",
+    movilTexto: "Plusa installs on your phone as a PWA so the entire + family lives inside one icon. You pick which apps you use, choose direct shortcuts to the screens you check most, and the central «+» opens them in a single tap.",
+    funciones: [
+      { etiqueta: "01 · Pick your apps", titulo: "Only the apps you need, and the logo responds.", texto: "Tap the apps you actually use (Bide+, Gasolinera+, and soon Gastro+ and Gastro+ Business). In the header logo, only the pieces of your chosen apps light up.", dato: "Dynamic logo · Tailored to you" },
+      { etiqueta: "02 · Pick direct shortcuts", titulo: "Jump straight to the screen you check most.", texto: "Select deep shortcuts inside each app — Favourites, Alerts, Where to?, Network map, Bizkaibus+ or Price map — so you never waste a tap.", dato: "Deep per-service shortcuts" },
+      { etiqueta: "03 · Your custom home", titulo: "All your apps inside a single icon.", texto: "Your home screen shows only the services you enabled, with grid or list views and an edit button whenever your routine changes.", dato: "Installable PWA · Single icon" },
+      { etiqueta: "04 · The «+» button & Your shortcuts", titulo: "Favourites and the price map in one tap.", texto: "From any screen, tapping the bottom-centre «+» opens Your shortcuts to jump straight to your regular bus stop or the cheapest nearby fuel stations.", dato: "Instant drawer from any view" },
+      { etiqueta: "05 · Languages & seamless updates", titulo: "Four languages and updates that keep your setup.", texto: "Switch on the fly between Basque, Spanish, English and French, update Plusa without losing your apps or shortcuts, or message me directly.", dato: "EU · ES · EN · FR · No account" },
+      { etiqueta: "06 · 2FA-protected portal", titulo: "Private login with password & Google Authenticator.", texto: "Hardened entry with 6-digit TOTP verification to manage the whole ecosystem safely from your phone.", dato: "2FA · Google Authenticator" },
+    ],
+    panelTitulo: "Managing the Plusa apps",
+    panelTexto: "Behind the public site sits a private, modular dashboard to manage the whole family from one place: check how each app is running, handle enquiries, schedule meetings and add new modules as the products grow.",
+    capturas: [
+      "Plusa private control panel with live Vercel traffic, 4/4 monitors and application inventory",
+      "Plusa desktop app launcher with instant access to the entire + family",
+      "Plusa public desktop site featuring the four-piece emblem and brand principles",
+    ],
+    stackTitulo: "What powers it under the hood",
+    stackTexto: "A lean shared foundation so adding a new app or language never forces rewriting the core.",
+    stack: [
+      { que: "Shared backend & API", como: "Strict PHP 8 and a relational SQL database handling enquiries, public scheduling, audit logs, health monitors and the live 30-day usage metrics API." },
+      { que: "Security & operations", como: "Portal authentication with 2FA (Google Authenticator TOTP), role-based permissions, auditable logs and live integration with the Vercel and GitHub APIs." },
+      { que: "Frontend, design & PWA", como: "Semantic HTML, custom high-contrast CSS, lean modular JavaScript, four native languages and an installable PWA manifest." },
+      { que: "Embeddable widgets", como: "The booking calendar (PlusaCalendar) and live usage counters are served directly from Plusa and embedded seamlessly in yeraygarrido.dev." },
+    ],
   },
   bideplus: {
     titulo: "Bideplus (Bide+)",
@@ -260,6 +393,11 @@ const en: TextosCasos = {
       { titulo: "Portugal monthly fuel report", fuente: "DGEG Portugal", enlace: "https://gasolineraplus.app/pt/postos/relatorio" },
       { titulo: "Historical archive of average prices", fuente: "Monthly series", enlace: "https://gasolineraplus.app/gasolineras/informe/historico" },
     ],
+    playEtiqueta: "Coming soon to Google Play",
+    playTitulo: "Gasolinera+, coming soon to Android too.",
+    playTexto: "The same fast app, today's official fuel prices across Spain, France and Portugal, and your private on-device garage — soon ready to install straight from Google Play.",
+    playInsigniaSub: "Coming soon on",
+    playInsigniaTienda: "Google Play",
   },
   galdutakoak: {
     titulo: "Galdutakoak",

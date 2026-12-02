@@ -42,6 +42,134 @@ export const inclinarFotos = (raiz: HTMLElement) => {
   };
 };
 
+export const etiquetaAmpliar = (raiz: HTMLElement) => {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    return () => {};
+  }
+  const pista = document.createElement("div");
+  pista.className = "tr-pista-ampliar";
+  pista.setAttribute("aria-hidden", "true");
+  pista.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M10 2h4v4M14 2L9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg><span>${T.visor.ampliar}</span>`;
+  raiz.appendChild(pista);
+
+  let visible = false;
+  const ocultar = () => {
+    if (visible) {
+      visible = false;
+      pista.classList.remove("visible");
+    }
+  };
+
+  const alMover = (evento: PointerEvent) => {
+    if (evento.pointerType !== "mouse" && evento.pointerType !== "pen") {
+      ocultar();
+      return;
+    }
+    const objetivo = evento.target as Element | null;
+    if (!objetivo) {
+      ocultar();
+      return;
+    }
+    const imagen = objetivo.closest('img[data-ampliar="si"]');
+    if (!imagen) {
+      ocultar();
+      return;
+    }
+    const ancho = pista.offsetWidth || 104;
+    const alto = pista.offsetHeight || 34;
+    let x = evento.clientX + 16;
+    let y = evento.clientY + 16;
+    if (x + ancho > window.innerWidth - 12) {
+      x = evento.clientX - ancho - 14;
+    }
+    if (y + alto > window.innerHeight - 12) {
+      y = evento.clientY - alto - 14;
+    }
+    pista.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    if (!visible) {
+      visible = true;
+      pista.classList.add("visible");
+    }
+  };
+
+  raiz.addEventListener("pointermove", alMover);
+  raiz.addEventListener("pointerleave", ocultar);
+  raiz.addEventListener("click", ocultar);
+  window.addEventListener("scroll", ocultar, { passive: true });
+  return () => {
+    raiz.removeEventListener("pointermove", alMover);
+    raiz.removeEventListener("pointerleave", ocultar);
+    raiz.removeEventListener("click", ocultar);
+    window.removeEventListener("scroll", ocultar);
+    pista.remove();
+  };
+};
+
+export const animarCifra = (nodo: HTMLElement, disparador?: HTMLElement, retraso = 0) => {
+  const texto = nodo.dataset.cifra || (nodo.textContent || "").trim();
+  const partes = texto.match(/^(\D*)(\d[\d.,\s]*)(.*)$/);
+  if (!partes) {
+    return () => {};
+  }
+  const prefijo = partes[1];
+  const crudo = partes[2].trim();
+  const sufijo = partes[3];
+  const esMiles = /^\d{1,3}([.,\s]\d{3})+$/.test(crudo);
+  const esEntero = /^\d+$/.test(crudo);
+  if (!esMiles && !esEntero) {
+    return () => {};
+  }
+  const meta = Number(crudo.replace(/[.,\s]/g, ""));
+  if (!Number.isFinite(meta) || meta <= 0) {
+    return () => {};
+  }
+  nodo.dataset.cifra = texto;
+  const formatear = (valor: number) => {
+    const entero = Math.round(valor);
+    if (esMiles) {
+      return `${prefijo}${conMiles(entero)}${sufijo}`;
+    }
+    return `${prefijo}${entero}${sufijo}`;
+  };
+  let animacion: gsap.core.Tween | null = null;
+  let disparadorScroll: ScrollTrigger | null = null;
+  const arrancar = () => {
+    const cuenta = { n: 0 };
+    nodo.textContent = formatear(0);
+    animacion = gsap.to(cuenta, {
+      n: meta,
+      duration: 1.05,
+      delay: retraso,
+      ease: "power3.out",
+      onUpdate: () => {
+        nodo.textContent = formatear(cuenta.n);
+      },
+      onComplete: () => {
+        nodo.textContent = texto;
+      },
+    });
+  };
+  if (disparador) {
+    disparadorScroll = ScrollTrigger.create({
+      trigger: disparador,
+      start: "top 90%",
+      once: true,
+      onEnter: arrancar,
+    });
+  } else {
+    arrancar();
+  }
+  return () => {
+    if (disparadorScroll) {
+      disparadorScroll.kill();
+    }
+    if (animacion) {
+      animacion.kill();
+    }
+    nodo.textContent = texto;
+  };
+};
+
 export const irConTelon = (evento: MouseEvent<HTMLAnchorElement>, color: string) => {
   if (evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) {
     return;
@@ -207,15 +335,17 @@ export function EnDirecto() {
 
 export type Metrica = { valor: string; texto: string };
 
-const usoPlusa: Record<string, Promise<Metrica[]>> = {};
+type UsoCrudo = { visitors: number; visits: number } | null;
+
+const usoCrudoPlusa: Record<string, Promise<UsoCrudo>> = {};
 
 const SEPARADOR_MILES = { es: ".", eu: ".", en: "," };
 
 const conMiles = (numero: number) => String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARADOR_MILES[IDIOMA]);
 
-const pedirUso = (app: string) => {
-  if (!usoPlusa[app]) {
-    usoPlusa[app] = fetch(`https://plusa.es/api/public/apps/${app}/uso`)
+const pedirUsoCrudo = (app: string): Promise<UsoCrudo> => {
+  if (!usoCrudoPlusa[app]) {
+    usoCrudoPlusa[app] = fetch(`https://plusa.es/api/public/apps/${app}/uso`)
       .then((respuesta) => {
         if (!respuesta.ok) {
           throw new Error(String(respuesta.status));
@@ -223,18 +353,94 @@ const pedirUso = (app: string) => {
         return respuesta.json();
       })
       .then((datos: { visitors: number | null; visits: number | null }) => {
-        if (datos.visitors === null || datos.visits === null) {
-          return [] as Metrica[];
+        if (typeof datos.visitors !== "number" || typeof datos.visits !== "number") {
+          return null;
         }
-        return [
-          { valor: conMiles(datos.visitors), texto: T.uso.pendiente[0] },
-          { valor: conMiles(datos.visits), texto: T.uso.pendiente[1] },
-        ];
+        return { visitors: datos.visitors, visits: datos.visits };
       })
-      .catch(() => [] as Metrica[]);
+      .catch(() => null);
   }
-  return usoPlusa[app];
+  return usoCrudoPlusa[app];
 };
+
+const pedirUso = (app: string): Promise<Metrica[]> =>
+  pedirUsoCrudo(app).then((datos) => {
+    if (!datos) {
+      return [] as Metrica[];
+    }
+    return [
+      { valor: conMiles(datos.visitors), texto: T.uso.pendiente[0] },
+      { valor: conMiles(datos.visits), texto: T.uso.pendiente[1] },
+    ];
+  });
+
+// Slugs públicos activos en plusa.es/api/public/apps/<slug>/uso.
+// Cuando expongas plusa.es o yeraygarrido.dev en esa API, añade aquí su slug y se suman automáticamente.
+export const APPS_USO_GLOBAL = ["bide-plus", "gasolinera-plus"];
+
+let usoGlobalPromesa: Promise<UsoCrudo> | null = null;
+
+const pedirUsoGlobal = (): Promise<UsoCrudo> => {
+  if (!usoGlobalPromesa) {
+    usoGlobalPromesa = Promise.all(APPS_USO_GLOBAL.map((app) => pedirUsoCrudo(app))).then((lista) => {
+      let visitors = 0;
+      let visits = 0;
+      let conDatos = false;
+      lista.forEach((datos) => {
+        if (datos) {
+          visitors += datos.visitors;
+          visits += datos.visits;
+          conDatos = true;
+        }
+      });
+      if (!conDatos) {
+        return null;
+      }
+      return { visitors, visits };
+    });
+  }
+  return usoGlobalPromesa;
+};
+
+const PRUEBAS_CARGANDO: Metrica[] = [
+  { valor: "…", texto: T.portada.usuarios30 },
+  { valor: "…", texto: T.portada.visitas30 },
+  T.portada.extraPrueba,
+];
+
+export function PruebasPortada() {
+  const [items, setItems] = useState<Metrica[]>(PRUEBAS_CARGANDO);
+  useEffect(() => {
+    let activo = true;
+    pedirUsoGlobal().then((total) => {
+      if (!activo) {
+        return;
+      }
+      if (!total) {
+        setItems(T.portada.pruebas);
+        return;
+      }
+      setItems([
+        { valor: conMiles(total.visitors), texto: T.portada.usuarios30 },
+        { valor: conMiles(total.visits), texto: T.portada.visitas30 },
+        T.portada.extraPrueba,
+      ]);
+    });
+    return () => {
+      activo = false;
+    };
+  }, []);
+  return (
+    <ul className="tr-pruebas">
+      {items.map((prueba) => (
+        <li key={prueba.texto}>
+          <strong>{prueba.valor}</strong>
+          <span>{prueba.texto}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const USO_PENDIENTE: Metrica[] = T.uso.pendiente.map((texto) => ({ valor: "…", texto }));
 
