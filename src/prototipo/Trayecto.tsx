@@ -97,7 +97,7 @@ const enlaceOpcion = (opcion: OpcionMenu, alElegir?: () => void) => {
   );
 };
 
-const MENU = ["#parada-1", "#parada-5", "#parada-7", "#parada-8", "#contacto"].map((destino, i) => ({ destino, texto: T.menu[i] }));
+const MENU = ["#parada-1", "#parada-5", "#parada-7", "#parada-8"].map((destino, i) => ({ destino, texto: T.menu[i] }));
 
 
 const recordarIdioma = (codigo: Idioma) => {

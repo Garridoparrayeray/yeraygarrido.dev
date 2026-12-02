@@ -14,7 +14,7 @@ const es = {
     contacto: "Contáctame",
     menu: "Menú",
   },
-  menu: ["Trayecto", "Proyectos", "Investigación", "Servicios", "Contacto"],
+  menu: ["Trayecto", "Proyectos", "Investigación", "Servicios"],
   submenu: {
     plusa: "Plusa y sus apps",
     recientes: "Publicaciones recientes",
@@ -264,7 +264,7 @@ const eu: Textos = {
     contacto: "Jarri harremanetan",
     menu: "Menua",
   },
-  menu: ["Ibilbidea", "Proiektuak", "Ikerketa", "Zerbitzuak", "Kontaktua"],
+  menu: ["Ibilbidea", "Proiektuak", "Ikerketa", "Zerbitzuak"],
   submenu: {
     plusa: "Plusa eta bere appak",
     recientes: "Azken argitalpenak",
@@ -507,7 +507,7 @@ const en: Textos = {
     contacto: "Contact me",
     menu: "Menu",
   },
-  menu: ["Journey", "Projects", "Research", "Services", "Contact"],
+  menu: ["Journey", "Projects", "Research", "Services"],
   submenu: {
     plusa: "Plusa and its apps",
     recientes: "Recent publications",
