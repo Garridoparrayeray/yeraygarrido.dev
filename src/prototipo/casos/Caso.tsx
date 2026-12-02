@@ -47,7 +47,6 @@ const BARRAS = [
 const VISTAS_BERMEO = [
   { src: "/img/trayecto/bermeo-panel.webp", ancho: 1400, alto: 801 },
   { src: "/img/trayecto/bermeo-portal.webp", ancho: 1400, alto: 740 },
-  { src: "/img/trayecto/bermeo-modelo-datos.webp", ancho: 1600, alto: 969 },
   { src: "/img/trayecto/diapo-arquitectura.webp", ancho: 1600, alto: 901 },
 ];
 
