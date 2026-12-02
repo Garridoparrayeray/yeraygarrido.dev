@@ -338,6 +338,7 @@ export type Metrica = { valor: string; texto: string };
 type UsoCrudo = { visitors: number; visits: number } | null;
 
 const usoCrudoPlusa: Record<string, Promise<UsoCrudo>> = {};
+const usoCrudoResuelto: Record<string, UsoCrudo | undefined> = {};
 
 const SEPARADOR_MILES = { es: ".", eu: ".", en: "," };
 
@@ -354,31 +355,39 @@ const pedirUsoCrudo = (app: string): Promise<UsoCrudo> => {
       })
       .then((datos: { visitors: number | null; visits: number | null }) => {
         if (typeof datos.visitors !== "number" || typeof datos.visits !== "number") {
+          usoCrudoResuelto[app] = null;
           return null;
         }
-        return { visitors: datos.visitors, visits: datos.visits };
+        const resultado = { visitors: datos.visitors, visits: datos.visits };
+        usoCrudoResuelto[app] = resultado;
+        return resultado;
       })
-      .catch(() => null);
+      .catch(() => {
+        usoCrudoResuelto[app] = null;
+        return null;
+      });
   }
   return usoCrudoPlusa[app];
 };
 
-const pedirUso = (app: string): Promise<Metrica[]> =>
-  pedirUsoCrudo(app).then((datos) => {
-    if (!datos) {
-      return [] as Metrica[];
-    }
-    return [
-      { valor: conMiles(datos.visitors), texto: T.uso.pendiente[0] },
-      { valor: conMiles(datos.visits), texto: T.uso.pendiente[1] },
-    ];
-  });
+const aMetricasUso = (datos: UsoCrudo): Metrica[] => {
+  if (!datos) {
+    return [] as Metrica[];
+  }
+  return [
+    { valor: conMiles(datos.visitors), texto: T.uso.pendiente[0] },
+    { valor: conMiles(datos.visits), texto: T.uso.pendiente[1] },
+  ];
+};
+
+const pedirUso = (app: string): Promise<Metrica[]> => pedirUsoCrudo(app).then(aMetricasUso);
 
 // Slugs públicos activos en plusa.es/api/public/apps/<slug>/uso.
 // Cuando expongas plusa.es o yeraygarrido.dev en esa API, añade aquí su slug y se suman automáticamente.
 export const APPS_USO_GLOBAL = ["bide-plus", "gasolinera-plus"];
 
 let usoGlobalPromesa: Promise<UsoCrudo> | null = null;
+let usoGlobalResuelto: UsoCrudo | undefined = undefined;
 
 const pedirUsoGlobal = (): Promise<UsoCrudo> => {
   if (!usoGlobalPromesa) {
@@ -393,38 +402,73 @@ const pedirUsoGlobal = (): Promise<UsoCrudo> => {
           conDatos = true;
         }
       });
-      if (!conDatos) {
-        return null;
-      }
-      return { visitors, visits };
+      const total = conDatos ? { visitors, visits } : null;
+      usoGlobalResuelto = total;
+      return total;
     });
   }
   return usoGlobalPromesa;
 };
 
-const PRUEBAS_CARGANDO: Metrica[] = [
-  { valor: "…", texto: T.portada.usuarios30 },
-  { valor: "…", texto: T.portada.visitas30 },
-  T.portada.extraPrueba,
-];
+const esperarConLimite = <T,>(promesa: Promise<T>, limiteMs: number): Promise<void> =>
+  new Promise((resolver) => {
+    let listo = false;
+    const cerrar = () => {
+      if (!listo) {
+        listo = true;
+        resolver();
+      }
+    };
+    const reloj = window.setTimeout(cerrar, limiteMs);
+    promesa.finally(() => {
+      window.clearTimeout(reloj);
+      cerrar();
+    });
+  });
+
+export const esperarDatosPortada = (limiteMs = 3200): Promise<void> => {
+  if (typeof window === "undefined") {
+    return Promise.resolve();
+  }
+  return esperarConLimite(pedirUsoGlobal(), limiteMs);
+};
+
+export const esperarUsoApp = (app: string, limiteMs = 2800): Promise<void> => {
+  if (typeof window === "undefined") {
+    return Promise.resolve();
+  }
+  return esperarConLimite(pedirUsoCrudo(app), limiteMs);
+};
+
+// Prefetch inmediato en navegador para tener las métricas listas mientras se anima el logo YG.
+if (typeof window !== "undefined") {
+  pedirUsoGlobal();
+}
+
+const aPruebasPortada = (total: UsoCrudo): Metrica[] => {
+  if (!total) {
+    return T.portada.pruebas;
+  }
+  return [
+    { valor: conMiles(total.visitors), texto: T.portada.usuarios30 },
+    { valor: conMiles(total.visits), texto: T.portada.visitas30 },
+    T.portada.extraPrueba,
+  ];
+};
+
+const PRUEBAS_CARGANDO: Metrica[] = T.portada.pruebas;
 
 export function PruebasPortada() {
-  const [items, setItems] = useState<Metrica[]>(PRUEBAS_CARGANDO);
+  const [items, setItems] = useState<Metrica[]>(() =>
+    usoGlobalResuelto !== undefined ? aPruebasPortada(usoGlobalResuelto) : PRUEBAS_CARGANDO
+  );
   useEffect(() => {
     let activo = true;
     pedirUsoGlobal().then((total) => {
       if (!activo) {
         return;
       }
-      if (!total) {
-        setItems(T.portada.pruebas);
-        return;
-      }
-      setItems([
-        { valor: conMiles(total.visitors), texto: T.portada.usuarios30 },
-        { valor: conMiles(total.visits), texto: T.portada.visitas30 },
-        T.portada.extraPrueba,
-      ]);
+      setItems(aPruebasPortada(total));
     });
     return () => {
       activo = false;
@@ -442,20 +486,22 @@ export function PruebasPortada() {
   );
 }
 
-const USO_PENDIENTE: Metrica[] = T.uso.pendiente.map((texto) => ({ valor: "…", texto }));
-
 export function MetricasVivas({ app, fijas }: { app: string; fijas: Metrica[] }) {
-  const [uso, setUso] = useState<Metrica[]>(USO_PENDIENTE);
+  const [uso, setUso] = useState<Metrica[]>(() =>
+    usoCrudoResuelto[app] !== undefined ? aMetricasUso(usoCrudoResuelto[app] as UsoCrudo) : []
+  );
   useEffect(() => {
     let activo = true;
     pedirUso(app).then((lista) => {
       if (!activo) {
         return;
       }
-      setUso(lista);
-      if (lista.length !== USO_PENDIENTE.length) {
-        ScrollTrigger.refresh();
-      }
+      setUso((previo) => {
+        if (lista.length !== previo.length) {
+          window.requestAnimationFrame(() => ScrollTrigger.refresh());
+        }
+        return lista;
+      });
     });
     return () => {
       activo = false;

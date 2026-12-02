@@ -4,7 +4,7 @@ export const IDIOMAS: Idioma[] = ["es", "eu", "en"];
 
 const es = {
   nombreIdioma: "Castellano",
-  descripcion: "Yeray Garrido, fundador de Plusa e ingeniero de software en Bilbao: creador de Bideplus (Bide+) y Gasolinera+, productos propios e investigación en acceso abierto.",
+  descripcion: "Yeray Garrido, ingeniero de software en Bilbao y creador de Plusa: Bideplus (Bide+) y Gasolinera+, productos propios e investigación en acceso abierto.",
   cabecera: {
     inicio: "Yeray Garrido, inicio",
     home: "Inicio",
@@ -22,20 +22,21 @@ const es = {
   parada: (n: number) => `Parada ${n}`,
   nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Plusa", "Investigación", "Servicios"],
   portada: {
-    antetitulo: "Fundador de Plusa · Ingeniero de software",
+    antetitulo: "Ingeniero de software · Creador de Plusa",
+    subtitulo: "Webs, apps y software a medida.",
     lema: "En este trayecto, de Getxo a Elantxobe, nacieron las ideas detrás de Plusa y sus apps.",
     lemaFuerte: "Esta es la historia.",
     verProductos: "Ver mis productos",
     leerHistoria: "Leer la historia",
     cv: "Descargar mi CV (PDF)",
     pruebas: [
-      { valor: "Plusa", texto: "4 apps en marcha y en camino" },
-      { valor: "16 redes", texto: "en tiempo real en Euskal Herria" },
-      { valor: "4 papers", texto: "publicados con DOI abierto" },
+      { valor: "2 apps", texto: "publicadas en Plusa y 2 en camino" },
+      { valor: "16 redes", texto: "integradas en Euskal Herria" },
+      { valor: "4 informes", texto: "técnicos abiertos con DOI" },
     ],
     usuarios30: "usuarios en los últimos 30 días",
     visitas30: "visitas en los últimos 30 días",
-    extraPrueba: { valor: "4 apps", texto: "en Plusa · 4 papers con DOI" },
+    extraPrueba: { valor: "2 + 2 apps", texto: "publicadas y en camino · 4 informes técnicos" },
   },
   puntos: [
     { nombre: "Urduliz", texto: "Aprendí C en 42." },
@@ -58,7 +59,7 @@ const es = {
       { anio: "2021", donde: "Fundación EDE", que: "Certificado de Profesionalidad en desarrollo web, en Bilbao: 590 horas y un 9 de media." },
       { anio: "2022", donde: "Reciclanet", que: "Mi primer trabajo como programador web: mantenimiento, rediseño de plantillas y SEO." },
       { anio: "2022", donde: "42 Urduliz", que: "El tronco común en C, aprendiendo entre iguales y sin profesores." },
-      { anio: "2023", donde: "Txurdinaga", que: "Empecé la FP. Por motivos personales tuve que repetir un curso, y seguí adelante. Allí hice mi primera aplicación grande en Java, para gestionar ligas deportivas." },
+      { anio: "2023", donde: "Txurdinaga", que: "Empecé la FP. Allí desarrollé mi primera aplicación grande en Java, pensada para gestionar ligas deportivas." },
       { anio: "2023", donde: "Glocalium", que: "Las prácticas de la FP, en Bilbao: dos plugins en PHP desde cero, migraciones y auditorías de seguridad." },
       { anio: "2024", donde: "CIFP Zornotza", que: "El grado superior de Desarrollo de Aplicaciones Web, en FP dual." },
     ],
@@ -87,10 +88,10 @@ const es = {
   p3: {
     texto: "Un reto de 1º de DAW en CIFP Zornotza nacido de una necesidad real: digitalizar el servicio de objetos perdidos del Ayuntamiento de Bermeo, en abril y mayo de 2026.",
     folleto: [
-      { titulo: "Un reto con un cliente real", texto: "Lo hicimos entre dos. Eder Martin hizo el portal web donde la ciudadanía consulta lo que se ha encontrado y lo reclama. Yo hice la aplicación de escritorio para el personal del Ayuntamiento y la puesta en marcha de todo con Docker." },
-      { titulo: "El portal, de Eder", texto: "La parte pública: un catálogo de objetos encontrados y un formulario para reclamar lo que has perdido, en euskera y en castellano." },
-      { titulo: "La aplicación, en dos semanas y media", texto: "En Java con JavaFX: 23 pantallas y 9 módulos, del registro de objetos a la entrega con documento firmado, las reclamaciones con coincidencias automáticas, la auditoría y el modo sin conexión. Por dentro, MVC con acceso a datos por DAO, contraseñas cifradas con BCrypt, pruebas con JUnit y un .exe que se instala sin tener Java." },
-      { titulo: "Todo con un solo comando", texto: "Con Docker, el sistema entero (la base de datos MariaDB, la aplicación, el portal web y un panel para la base de datos) se pone en marcha con un solo comando. Lo más difícil fue que una aplicación de escritorio necesita una pantalla y un contenedor no la tiene. Lo resolví con noVNC: la aplicación se abre en el navegador." },
+      { titulo: "Un reto con un cliente real", texto: "Lo hicimos entre dos para el Ayuntamiento de Bermeo. Eder Martin diseñó el portal web ciudadano y yo la aplicación de gestión y la puesta en marcha de todo el sistema." },
+      { titulo: "El portal ciudadano", texto: "La parte pública: catálogo de objetos encontrados y formulario para reclamar lo perdido, en euskera y castellano." },
+      { titulo: "La aplicación, en dos semanas y media", texto: "23 pantallas y 9 módulos: registro de objetos, reclamaciones con coincidencias automáticas, entregas con documento firmado, historial y modo sin conexión." },
+      { titulo: "Listo con un solo comando", texto: "El portal web, la aplicación del personal y la base de datos arrancan juntos con un único comando y se usan directamente desde el navegador." },
     ],
     folletoCorto: [
       { titulo: "Un reto con un cliente real", texto: "Lo hicimos entre dos: Eder Martin hizo el portal web para la ciudadanía y yo, la aplicación de escritorio para el personal del Ayuntamiento y la puesta en marcha de todo con Docker." },
@@ -105,7 +106,12 @@ const es = {
     codigo: "Ver el código en GitHub",
   },
   p4: {
-    texto: "Desde junio de 2026 hago la parte de empresa de la FP dual en Horión, que desarrolla un ERP, software de gestión para empresas. Programo módulos de ese ERP, como un sistema de correo saliente y un motor de informes en PDF.",
+    texto: "Desde junio de 2026 hago la parte de empresa de la FP dual en Horión, donde diseño, gestiono y construyo módulos completos de ERP a medida para todo tipo de empresas.",
+    logros: [
+      { que: "Cliente de correo a medida", como: "Construí desde cero un gestor de correo propio dentro del ERP —como un Outlook adaptado al negocio— para enviar y seguir comunicaciones sin salir de la plataforma." },
+      { que: "Modernización de software de gimnasios", como: "Migré una aplicación heredada de gestión de gimnasios a una base moderna, manteniendo la operativa diaria pero haciéndola más rápida y fácil de evolucionar." },
+      { que: "Módulos para gestión industrial", como: "Desarrollo desde cero módulos propios para el día a día de empresas industriales, incluyendo herramientas de control y generación automática de informes en PDF." },
+    ],
     carrilHorion: "Horión, FP dual",
     carrilPropio: "Mis productos",
     paralelo: "En paralelo, sigo con mis propios productos.",
@@ -248,7 +254,7 @@ type Textos = typeof es;
 
 const eu: Textos = {
   nombreIdioma: "Euskara",
-  descripcion: "Yeray Garrido, Plusaren sortzailea eta software ingeniaria Bilbon: Bideplus (Bide+) eta Gasolinera+ produktu propioak eta sarbide irekiko ikerketa.",
+  descripcion: "Yeray Garrido, software ingeniaria Bilbon eta Plusaren sortzailea: Bideplus (Bide+) eta Gasolinera+ produktu propioak eta sarbide irekiko ikerketa.",
   cabecera: {
     inicio: "Yeray Garrido, hasiera",
     home: "Hasiera",
@@ -266,20 +272,21 @@ const eu: Textos = {
   parada: (n: number) => `${n}. geltokia`,
   nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Plusa", "Ikerketa", "Zerbitzuak"],
   portada: {
-    antetitulo: "Plusaren sortzailea · Software ingeniaria",
+    antetitulo: "Software ingeniaria · Plusaren sortzailea",
+    subtitulo: "Webak, appak eta neurrira egindako softwarea.",
     lema: "Getxotik Elantxoberako ibilbide honetan sortu ziren Plusa eta bere appen atzean dauden ideiak.",
     lemaFuerte: "Hau da istorioa.",
     verProductos: "Nire produktuak ikusi",
     leerHistoria: "Istorioa irakurri",
     cv: "Nire CVa deskargatu (PDF)",
     pruebas: [
-      { valor: "Plusa", texto: "4 app martxan eta bidean" },
-      { valor: "16 sare", texto: "denbora errealean Euskal Herrian" },
-      { valor: "4 paper", texto: "DOI irekiarekin argitaratuak" },
+      { valor: "2 app", texto: "argitaratuta Plusan eta 2 bidean" },
+      { valor: "16 sare", texto: "integratuta Euskal Herrian" },
+      { valor: "4 txosten", texto: "tekniko ireki DOIrekin" },
     ],
     usuarios30: "erabiltzaile azken 30 egunetan",
     visitas30: "bisita azken 30 egunetan",
-    extraPrueba: { valor: "4 app", texto: "Plusan · 4 paper DOIrekin" },
+    extraPrueba: { valor: "2 + 2 app", texto: "argitaratuta eta bidean · 4 txosten tekniko" },
   },
   puntos: [
     { nombre: "Urduliz", texto: "C ikasi nuen 42n." },
@@ -302,7 +309,7 @@ const eu: Textos = {
       { anio: "2021", donde: "Fundación EDE", que: "Web garapeneko profesionaltasun-ziurtagiria, Bilbon: 590 ordu eta 9ko batez bestekoa." },
       { anio: "2022", donde: "Reciclanet", que: "Nire lehen lana web programatzaile gisa: mantentze-lanak, txantiloien berdiseinua eta SEOa." },
       { anio: "2022", donde: "42 Urduliz", que: "C-ko enbor komuna, berdinen artean ikasten eta irakaslerik gabe." },
-      { anio: "2023", donde: "Txurdinaga", que: "LH hasi nuen. Arrazoi pertsonalengatik ikasturte bat errepikatu behar izan nuen, eta aurrera jarraitu nuen. Han egin nuen Javako nire lehen aplikazio handia, kirol-ligak kudeatzeko." },
+      { anio: "2023", donde: "Txurdinaga", que: "LH hasi nuen. Han garatu nuen Javako nire lehen aplikazio handia, kirol-ligak kudeatzeko." },
       { anio: "2023", donde: "Glocalium", que: "LHko praktikak, Bilbon: PHPko bi plugin hutsetik, migrazioak eta segurtasun-auditoriak." },
       { anio: "2024", donde: "CIFP Zornotza", que: "Web Aplikazioen Garapeneko goi-mailako zikloa, LH dualean." },
     ],
@@ -331,10 +338,10 @@ const eu: Textos = {
   p3: {
     texto: "CIFP Zornotzako DAWko 1. mailako erronka bat, benetako behar batetik sortua: Bermeoko Udalaren galdutako objektuen zerbitzua digitalizatzea, 2026ko apirilean eta maiatzean.",
     folleto: [
-      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen. Eder Martinek web ataria egin zuen, herritarrek aurkitutakoa kontsultatu eta erreklamatzeko. Nik udal-langileentzako mahaigaineko aplikazioa egin nuen, eta dena Dockerrekin martxan jarri." },
-      { titulo: "Ataria, Ederrena", texto: "Alde publikoa: aurkitutako objektuen katalogoa eta galdu duzuna erreklamatzeko formularioa, euskaraz eta gaztelaniaz." },
-      { titulo: "Aplikazioa, bi aste eta erditan", texto: "Javan, JavaFXekin: 23 pantaila eta 9 modulu, objektuen erregistrotik sinatutako agiriarekin egindako entregara, bat-etortze automatikoak dituzten erreklamazioak, auditoria eta konexiorik gabeko modua. Barrutik, MVC eta DAO bidezko datu-sarbidea, BCryptekin zifratutako pasahitzak, JUnit probak eta Java izan gabe instalatzen den .exe bat." },
-      { titulo: "Dena komando bakar batekin", texto: "Dockerrekin, sistema osoa (MariaDB datu-basea, aplikazioa, web ataria eta datu-basearentzako panel bat) komando bakar batekin abiarazten da. Zailena zen mahaigaineko aplikazio batek pantaila behar duela, eta edukiontzi batek ez duela. noVNCrekin konpondu nuen: aplikazioa nabigatzailean irekitzen da." },
+      { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen Bermeoko Udalarentzat. Eder Martinek herritarren web ataria diseinatu zuen, eta nik kudeaketa-aplikazioa eta sistema osoa martxan jartzea." },
+      { titulo: "Herritarren ataria", texto: "Alde publikoa: aurkitutako objektuen katalogoa eta galdutakoa erreklamatzeko formularioa, euskaraz eta gaztelaniaz." },
+      { titulo: "Aplikazioa, bi aste eta erditan", texto: "23 pantaila eta 9 modulu: objektuen erregistroa, bat-etortze automatikoak dituzten erreklamazioak, sinatutako agiriarekin egindako emanaldiak, historia eta offline modua." },
+      { titulo: "Komando bakar batean prest", texto: "Web ataria, langileen aplikazioa eta datu-basea batera abiarazten dira komando bakar batekin, eta nabigatzailetik bertatik erabiltzen dira." },
     ],
     folletoCorto: [
       { titulo: "Benetako bezero batekin egindako erronka", texto: "Bi lagunen artean egin genuen: Eder Martinek herritarrentzako web ataria egin zuen, eta nik udal-langileentzako mahaigaineko aplikazioa eta dena Dockerrekin martxan jartzea." },
@@ -349,7 +356,12 @@ const eu: Textos = {
     codigo: "Kodea GitHuben ikusi",
   },
   p4: {
-    texto: "2026ko ekainetik, LH dualeko enpresako zatia Horiónen egiten dut. Horiónek ERP bat garatzen du, enpresak kudeatzeko softwarea. ERP horren moduluak programatzen ditut, hala nola irteerako posta-sistema bat eta PDF txostenen motor bat.",
+    texto: "2026ko ekainetik, LH dualeko enpresako zatia Horiónen egiten dut; bertan mota guztietako enpresentzako ERP modulu osoak sortu eta kudeatzen ditut.",
+    logros: [
+      { que: "Neurrira egindako posta-bezeroa", como: "ERP barruan hutsetik eraikitako posta-kudeatzaile propioa —negoziora egokitutako Outlook baten modukoa—, komunikazioak plataformatik atera gabe kudeatzeko." },
+      { que: "Gimnasioetako aplikazioaren modernizazioa", como: "Gimnasioak kudeatzeko aplikazio zahar bat kode moderno batera migratu nuen, eguneroko jarduna mantenduz eta askoz azkarrago zein mantengarriago eginez." },
+      { que: "Kudeaketa industrialeko modulu propioak", como: "Enpresa industrialen eguneroko beharretarako hutsetik garatutako moduluak, kontrol-tresnak eta PDF txostenen sorrera automatikoa barne." },
+    ],
     carrilHorion: "Horión, LH duala",
     carrilPropio: "Nire produktuak",
     paralelo: "Aldi berean, nire produktuekin jarraitzen dut.",
@@ -485,7 +497,7 @@ const eu: Textos = {
 
 const en: Textos = {
   nombreIdioma: "English",
-  descripcion: "Yeray Garrido, founder of Plusa and software engineer in Bilbao: building Bideplus (Bide+), Gasolinera+ and open-access transit research.",
+  descripcion: "Yeray Garrido, software engineer in Bilbao and creator of Plusa: building Bideplus (Bide+), Gasolinera+ and open-access transit research.",
   cabecera: {
     inicio: "Yeray Garrido, home",
     home: "Home",
@@ -503,20 +515,21 @@ const en: Textos = {
   parada: (n: number) => `Stop ${n}`,
   nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Plusa", "Research", "Services"],
   portada: {
-    antetitulo: "Founder of Plusa · Software Engineer",
+    antetitulo: "Software Engineer · Creator of Plusa",
+    subtitulo: "Websites, apps & custom software.",
     lema: "Along this route, from Getxo to Elantxobe, the ideas behind Plusa and its apps were born.",
     lemaFuerte: "This is the story.",
     verProductos: "See my products",
     leerHistoria: "Read the story",
     cv: "Download my CV (PDF)",
     pruebas: [
-      { valor: "Plusa", texto: "4 apps live and in progress" },
-      { valor: "16 networks", texto: "live across the Basque Country" },
-      { valor: "4 papers", texto: "published open-access with DOIs" },
+      { valor: "2 apps", texto: "live in Plusa and 2 in progress" },
+      { valor: "16 networks", texto: "integrated across the Basque Country" },
+      { valor: "4 reports", texto: "open technical reports with DOIs" },
     ],
     usuarios30: "users in the last 30 days",
     visitas30: "visits in the last 30 days",
-    extraPrueba: { valor: "4 apps", texto: "in Plusa · 4 papers with DOIs" },
+    extraPrueba: { valor: "2 + 2 apps", texto: "live and in progress · 4 technical reports" },
   },
   puntos: [
     { nombre: "Urduliz", texto: "I learned C at 42." },
@@ -539,7 +552,7 @@ const en: Textos = {
       { anio: "2021", donde: "Fundación EDE", que: "Professional certificate in web development, in Bilbao: 590 hours and an average grade of 9 out of 10." },
       { anio: "2022", donde: "Reciclanet", que: "My first job as a web developer: maintenance, template redesign and SEO." },
       { anio: "2022", donde: "42 Urduliz", que: "The common core in C, learning from peers, with no teachers." },
-      { anio: "2023", donde: "Txurdinaga", que: "I started vocational training. For personal reasons I had to repeat a year, and I kept going. There I built my first big Java application, for managing sports leagues." },
+      { anio: "2023", donde: "Txurdinaga", que: "I started vocational training. There I built my first major Java application, designed to manage sports leagues." },
       { anio: "2023", donde: "Glocalium", que: "The internship for that course, in Bilbao: two PHP plugins from scratch, migrations and security audits." },
       { anio: "2024", donde: "CIFP Zornotza", que: "The higher degree in Web Application Development, as a dual programme." },
     ],
@@ -568,10 +581,10 @@ const en: Textos = {
   p3: {
     texto: "A first-year DAW challenge at CIFP Zornotza, born from a real need: digitising Bermeo Town Hall's lost property service, in April and May 2026.",
     folleto: [
-      { titulo: "A challenge with a real client", texto: "There were two of us. Eder Martin built the web portal where citizens browse what has been found and claim it. I built the desktop application for the Town Hall staff and set everything up with Docker." },
-      { titulo: "The portal, by Eder", texto: "The public side: a catalogue of found items and a form to claim what you have lost, in Basque and Spanish." },
-      { titulo: "The application, in two and a half weeks", texto: "In Java with JavaFX: 23 screens and 9 modules, from logging items to handing them over with a signed document, claims with automatic matching, auditing and an offline mode. Under the hood: MVC with DAO data access, BCrypt-hashed passwords, JUnit tests and an .exe that installs without Java." },
-      { titulo: "Everything with a single command", texto: "With Docker, the whole system (the MariaDB database, the application, the web portal and a database admin panel) starts with a single command. The hardest part was that a desktop application needs a screen, and a container doesn't have one. I solved it with noVNC: the application opens in the browser." },
+      { titulo: "A challenge with a real client", texto: "Built by a team of two for Bermeo Town Hall. Eder Martin built the public citizen portal, and I built the staff management app and full system setup." },
+      { titulo: "The citizen portal", texto: "The public side: a catalogue of found items and a form to claim lost property, in Basque and Spanish." },
+      { titulo: "The app, in two and a half weeks", texto: "23 screens and 9 modules: item logging, automatic claim matching, signed handovers, audit trail and offline mode." },
+      { titulo: "Ready in one command", texto: "The web portal, staff desktop app and database launch together in a single command and run straight from the browser." },
     ],
     folletoCorto: [
       { titulo: "A challenge with a real client", texto: "There were two of us: Eder Martin built the web portal for citizens, and I built the desktop application for the Town Hall staff and set everything up with Docker." },
@@ -586,7 +599,12 @@ const en: Textos = {
     codigo: "See the code on GitHub",
   },
   p4: {
-    texto: "Since June 2026 I have been doing the company part of my dual programme at Horión, which develops an ERP, business management software. I build modules for that ERP, such as an outgoing mail system and a PDF report engine.",
+    texto: "Since June 2026 I have been doing my dual-programme placement at Horión, building and maintaining full custom ERP modules for all kinds of businesses.",
+    logros: [
+      { que: "Custom built-in email client", como: "Built a tailored email client from scratch inside the ERP — like a custom Outlook — so teams can send and track messages without leaving the system." },
+      { que: "Gym software modernisation", como: "Migrated a legacy gym management application to a modern codebase, keeping daily operations intact while making it faster and easier to maintain." },
+      { que: "Industrial management modules", como: "Building bespoke modules from the ground up for industrial companies' day-to-day workflows, including control tools and automated PDF reporting." },
+    ],
     carrilHorion: "Horión, dual programme",
     carrilPropio: "My products",
     paralelo: "Meanwhile, I keep building my own products.",

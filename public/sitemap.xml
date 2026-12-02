@@ -167,6 +167,39 @@
   </url>
 
   <url>
+    <loc>https://yeraygarrido.dev/ygarchive/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeraygarrido.dev/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="eu" href="https://yeraygarrido.dev/eu/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeraygarrido.dev/en/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeraygarrido.dev/ygarchive/" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://yeraygarrido.dev/eu/ygarchive/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeraygarrido.dev/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="eu" href="https://yeraygarrido.dev/eu/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeraygarrido.dev/en/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeraygarrido.dev/ygarchive/" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://yeraygarrido.dev/en/ygarchive/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeraygarrido.dev/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="eu" href="https://yeraygarrido.dev/eu/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeraygarrido.dev/en/ygarchive/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeraygarrido.dev/ygarchive/" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://yeraygarrido.dev/galdutakoak/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://yeraygarrido.dev/galdutakoak/" />
     <xhtml:link rel="alternate" hreflang="eu" href="https://yeraygarrido.dev/eu/galdutakoak/" />

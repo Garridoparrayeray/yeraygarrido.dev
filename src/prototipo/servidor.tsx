@@ -7,7 +7,7 @@ import Legal from "./casos/Legal";
 import { C, type ClaveCaso } from "./casos/casos";
 import { T } from "./textos";
 
-const CASOS: ClaveCaso[] = ["plusa", "bideplus", "gasolinera-plus", "galdutakoak"];
+const CASOS: ClaveCaso[] = ["plusa", "bideplus", "gasolinera-plus", "galdutakoak", "ygarchive"];
 
 export const render = (pagina: string) => {
   let arbol: ReactNode = <Trayecto />;
@@ -31,6 +31,7 @@ export const cabecera = (pagina: string) => {
     bideplus: { titulo: `${C.bideplus.tituloPagina} · Yeray Garrido`, descripcion: C.bideplus.descripcion },
     "gasolinera-plus": { titulo: `${C.gasolinera.tituloPagina} · Yeray Garrido`, descripcion: C.gasolinera.descripcion },
     galdutakoak: { titulo: `${C.galdutakoak.tituloPagina} · Yeray Garrido`, descripcion: C.galdutakoak.descripcion },
+    ygarchive: { titulo: `${C.ygarchive.tituloPagina} · Yeray Garrido`, descripcion: C.ygarchive.descripcion },
     proyectos: { titulo: `${C.proyectos.titulo} · Yeray Garrido`, descripcion: C.proyectos.descripcion },
     legal: { titulo: `${C.legal.titulo} · Yeray Garrido`, descripcion: C.legal.descripcion },
   };

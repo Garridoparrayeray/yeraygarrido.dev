@@ -524,6 +524,7 @@ const PAGINAS_WEB = [
   { ruta: "plusa/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "bideplus/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "gasolinera-plus/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "ygarchive/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "galdutakoak/", prioridad: "0.7", frecuencia: "monthly" },
 ];
 

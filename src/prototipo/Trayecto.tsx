@@ -11,7 +11,7 @@ import { CIFRAS_BERMEO, METRICAS_BIDE, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "
 import { APARICIONES, ETIQUETAS_TIPO } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
-import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
+import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
 import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaProyectos, type ClaveCaso } from "./casos/casos";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, CustomEase);
@@ -69,6 +69,7 @@ const SUBMENUS: Record<string, OpcionMenu[]> = {
     { destino: "#parada-5", texto: "Bide+" },
     { destino: "#parada-6", texto: T.submenu.plusa },
     { destino: "#parada-3", texto: "Galdutakoak" },
+    { destino: rutaCaso("ygarchive"), texto: "YGArchive", telon: COLORES_CASO["ygarchive"] },
     { destino: "#parada-2", texto: "Zalbi" },
     { destino: rutaProyectos(), texto: C.comun.todosProyectos, telon: "#0A0A0C" },
   ],
@@ -321,6 +322,8 @@ export default function Trayecto() {
   const crecimientoRef = useRef<HTMLDivElement>(null);
   const introFolletoRef = useRef<gsap.core.Timeline | null>(null);
   const folletoAnimadoRef = useRef(false);
+  const enCrecimientoRef = useRef(false);
+  const proyectoCrecimientoRef = useRef<0 | 1>(0);
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [ampliada, setAmpliada] = useState<Imagen | null>(null);
   const [proyectoCrecimiento, setProyectoCrecimiento] = useState<0 | 1>(0);
@@ -348,6 +351,11 @@ export default function Trayecto() {
   }, []);
 
   useEffect(() => {
+    proyectoCrecimientoRef.current = proyectoCrecimiento;
+    const cab = raiz.current?.querySelector(".tr-cab");
+    if (cab) {
+      cab.classList.toggle("en-bermeo", enCrecimientoRef.current && proyectoCrecimiento === 1);
+    }
     const idFrame = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
@@ -742,11 +750,25 @@ export default function Trayecto() {
     };
     const marcas: HTMLElement[] = [];
     let cancelado = false;
+    let datosListos = false;
+    let saltarAlCerrar = false;
     let lenis: Lenis | null = null;
     let tic: ((tiempo: number) => void) | null = null;
+    let introActiva: gsap.core.Timeline | null = null;
+    let giroActivo: gsap.core.Tween | null = null;
     let telonActivo: gsap.core.Timeline | null = null;
     let mapaActivo: gsap.core.Timeline | null = null;
+    esperarDatosPortada().then(() => {
+      datosListos = true;
+    });
     const saltarEntrada = () => {
+      saltarAlCerrar = true;
+      if (introActiva && introActiva.progress() < 1) {
+        introActiva.progress(1);
+      }
+      if (giroActivo && giroActivo.progress() < 1) {
+        giroActivo.progress(1);
+      }
       if (telonActivo && telonActivo.progress() < 1) {
         telonActivo.progress(1);
       }
@@ -763,7 +785,17 @@ export default function Trayecto() {
       }
     };
 
+    let rafPintar = 0;
+    let ultimoDeltaPositivo: boolean | null = null;
+    let ultimoFactorVerde = -1;
+    let ultimoEnBide: boolean | null = null;
+    let ultimoSubir: boolean | null = null;
+    let ultimoHitoActivo = -2;
+    let ultimoPasoParada2: boolean | null = null;
+    let ultimasMarcasActivas = -1;
+
     const pintar = () => {
+      rafPintar = 0;
       if (estado.ys.length === 0) {
         return;
       }
@@ -773,29 +805,36 @@ export default function Trayecto() {
       let hecho = 0;
 
       // Relevo exacto sin salto ni zona muerta entre la bola del mapa y el punto de la vía lateral.
-      if (delta > 0) {
+      const deltaPositivo = delta > 0;
+      if (deltaPositivo) {
         const mezcla = Math.min(delta / Math.max(alto * 0.78, 1), 1);
         const fraccion = 1 - 0.45 * mezcla;
         const objetivo = scrollY + alto * fraccion;
         hecho = Math.min(Math.max(objetivo - estado.yLinea, 0.5), estado.yFin - estado.yLinea);
-        punto.style.opacity = "1";
-        bola.style.opacity = "0";
-      } else {
-        punto.style.opacity = "0";
-        bola.style.opacity = "1";
+      }
+      if (deltaPositivo !== ultimoDeltaPositivo) {
+        ultimoDeltaPositivo = deltaPositivo;
+        punto.style.opacity = deltaPositivo ? "1" : "0";
+        bola.style.opacity = deltaPositivo ? "0" : "1";
       }
 
       const yPunto = estado.yLinea + hecho;
-      traza.style.clipPath = `inset(0 0 ${Math.max(solido - hecho, 0)}px 0)`;
-      punto.style.transform = `translate3d(0, ${yPunto}px, 0)`;
+      const proporcion = Math.min(Math.max(hecho / solido, 0), 1);
+      traza.style.transform = `scaleY(${proporcion.toFixed(5)})`;
+      punto.style.transform = `translate3d(0, ${yPunto.toFixed(1)}px, 0)`;
 
-      marcas.forEach((marca, i) => {
+      let marcasActivas = 0;
+      for (let i = 0; i < estado.ys.length; i += 1) {
         if (estado.ys[i] <= yPunto + 2) {
-          marca.classList.add("activa");
-        } else {
-          marca.classList.remove("activa");
+          marcasActivas = i + 1;
         }
-      });
+      }
+      if (marcasActivas !== ultimasMarcasActivas) {
+        ultimasMarcasActivas = marcasActivas;
+        marcas.forEach((marca, i) => {
+          marca.classList.toggle("activa", i < marcasActivas);
+        });
+      }
 
       // Hitos con 3 estados limpios: próximo, encendido (activo) y recorrido (legible sin desaparecer).
       let hitoActivo = -1;
@@ -804,28 +843,50 @@ export default function Trayecto() {
           hitoActivo = i;
         }
       }
-      hitosDom.forEach((hito, i) => {
-        if (i === hitoActivo && yPunto < estado.yParada2 - alto * 0.15) {
-          hito.classList.add("encendido");
-          hito.classList.remove("recorrido");
-        } else if (i < hitoActivo || (i === hitoActivo && yPunto >= estado.yParada2 - alto * 0.15)) {
-          hito.classList.remove("encendido");
-          hito.classList.add("recorrido");
-        } else {
-          hito.classList.remove("encendido");
-          hito.classList.remove("recorrido");
-        }
-      });
+      const pasoParada2 = yPunto >= estado.yParada2 - alto * 0.15;
+      if (hitoActivo !== ultimoHitoActivo || pasoParada2 !== ultimoPasoParada2) {
+        ultimoHitoActivo = hitoActivo;
+        ultimoPasoParada2 = pasoParada2;
+        hitosDom.forEach((hito, i) => {
+          if (i === hitoActivo && !pasoParada2) {
+            hito.classList.add("encendido");
+            hito.classList.remove("recorrido");
+          } else if (i < hitoActivo || (i === hitoActivo && pasoParada2)) {
+            hito.classList.remove("encendido");
+            hito.classList.add("recorrido");
+          } else {
+            hito.classList.remove("encendido");
+            hito.classList.remove("recorrido");
+          }
+        });
+      }
 
       // Interpolación cromática única y determinista (noche <-> verde Bide+).
       const tramo = Math.max(alto * 0.5, 1);
       const entradaVerde = Math.min(Math.max((scrollY + alto * 0.72 - estado.yBide) / tramo, 0), 1);
       const salidaVerde = Math.min(Math.max((scrollY + alto * 0.65 - estado.yPlusa) / tramo, 0), 1);
-      const factorVerde = Math.min(Math.max(entradaVerde * (1 - salidaVerde), 0), 1);
-      fondo.style.backgroundColor = mezclarFondo(factorVerde);
-      cabecera.classList.toggle("en-bide", factorVerde > 0.45);
+      const factorVerde = Math.round(Math.min(Math.max(entradaVerde * (1 - salidaVerde), 0), 1) * 200) / 200;
+      if (factorVerde !== ultimoFactorVerde) {
+        ultimoFactorVerde = factorVerde;
+        fondo.style.backgroundColor = mezclarFondo(factorVerde);
+      }
+      const enBide = factorVerde > 0.45;
+      if (enBide !== ultimoEnBide) {
+        ultimoEnBide = enBide;
+        cabecera.classList.toggle("en-bide", enBide);
+      }
       if (botonSubir) {
-        botonSubir.classList.toggle("visible", scrollY > alto * 0.85);
+        const subir = scrollY > alto * 0.85;
+        if (subir !== ultimoSubir) {
+          ultimoSubir = subir;
+          botonSubir.classList.toggle("visible", subir);
+        }
+      }
+    };
+
+    const pedirPintar = () => {
+      if (!rafPintar) {
+        rafPintar = window.requestAnimationFrame(pintar);
       }
     };
 
@@ -878,6 +939,7 @@ export default function Trayecto() {
         marcas[i].className = clase;
         marcas[i].style.top = `${estado.ys[i]}px`;
       });
+      ultimasMarcasActivas = -1;
       pintar();
     };
 
@@ -997,6 +1059,7 @@ export default function Trayecto() {
         escribirPanel(numeroParada, numero);
         escribirPanel(nombreParada, nombre);
         etiquetaParada.classList.toggle("visible", seccion !== null);
+        cabecera.classList.toggle("en-plusa", seccion?.id === "parada-6");
         enlacesMenu.forEach((enlace) => {
           enlace.classList.toggle("actual", menu !== "" && enlace.getAttribute("href") === menu);
         });
@@ -1019,9 +1082,23 @@ export default function Trayecto() {
           },
         });
       });
+      const crecimientoEl = el.querySelector("#parada-3") as HTMLElement | null;
+      if (crecimientoEl) {
+        ScrollTrigger.create({
+          trigger: crecimientoEl,
+          start: "top 58%",
+          end: "bottom 38%",
+          onToggle: (disparo) => {
+            enCrecimientoRef.current = disparo.isActive;
+            cabecera.classList.toggle("en-bermeo", disparo.isActive && proyectoCrecimientoRef.current === 1);
+          },
+        });
+      }
       const kmCabecera = el.querySelector(".tr-cab-km") as HTMLElement;
       let kmPintado = 0;
-      kmCabecera.textContent = T.km(0, RUTA_IDEAS.km);
+      if (escritorio) {
+        kmCabecera.textContent = T.km(0, RUTA_IDEAS.km);
+      }
       gsap.fromTo(".tr-progreso", { scaleX: 0 }, {
         scaleX: 1,
         ease: "none",
@@ -1029,13 +1106,15 @@ export default function Trayecto() {
           start: 0,
           end: "max",
           scrub: true,
-          onUpdate: (disparo) => {
-            const km = Math.round(disparo.progress * RUTA_IDEAS.km);
-            if (km !== kmPintado) {
-              kmPintado = km;
-              kmCabecera.textContent = T.km(km, RUTA_IDEAS.km);
-            }
-          },
+          onUpdate: escritorio
+            ? (disparo) => {
+                const km = Math.round(disparo.progress * RUTA_IDEAS.km);
+                if (km !== kmPintado) {
+                  kmPintado = km;
+                  kmCabecera.textContent = T.km(km, RUTA_IDEAS.km);
+                }
+              }
+            : undefined,
         },
       });
     };
@@ -1157,6 +1236,12 @@ export default function Trayecto() {
       }
     };
 
+    const acelerarSiScroll = () => {
+      if (window.scrollY > 24) {
+        acelerarEntrada();
+      }
+    };
+
     document.fonts.ready.then(() => {
       if (cancelado) {
         return;
@@ -1169,9 +1254,8 @@ export default function Trayecto() {
         volverA = 1;
       }
       ctx.add(() => {
-        ScrollTrigger.create({ start: 0, end: "max", onUpdate: pintar });
-        window.addEventListener("scroll", pintar, { passive: true });
-        limpiezas.push(() => window.removeEventListener("scroll", pintar));
+        window.addEventListener("scroll", pedirPintar, { passive: true });
+        limpiezas.push(() => window.removeEventListener("scroll", pedirPintar));
 
         if (!conMovimiento) {
           viaje.p = tElantxobe;
@@ -1190,9 +1274,9 @@ export default function Trayecto() {
         const cajaPunto = puntoEntrada.getBoundingClientRect();
         const cajaLogo = logoEntrada.getBoundingClientRect();
         const cajaCabecera = logoCabecera.getBoundingClientRect();
-        const inicioRuta = ruta.getPointAtLength(0);
         const circulo = "M1834.8,-73.9a89.9,89.9 0 1,0 179.8,0a89.9,89.9 0 1,0 -179.8,0z";
         const cruz = "M1897.7,-178.9h54v78h78v54h-78v78h-54v-78h-78v-54h78z";
+        const escalaFinalVuelo = 18 / Math.max(cajaPunto.width, 1);
         gsap.set(vuelo, {
           x: cajaPunto.left + cajaPunto.width / 2,
           y: cajaPunto.top + cajaPunto.height / 2,
@@ -1200,100 +1284,146 @@ export default function Trayecto() {
           yPercent: -50,
           width: cajaPunto.width,
           height: cajaPunto.height,
+          scale: 1,
           autoAlpha: 0,
         });
 
-        const destinoVuelo = () => {
-          if (volverA === 0) {
-            return { x: inicioRuta.x, y: inicioRuta.y };
+        let salidaLanzada = false;
+        const lanzarSalida = () => {
+          if (cancelado || salidaLanzada) {
+            return;
           }
-          let visible: Element = bola;
-          if (punto.style.opacity === "1") {
-            visible = punto;
+          salidaLanzada = true;
+          colocarRuta();
+          pintarViaje();
+          const inicioRuta = ruta.getPointAtLength(0);
+          const destinoVuelo = () => {
+            if (volverA === 0) {
+              return { x: inicioRuta.x, y: inicioRuta.y };
+            }
+            let visible: Element = bola;
+            if (punto.style.opacity === "1") {
+              visible = punto;
+            }
+            const caja = visible.getBoundingClientRect();
+            return { x: caja.left + caja.width / 2, y: caja.top + caja.height / 2 };
+          };
+
+          ctx.add(() => {
+            const salidaEntrada = gsap.timeline({ defaults: { ease: "power3.out" } });
+            telonActivo = salidaEntrada;
+            salidaEntrada.to(puntoEntrada, { scale: 1, svgOrigin: "1924.7 -73.9", duration: 0.18 }, 0);
+            salidaEntrada.to(puntoEntrada, { morphSVG: circulo, duration: 0.2, ease: "power2.inOut" }, 0.02);
+            salidaEntrada.set(vuelo, { autoAlpha: 1 }, 0.24);
+            salidaEntrada.set(puntoEntrada, { autoAlpha: 0 }, 0.24);
+            salidaEntrada.to(vuelo, { x: () => destinoVuelo().x, duration: 0.72, ease: "power3.inOut" }, 0.24);
+            salidaEntrada.to(vuelo, { y: () => destinoVuelo().y, duration: 0.72, ease: "power2.in" }, 0.24);
+            salidaEntrada.to(vuelo, { scale: escalaFinalVuelo, duration: 0.72, ease: "power3.inOut" }, 0.24);
+            salidaEntrada.to(logoEntrada, {
+              x: cajaCabecera.left - cajaLogo.left,
+              y: cajaCabecera.top - cajaLogo.top,
+              scale: cajaCabecera.width / cajaLogo.width,
+              transformOrigin: "0 0",
+              duration: 0.72,
+              ease: "power3.inOut",
+            }, 0.24);
+            salidaEntrada.to(capaEntrada, { backgroundColor: "rgba(10, 10, 12, 0)", duration: 0.65, ease: "power2.out" }, 0.32);
+            salidaEntrada.set(logoCabecera, { autoAlpha: 1 }, 0.96);
+            salidaEntrada.set(capaEntrada, { autoAlpha: 0 }, 0.96);
+            salidaEntrada.set(vuelo, { autoAlpha: 0 }, 0.96);
+            salidaEntrada.set([bola, punto], { visibility: "visible" }, 0.96);
+            salidaEntrada.to(".tr-cab .tr-menu, .tr-cab .tr-idiomas, .tr-cab-accion", { autoAlpha: 1, duration: 0.5, stagger: 0.04 }, 0.88);
+
+            if (volverA > 0) {
+              viaje.p = tElantxobe;
+              pintarViaje();
+            } else {
+              const tlMapa = gsap.timeline({ delay: 0.92, defaults: { ease: "power3.out" } });
+              mapaActivo = tlMapa;
+              tlMapa.from(fantasma, { opacity: 0, duration: 0.9 }, 0);
+              tlMapa.fromTo(
+                ".tr-nombre-visible",
+                { clipPath: "inset(-12% 100% -28% 0%)", x: -32 },
+                { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.0, stagger: 0.14, ease: "expo.out" },
+                0.04
+              );
+              tlMapa.from(".tr-antetitulo, .tr-subtitulo, .tr-lema, .tr-portada .tr-acciones, .tr-pruebas", {
+                autoAlpha: 0,
+                y: 16,
+                duration: 0.68,
+                stagger: 0.08,
+              }, 0.18);
+
+              const duracionViaje = escritorio ? 3.2 : 2.6;
+              const momento = (t: number) => {
+                let u = 1 - Math.cbrt(2 * (1 - t)) / 2;
+                if (t < 0.5) {
+                  u = Math.cbrt(t / 4);
+                }
+                return 0.06 + u * duracionViaje;
+              };
+              tlMapa.to(viaje, { p: tElantxobe, duration: duracionViaje, ease: "power2.inOut", onUpdate: pintarViaje }, 0.06);
+              gsap.utils.toArray<HTMLElement>("[data-etiqueta]", el).forEach((etiqueta) => {
+                const clave = etiqueta.dataset.etiqueta as keyof typeof RUTA_IDEAS.paradas;
+                tlMapa.from(etiqueta, { autoAlpha: 0, y: 10, duration: 0.5, clearProps: "transform" }, momento(RUTA_IDEAS.paradas[clave].t));
+              });
+              gsap.utils.toArray<SVGCircleElement>("[data-marca]", el).forEach((marca) => {
+                const clave = marca.dataset.marca as keyof typeof RUTA_IDEAS.paradas;
+                tlMapa.fromTo(
+                  marca,
+                  { autoAlpha: 0, attr: { r: 0 } },
+                  { autoAlpha: 1, attr: { r: Number(marca.getAttribute("r")) }, duration: 0.45, ease: "back.out(2.5)" },
+                  momento(RUTA_IDEAS.paradas[clave].t)
+                );
+              });
+              const finViaje = 0.06 + duracionViaje;
+              tlMapa.fromTo(onda, { attr: { r: 9 }, opacity: 0.9 }, { attr: { r: 84 }, opacity: 0, duration: 1.4, ease: "power2.out", immediateRender: false }, finViaje);
+              tlMapa.fromTo(ondaDos, { attr: { r: 9 }, opacity: 0.6 }, { attr: { r: 130 }, opacity: 0, duration: 1.65, ease: "power2.out", immediateRender: false }, finViaje + 0.14);
+            }
+
+            if (saltarAlCerrar) {
+              salidaEntrada.progress(1);
+              if (mapaActivo) {
+                mapaActivo.progress(1);
+              }
+            }
+          });
+        };
+
+        const girarCruz = () => {
+          if (cancelado) {
+            return;
           }
-          const caja = visible.getBoundingClientRect();
-          return { x: caja.left + caja.width / 2, y: caja.top + caja.height / 2 };
+          giroActivo = gsap.to(puntoEntrada, {
+            rotation: "+=360",
+            svgOrigin: "1924.7 -73.9",
+            duration: 0.48,
+            ease: "power2.inOut",
+            onComplete: () => {
+              if (cancelado) {
+                return;
+              }
+              if (!datosListos && !saltarAlCerrar) {
+                girarCruz();
+              } else {
+                lanzarSalida();
+              }
+            },
+          });
         };
 
         const entrada = gsap.timeline({ defaults: { ease: "power3.out" } });
-        telonActivo = entrada;
+        introActiva = entrada;
         entrada.set(logoCabecera, { autoAlpha: 0 }, 0);
         entrada.set([bola, punto], { visibility: "hidden" }, 0);
         entrada.set(".tr-cab .tr-menu, .tr-cab .tr-idiomas, .tr-cab-accion", { autoAlpha: 0 }, 0);
         entrada.from(logoEntrada, { autoAlpha: 0, scale: 0.93, transformOrigin: "50% 50%", duration: 0.45 }, 0);
         entrada.to(puntoEntrada, { morphSVG: cruz, duration: 0.24, ease: "power2.inOut" }, 0.42);
-        entrada.to(puntoEntrada, { rotation: 360, scale: 1.16, svgOrigin: "1924.7 -73.9", duration: 0.44, ease: "power2.inOut" }, 0.52);
-        entrada.to(puntoEntrada, { scale: 1, svgOrigin: "1924.7 -73.9", duration: 0.18 }, 0.96);
-        entrada.to(puntoEntrada, { morphSVG: circulo, duration: 0.2, ease: "power2.inOut" }, 0.98);
-        entrada.set(vuelo, { autoAlpha: 1 }, 1.2);
-        entrada.set(puntoEntrada, { autoAlpha: 0 }, 1.2);
-        entrada.to(vuelo, { x: () => destinoVuelo().x, duration: 0.72, ease: "power3.inOut" }, 1.2);
-        entrada.to(vuelo, { y: () => destinoVuelo().y, duration: 0.72, ease: "power2.in" }, 1.2);
-        entrada.to(vuelo, { width: 18, height: 18, duration: 0.72, ease: "power3.inOut" }, 1.2);
-        entrada.to(logoEntrada, {
-          x: cajaCabecera.left - cajaLogo.left,
-          y: cajaCabecera.top - cajaLogo.top,
-          scale: cajaCabecera.width / cajaLogo.width,
-          transformOrigin: "0 0",
-          duration: 0.72,
-          ease: "power3.inOut",
-        }, 1.2);
-        entrada.to(capaEntrada, { backgroundColor: "rgba(10, 10, 12, 0)", duration: 0.65, ease: "power2.out" }, 1.28);
-        entrada.set(logoCabecera, { autoAlpha: 1 }, 1.92);
-        entrada.set(capaEntrada, { autoAlpha: 0 }, 1.92);
-        entrada.set(vuelo, { autoAlpha: 0 }, 1.92);
-        entrada.set([bola, punto], { visibility: "visible" }, 1.92);
-        entrada.to(".tr-cab .tr-menu, .tr-cab .tr-idiomas, .tr-cab-accion", { autoAlpha: 1, duration: 0.5, stagger: 0.04 }, 1.84);
-
-        if (volverA > 0) {
-          viaje.p = tElantxobe;
-          pintarViaje();
-        } else {
-          const tlMapa = gsap.timeline({ delay: 1.88, defaults: { ease: "power3.out" } });
-          mapaActivo = tlMapa;
-          tlMapa.from(fantasma, { opacity: 0, duration: 0.9 }, 0);
-          tlMapa.fromTo(
-            ".tr-nombre-visible",
-            { clipPath: "inset(-12% 100% -28% 0%)", x: -32 },
-            { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.0, stagger: 0.14, ease: "expo.out" },
-            0.04
-          );
-          tlMapa.from(".tr-antetitulo, .tr-lema, .tr-portada .tr-acciones, .tr-pruebas", {
-            autoAlpha: 0,
-            y: 16,
-            duration: 0.68,
-            stagger: 0.08,
-          }, 0.18);
-
-          const duracionViaje = 3.2;
-          const momento = (t: number) => {
-            let u = 1 - Math.cbrt(2 * (1 - t)) / 2;
-            if (t < 0.5) {
-              u = Math.cbrt(t / 4);
-            }
-            return 0.06 + u * duracionViaje;
-          };
-          tlMapa.to(viaje, { p: tElantxobe, duration: duracionViaje, ease: "power2.inOut", onUpdate: pintarViaje }, 0.06);
-          gsap.utils.toArray<HTMLElement>("[data-etiqueta]", el).forEach((etiqueta) => {
-            const clave = etiqueta.dataset.etiqueta as keyof typeof RUTA_IDEAS.paradas;
-            tlMapa.from(etiqueta, { autoAlpha: 0, y: 10, duration: 0.5, clearProps: "transform" }, momento(RUTA_IDEAS.paradas[clave].t));
-          });
-          gsap.utils.toArray<SVGCircleElement>("[data-marca]", el).forEach((marca) => {
-            const clave = marca.dataset.marca as keyof typeof RUTA_IDEAS.paradas;
-            tlMapa.fromTo(
-              marca,
-              { autoAlpha: 0, attr: { r: 0 } },
-              { autoAlpha: 1, attr: { r: Number(marca.getAttribute("r")) }, duration: 0.45, ease: "back.out(2.5)" },
-              momento(RUTA_IDEAS.paradas[clave].t)
-            );
-          });
-          const finViaje = 0.06 + duracionViaje;
-          tlMapa.fromTo(onda, { attr: { r: 9 }, opacity: 0.9 }, { attr: { r: 84 }, opacity: 0, duration: 1.4, ease: "power2.out", immediateRender: false }, finViaje);
-          tlMapa.fromTo(ondaDos, { attr: { r: 9 }, opacity: 0.6 }, { attr: { r: 130 }, opacity: 0, duration: 1.65, ease: "power2.out", immediateRender: false }, finViaje + 0.14);
-        }
+        entrada.to(puntoEntrada, { scale: 1.16, svgOrigin: "1924.7 -73.9", duration: 0.22, ease: "power2.out" }, 0.48);
+        entrada.call(girarCruz, [], 0.52);
 
         window.addEventListener("wheel", acelerarEntrada, { passive: true });
-        window.addEventListener("touchstart", acelerarEntrada, { passive: true });
+        window.addEventListener("scroll", acelerarSiScroll, { passive: true });
         window.addEventListener("keydown", acelerarEntrada);
 
         if (escritorio) {
@@ -1315,77 +1445,94 @@ export default function Trayecto() {
           }, inicioRecta);
           enderezar.to({}, { duration: 0.1 });
         } else {
-          // En móvil: sticky nativo en CSS (cero pin JS, cero rebotes) — primero se endereza del todo en la línea y después empieza la Parada 1.
+          // En móvil: transición GPU ligera sin MorphSVG en scrub para mantener 60fps durante el scroll táctil.
           const salirPortada = gsap.timeline({
             scrollTrigger: { trigger: portada, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true },
           });
-          salirPortada.fromTo(".tr-portada-texto", { y: 0, autoAlpha: 1 }, { y: -48, autoAlpha: 0, duration: 0.28, ease: "power2.in", immediateRender: false }, 0);
-          salirPortada.fromTo(".tr-mapa-textos, .tr-capa-fantasma, .tr-marcas-mapa, .tr-ruta-halo", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "none", immediateRender: false }, 0.04);
-          salirPortada.set(morfo, { opacity: 1 }, 0.18);
-          salirPortada.set(ruta, { opacity: 0 }, 0.18);
-          salirPortada.to(morfo, { morphSVG: { shape: recta, shapeIndex: 0 }, duration: 0.7, ease: "power2.inOut" }, 0.18);
-          salirPortada.to(salida, { k: 1, duration: 0.7, ease: "power2.inOut", onUpdate: pintarSalida }, 0.18);
-          salirPortada.to({}, { duration: 0.12 });
+          salirPortada.fromTo(".tr-portada-texto", { y: 0, autoAlpha: 1 }, { y: -36, autoAlpha: 0, duration: 0.38, ease: "power2.in", immediateRender: false }, 0);
+          salirPortada.fromTo(".tr-mapa-textos, .tr-mapa-trazo", { opacity: 1 }, { opacity: 0, duration: 0.42, ease: "none", immediateRender: false }, 0.08);
+          salirPortada.to(salida, { k: 1, duration: 0.85, ease: "power2.inOut", onUpdate: pintarSalida }, 0.1);
+          salirPortada.to({}, { duration: 0.05 });
         }
       });
 
-      const pasosMontaje = [() => {
-        if (!escritorio) {
-          const retratos = gsap.utils.toArray<HTMLElement>(".tr-retrato", el);
-          retratos.forEach((retrato, idx) => {
-            let desde = 22;
-            let hasta = -16;
-            if (idx % 2 === 1) {
-              desde = -12;
-              hasta = 20;
-            }
-            gsap.fromTo(retrato, { y: desde }, {
-              y: hasta,
-              ease: "none",
-              scrollTrigger: { trigger: ".tr-retratos", start: "top 95%", end: "bottom 15%", scrub: true },
+        const pasosMontaje = [() => {
+          if (!escritorio) {
+            const retratos = gsap.utils.toArray<HTMLElement>(".tr-retrato", el);
+            gsap.from(retratos, {
+              autoAlpha: 0,
+              y: 26,
+              duration: 0.72,
+              stagger: 0.14,
+              ease: "power3.out",
+              scrollTrigger: { trigger: ".tr-retratos", start: "top 88%", once: true },
             });
-          });
-        }
+          }
 
-        const giro = el.querySelector(".tr-giro") as HTMLElement;
-        const palabras = SplitText.create(".tr-giro-frase", { type: "words", aria: "none" });
-        if (escritorio) {
-          const giroTl = gsap.timeline({
-            scrollTrigger: { trigger: giro, start: "top top", end: "+=65%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
-          });
-          giroTl.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.04, duration: 1.0, ease: "none" }, 0);
-          giroTl.fromTo(palabras.words, { opacity: 0.16, y: 14 }, { opacity: 1, y: 0, stagger: 0.075, duration: 0.42, ease: "power2.out" }, 0.04);
-          giroTl.fromTo(".tr-giro-regla", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, ">-0.1");
-          giroTl.from(".tr-giro-nota", { autoAlpha: 0, y: 20, duration: 0.5, ease: "power2.out" }, ">-0.25");
-          giroTl.to({}, { duration: 0.2 });
-        } else {
-          const giroMovil = gsap.timeline({
-            scrollTrigger: { trigger: giro, start: "top 82%", end: "center 35%", scrub: 0.35, invalidateOnRefresh: true },
-          });
-          giroMovil.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.04, duration: 0.9, ease: "none" }, 0);
-          giroMovil.fromTo(palabras.words, { opacity: 0.16, y: 14 }, { opacity: 1, y: 0, stagger: 0.065, duration: 0.42, ease: "power2.out" }, 0.04);
-          giroMovil.fromTo(".tr-giro-regla", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, ">-0.1");
-          giroMovil.from(".tr-giro-nota", { autoAlpha: 0, y: 16, duration: 0.45, ease: "power2.out" }, ">-0.2");
-        }
+          const giro = el.querySelector(".tr-giro") as HTMLElement;
+          if (escritorio) {
+            const palabras = SplitText.create(".tr-giro-frase", { type: "words", aria: "none" });
+            const giroTl = gsap.timeline({
+              scrollTrigger: { trigger: giro, start: "top top", end: "+=65%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
+            });
+            giroTl.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.04, duration: 1.0, ease: "none" }, 0);
+            giroTl.fromTo(palabras.words, { opacity: 0.16, y: 14 }, { opacity: 1, y: 0, stagger: 0.075, duration: 0.42, ease: "power2.out" }, 0.04);
+            giroTl.fromTo(".tr-giro-regla", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, ">-0.1");
+            giroTl.from(".tr-giro-nota", { autoAlpha: 0, y: 20, duration: 0.5, ease: "power2.out" }, ">-0.25");
+            giroTl.to({}, { duration: 0.2 });
+          } else {
+            const palabras = SplitText.create(".tr-giro-frase", { type: "words", aria: "none" });
+            const giroMovil = gsap.timeline({
+              scrollTrigger: { trigger: giro, start: "top 86%", once: true },
+            });
+            giroMovil.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.65, ease: "power2.out" }, 0);
+            giroMovil.fromTo(palabras.words, { opacity: 0.16, y: 12 }, { opacity: 1, y: 0, stagger: 0.028, duration: 0.36, ease: "power3.out" }, 0.04);
+            giroMovil.fromTo(".tr-giro-regla", { scaleX: 0 }, { scaleX: 1, duration: 0.48, ease: "power3.out" }, 0.32);
+            giroMovil.from(".tr-giro-nota", { autoAlpha: 0, y: 14, duration: 0.45, ease: "power3.out" }, 0.42);
+          }
 
-        const pantallaZalbi = el.querySelector(".tr-navegador-pantalla") as HTMLElement | null;
-        const imagenZalbi = el.querySelector(".tr-navegador-img") as HTMLElement | null;
-        if (pantallaZalbi && imagenZalbi) {
-          gsap.fromTo(imagenZalbi, { y: 0 }, {
-            y: () => Math.min(0, pantallaZalbi.offsetHeight - imagenZalbi.offsetHeight),
-            ease: "none",
-            scrollTrigger: { trigger: pantallaZalbi, start: "top 85%", end: "center 35%", scrub: true, invalidateOnRefresh: true },
-          });
-        }
+          const pantallaZalbi = el.querySelector(".tr-navegador-pantalla") as HTMLElement | null;
+          const imagenZalbi = el.querySelector(".tr-navegador-img") as HTMLElement | null;
+          if (pantallaZalbi && imagenZalbi) {
+            if (escritorio) {
+              gsap.fromTo(imagenZalbi, { y: 0 }, {
+                y: () => Math.min(0, pantallaZalbi.offsetHeight - imagenZalbi.offsetHeight),
+                ease: "none",
+                scrollTrigger: { trigger: pantallaZalbi, start: "top 85%", end: "center 35%", scrub: true, invalidateOnRefresh: true },
+              });
+            } else {
+              gsap.from(pantallaZalbi, {
+                autoAlpha: 0,
+                y: 22,
+                duration: 0.7,
+                ease: "power3.out",
+                scrollTrigger: { trigger: pantallaZalbi, start: "top 88%", once: true },
+              });
+            }
+          }
 
-        gsap.utils.toArray<HTMLElement>(".tr-carril i", el).forEach((linea, k) => {
-          gsap.fromTo(linea, { scaleX: 0 }, {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: { trigger: ".tr-paralelo", start: "top " + (92 - k * 4) + "%", end: "top 45%", scrub: true },
-          });
-        });
-      }, () => {
+          if (escritorio) {
+            gsap.utils.toArray<HTMLElement>(".tr-carril i", el).forEach((linea, k) => {
+              gsap.fromTo(linea, { scaleX: 0 }, {
+                scaleX: 1,
+                ease: "none",
+                scrollTrigger: { trigger: ".tr-paralelo", start: "top " + (92 - k * 4) + "%", end: "top 45%", scrub: true },
+              });
+            });
+          } else {
+            gsap.fromTo(
+              gsap.utils.toArray<HTMLElement>(".tr-carril i", el),
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                duration: 0.85,
+                stagger: 0.18,
+                ease: "power3.out",
+                scrollTrigger: { trigger: ".tr-paralelo", start: "top 86%", once: true },
+              }
+            );
+          }
+        }, () => {
         gsap.utils.toArray<HTMLElement>(".tr-tour", el).forEach((tour) => {
           const escenario = tour.querySelector(".tr-tour-escenario") as HTMLElement;
           const tarjeta = tour.querySelector(".tr-tarjeta") as HTMLElement;
@@ -1430,9 +1577,14 @@ export default function Trayecto() {
           imagenes.forEach((img, idx) => {
             img.style.zIndex = String(idx + 1);
             if (idx === 0) {
-              gsap.set(img, { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1, yPercent: 0 });
+              gsap.set(img, { autoAlpha: 1, clipPath: escritorio ? "inset(0% 0% 0% 0%)" : "none", scale: 1, yPercent: 0 });
             } else {
-              gsap.set(img, { autoAlpha: 1, clipPath: "inset(100% 0% 0% 0%)", scale: 1.05, yPercent: 0 });
+              gsap.set(img, {
+                autoAlpha: escritorio ? 1 : 0,
+                clipPath: escritorio ? "inset(100% 0% 0% 0%)" : "none",
+                scale: 1.04,
+                yPercent: 0,
+              });
             }
           });
           gsap.set(tarjeta, { rotationY: ANGULOS_TOUR[0].y, rotationX: ANGULOS_TOUR[0].x });
@@ -1490,12 +1642,9 @@ export default function Trayecto() {
                 gsap.fromTo(reflejo, { xPercent: -120, opacity: 0.85 }, { xPercent: 140, opacity: 0, duration: 0.65, ease: "power2.inOut", overwrite: true });
                 imagenes.forEach((img, idx) => {
                   if (idx === clamped) {
-                    gsap.set(img, { autoAlpha: 1 });
-                    gsap.to(img, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 0.55, ease: "power3.out", overwrite: true });
-                  } else if (idx < clamped) {
-                    gsap.to(img, { autoAlpha: 0, duration: 0.25, delay: 0.32, overwrite: true });
+                    gsap.to(img, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "power3.out", overwrite: true });
                   } else {
-                    gsap.to(img, { clipPath: "inset(100% 0% 0% 0%)", scale: 1.05, autoAlpha: 1, duration: 0.45, ease: "power2.inOut", overwrite: true });
+                    gsap.to(img, { autoAlpha: 0, scale: 1.03, duration: 0.3, ease: "power2.out", overwrite: true });
                   }
                 });
                 if (imagenes[clamped].dataset.largo === "si") {
@@ -1676,11 +1825,11 @@ export default function Trayecto() {
             }
             gsap.from(ficha, {
               autoAlpha: 0,
-              y: 34,
+              y: 28,
               rotation: angulo,
-              duration: 0.72,
+              duration: 0.68,
               ease: "power3.out",
-              scrollTrigger: { trigger: ficha, start: "top 92%" },
+              scrollTrigger: { trigger: ficha, start: "top 90%", once: true },
             });
           });
         }
@@ -1688,23 +1837,36 @@ export default function Trayecto() {
         montarPlusa(true);
       }, () => {
         gsap.utils.toArray<HTMLElement>(".tr-titulo, .tr-remate, .tr-caso-titulo").forEach((titulo) => {
-          const partido = SplitText.create(titulo, { type: "lines", mask: "lines", aria: "none" });
-          gsap.from(partido.lines, {
-            yPercent: 110,
-            duration: 0.8,
-            stagger: 0.07,
-            ease: "power4.out",
-            scrollTrigger: { trigger: titulo, start: "top 90%" },
-          });
+          if (!titulo.offsetParent) {
+            return;
+          }
+          if (escritorio) {
+            const partido = SplitText.create(titulo, { type: "lines", mask: "lines", aria: "none" });
+            gsap.from(partido.lines, {
+              yPercent: 110,
+              duration: 0.8,
+              stagger: 0.07,
+              ease: "power4.out",
+              scrollTrigger: { trigger: titulo, start: "top 90%", once: true },
+            });
+          } else {
+            gsap.from(titulo, {
+              autoAlpha: 0,
+              y: 26,
+              duration: 0.68,
+              ease: "power3.out",
+              scrollTrigger: { trigger: titulo, start: "top 90%", once: true },
+            });
+          }
         });
 
         gsap.utils.toArray<HTMLElement>(".tr-aparece").forEach((bloque) => {
           gsap.from(bloque, {
             autoAlpha: 0,
-            y: 28,
-            duration: 0.7,
+            y: 24,
+            duration: 0.65,
             ease: "power3.out",
-            scrollTrigger: { trigger: bloque, start: "top 92%" },
+            scrollTrigger: { trigger: bloque, start: "top 92%", once: true },
           });
         });
 
@@ -1766,8 +1928,14 @@ export default function Trayecto() {
 
     return () => {
       cancelado = true;
+      if (giroActivo) {
+        giroActivo.kill();
+      }
+      if (rafPintar) {
+        window.cancelAnimationFrame(rafPintar);
+      }
       window.removeEventListener("wheel", acelerarEntrada);
-      window.removeEventListener("touchstart", acelerarEntrada);
+      window.removeEventListener("scroll", acelerarSiScroll);
       window.removeEventListener("keydown", acelerarEntrada);
       window.removeEventListener("pagehide", guardarPosicion);
       el.removeEventListener("click", alPulsarEnlace);
@@ -1817,7 +1985,13 @@ export default function Trayecto() {
         <a className="tr-logo" href="#inicio" aria-label={T.cabecera.inicio}>
           <svg viewBox="-87.8 -859.8 2196.3 969.7" aria-hidden="true">
             <path fill="#F5F3EE" d={LETRAS_YG} />
-            <circle cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
+            <circle className="tr-logo-punto" cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
+            <g className="tr-logo-quesitos" transform="rotate(-53 1924.7 -73.9)">
+              <path fill="#FFFFFF" d="M1924.7,-73.9 L1924.7,-163.8 A89.9,89.9 0 0,1 2014.6,-73.9 Z" />
+              <path fill="#FF7A1A" d="M1924.7,-73.9 L2014.6,-73.9 A89.9,89.9 0 0,1 1924.7,16.0 Z" />
+              <path fill="#E2577C" d="M1924.7,-73.9 L1924.7,16.0 A89.9,89.9 0 0,1 1834.8,-73.9 Z" />
+              <path fill="#3FB68B" d="M1924.7,-73.9 L1834.8,-73.9 A89.9,89.9 0 0,1 1924.7,-163.8 Z" />
+            </g>
           </svg>
         </a>
         <p className="tr-cab-parada">
@@ -1944,6 +2118,7 @@ export default function Trayecto() {
               <span className="tr-nombre-visible" aria-hidden="true">Yeray</span>
               <span className="tr-nombre-visible" aria-hidden="true">Garrido</span>
             </h1>
+            <p className="tr-subtitulo">{T.portada.subtitulo}</p>
             <p className="tr-lema">
               {T.portada.lema} <strong>{T.portada.lemaFuerte}</strong>
             </p>
@@ -1969,7 +2144,7 @@ export default function Trayecto() {
               <figure className="tr-retrato">
                 <img data-ampliar="si" src="/img/trayecto/retrato.webp" alt={T.p1.retrato} width={720} height={900} loading="lazy" decoding="async" />
                 <figcaption>
-                  <a href="https://archive.yeraygarrido.dev/">{T.p1.fotos}</a>
+                  <a href={rutaCaso("ygarchive")} onClick={(evento) => irConTelon(evento, COLORES_CASO["ygarchive"])}>{T.p1.fotos}</a>
                 </figcaption>
               </figure>
               <figure className="tr-retrato">
@@ -2174,6 +2349,15 @@ export default function Trayecto() {
             <p className="tr-parada" data-ancla="si">{T.parada(3)}</p>
             <h2 className="tr-titulo">Horión</h2>
             <p className="tr-texto tr-aparece">{T.p4.texto}</p>
+            <ul className="tr-horion-logros">
+              {T.p4.logros.map((logro, idx) => (
+                <li key={logro.que} className="tr-horion-logro tr-aparece">
+                  <span className="tr-horion-num">{String(idx + 1).padStart(2, "0")}</span>
+                  <h3>{logro.que}</h3>
+                  <p>{logro.como}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="tr-paralelo" aria-hidden="true">
             <div className="tr-carril">
