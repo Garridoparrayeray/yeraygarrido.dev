@@ -11,7 +11,7 @@ import "./caso.css";
 const ruta = window.location.pathname;
 const clave = claveDeRuta(ruta);
 const DATOS = { plusa: C.plusa, bideplus: C.bideplus, "gasolinera-plus": C.gasolinera, galdutakoak: C.galdutakoak, ygarchive: C.ygarchive }[clave];
-let titulo = DATOS.titulo;
+let titulo = DATOS.tituloPagina;
 let resumen = DATOS.descripcion;
 let pagina = <Caso clave={clave} />;
 if (esRutaProyectos(ruta)) {

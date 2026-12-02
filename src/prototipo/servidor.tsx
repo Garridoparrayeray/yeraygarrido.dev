@@ -27,11 +27,11 @@ export const render = (pagina: string) => {
 export const cabecera = (pagina: string) => {
   const datos: Record<string, { titulo: string; descripcion: string }> = {
     inicio: { titulo: `Yeray Garrido · ${T.portada.antetitulo}`, descripcion: T.descripcion },
-    plusa: { titulo: `${C.plusa.titulo} · Yeray Garrido`, descripcion: C.plusa.descripcion },
-    bideplus: { titulo: `${C.bideplus.titulo} · Yeray Garrido`, descripcion: C.bideplus.descripcion },
-    "gasolinera-plus": { titulo: `${C.gasolinera.titulo} · Yeray Garrido`, descripcion: C.gasolinera.descripcion },
-    galdutakoak: { titulo: `${C.galdutakoak.titulo} · Yeray Garrido`, descripcion: C.galdutakoak.descripcion },
-    ygarchive: { titulo: `${C.ygarchive.titulo} · Yeray Garrido`, descripcion: C.ygarchive.descripcion },
+    plusa: { titulo: `${C.plusa.tituloPagina} · Yeray Garrido`, descripcion: C.plusa.descripcion },
+    bideplus: { titulo: `${C.bideplus.tituloPagina} · Yeray Garrido`, descripcion: C.bideplus.descripcion },
+    "gasolinera-plus": { titulo: `${C.gasolinera.tituloPagina} · Yeray Garrido`, descripcion: C.gasolinera.descripcion },
+    galdutakoak: { titulo: `${C.galdutakoak.tituloPagina} · Yeray Garrido`, descripcion: C.galdutakoak.descripcion },
+    ygarchive: { titulo: `${C.ygarchive.tituloPagina} · Yeray Garrido`, descripcion: C.ygarchive.descripcion },
     proyectos: { titulo: `${C.proyectos.titulo} · Yeray Garrido`, descripcion: C.proyectos.descripcion },
     legal: { titulo: `${C.legal.titulo} · Yeray Garrido`, descripcion: C.legal.descripcion },
   };
