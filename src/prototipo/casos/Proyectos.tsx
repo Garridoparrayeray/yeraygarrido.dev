@@ -11,14 +11,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Ficha = { id: string; titulo: string; texto: string; rol: string; anio: string; img: string; enlace: string; demo: string; caso?: ClaveCaso; codigo: string };
 
-const CASOS: Record<string, ClaveCaso> = { bideplus: "bideplus", "gasolinera-plus": "gasolinera-plus" };
+const CASOS: Record<string, ClaveCaso> = { bideplus: "bideplus", "gasolinera-plus": "gasolinera-plus", "art-gallery": "ygarchive" };
 
 const IMAGENES: Record<string, string> = {
   "art-gallery": "/img/trayecto/ygarchive-entrada.webp",
   "portfolio-arquitectura": "/img/trayecto/portada-web.webp",
 };
 
-const ORDEN = ["plusa", "bideplus", "gasolinera-plus", "galdutakoak", "zalbi", "art-gallery", "portfolio-arquitectura", "bide-eta", "gastroaccess", "card-psa-tracker", "glocalium", "rorr-mod"];
+const ORDEN = ["plusa", "bideplus", "gasolinera-plus", "galdutakoak", "zalbi", "art-gallery", "portfolio-arquitectura", "gastroaccess", "card-psa-tracker", "glocalium", "rorr-mod"];
 
 const PLUSA: Ficha = {
   id: "plusa",

@@ -4,7 +4,7 @@ export const IDIOMAS: Idioma[] = ["es", "eu", "en"];
 
 const es = {
   nombreIdioma: "Castellano",
-  descripcion: "Yeray Garrido, fundador de Plusa e ingeniero de software en Bilbao: creador de Bideplus (Bide+) y Gasolinera+, productos propios e investigación en acceso abierto.",
+  descripcion: "Yeray Garrido, ingeniero de software en Bilbao y creador de Plusa: Bideplus (Bide+) y Gasolinera+, productos propios e investigación en acceso abierto.",
   cabecera: {
     inicio: "Yeray Garrido, inicio",
     home: "Inicio",
@@ -22,7 +22,7 @@ const es = {
   parada: (n: number) => `Parada ${n}`,
   nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Plusa", "Investigación", "Servicios"],
   portada: {
-    antetitulo: "Fundador de Plusa · Ingeniero de software",
+    antetitulo: "Ingeniero de software · Creador de Plusa",
     lema: "En este trayecto, de Getxo a Elantxobe, nacieron las ideas detrás de Plusa y sus apps.",
     lemaFuerte: "Esta es la historia.",
     verProductos: "Ver mis productos",
@@ -248,7 +248,7 @@ type Textos = typeof es;
 
 const eu: Textos = {
   nombreIdioma: "Euskara",
-  descripcion: "Yeray Garrido, Plusaren sortzailea eta software ingeniaria Bilbon: Bideplus (Bide+) eta Gasolinera+ produktu propioak eta sarbide irekiko ikerketa.",
+  descripcion: "Yeray Garrido, software ingeniaria Bilbon eta Plusaren sortzailea: Bideplus (Bide+) eta Gasolinera+ produktu propioak eta sarbide irekiko ikerketa.",
   cabecera: {
     inicio: "Yeray Garrido, hasiera",
     home: "Hasiera",
@@ -266,7 +266,7 @@ const eu: Textos = {
   parada: (n: number) => `${n}. geltokia`,
   nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Plusa", "Ikerketa", "Zerbitzuak"],
   portada: {
-    antetitulo: "Plusaren sortzailea · Software ingeniaria",
+    antetitulo: "Software ingeniaria · Plusaren sortzailea",
     lema: "Getxotik Elantxoberako ibilbide honetan sortu ziren Plusa eta bere appen atzean dauden ideiak.",
     lemaFuerte: "Hau da istorioa.",
     verProductos: "Nire produktuak ikusi",
@@ -485,7 +485,7 @@ const eu: Textos = {
 
 const en: Textos = {
   nombreIdioma: "English",
-  descripcion: "Yeray Garrido, founder of Plusa and software engineer in Bilbao: building Bideplus (Bide+), Gasolinera+ and open-access transit research.",
+  descripcion: "Yeray Garrido, software engineer in Bilbao and creator of Plusa: building Bideplus (Bide+), Gasolinera+ and open-access transit research.",
   cabecera: {
     inicio: "Yeray Garrido, home",
     home: "Home",
@@ -503,7 +503,7 @@ const en: Textos = {
   parada: (n: number) => `Stop ${n}`,
   nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Plusa", "Research", "Services"],
   portada: {
-    antetitulo: "Founder of Plusa · Software Engineer",
+    antetitulo: "Software Engineer · Creator of Plusa",
     lema: "Along this route, from Getxo to Elantxobe, the ideas behind Plusa and its apps were born.",
     lemaFuerte: "This is the story.",
     verProductos: "See my products",

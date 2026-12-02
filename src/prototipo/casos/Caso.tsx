@@ -1,18 +1,42 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "../textos";
 
-gsap.registerPlugin(ScrollTrigger);
-import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, Visor, animarCifra, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "../piezas";
+gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
+import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, Visor, animarCifra, esperarUsoApp, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "../piezas";
 import { CIFRAS_BERMEO, FOLLETO, METRICAS_BIDE, METRICAS_GAS, PAPELES, PIEZAS_PLUSA } from "../historia";
 import { C, COLORES_CASO, ORDEN_CASOS, rutaCaso, rutaInicio, type ClaveCaso } from "./casos";
 
-const ANCLAS: Record<ClaveCaso, string> = { plusa: "#parada-6", bideplus: "#parada-5", "gasolinera-plus": "#parada-6", galdutakoak: "#parada-3" };
+const ANCLAS: Record<ClaveCaso, string> = {
+  plusa: "#parada-6",
+  bideplus: "#parada-5",
+  "gasolinera-plus": "#parada-6",
+  ygarchive: "#parada-1",
+  galdutakoak: "#parada-3",
+};
 
-const TITULOS: Record<ClaveCaso, string> = { plusa: C.plusa.titulo, bideplus: C.bideplus.titulo, "gasolinera-plus": C.gasolinera.titulo, galdutakoak: C.galdutakoak.titulo };
+const TITULOS: Record<ClaveCaso, string> = {
+  plusa: C.plusa.titulo,
+  bideplus: C.bideplus.titulo,
+  "gasolinera-plus": C.gasolinera.titulo,
+  ygarchive: C.ygarchive.titulo,
+  galdutakoak: C.galdutakoak.titulo,
+};
 
-const TEMAS: Record<ClaveCaso, string> = { plusa: "cs-plusa", bideplus: "cs-bide", "gasolinera-plus": "cs-gas", galdutakoak: "cs-bermeo" };
+const TEMAS: Record<ClaveCaso, string> = {
+  plusa: "cs-plusa",
+  bideplus: "cs-bide",
+  "gasolinera-plus": "cs-gas",
+  ygarchive: "cs-ygarchive",
+  galdutakoak: "cs-bermeo",
+};
+
+const APP_USO_CASO: Partial<Record<ClaveCaso, string>> = {
+  bideplus: "bide-plus",
+  "gasolinera-plus": "gasolinera-plus",
+};
 
 const BARRAS = [
   { clase: "bide", valor: 64 },
@@ -85,6 +109,26 @@ function Portada({ ambito, titulo, entrada, acciones, extra, visual }: { ambito:
   );
 }
 
+const FAMILIA_PLUSA: { nombre: string; color: string; caso?: ClaveCaso }[] = [
+  { nombre: "Bide+", color: "#3FB68B", caso: "bideplus" },
+  { nombre: "Gasolinera+", color: "#FF7A1A", caso: "gasolinera-plus" },
+  { nombre: "Gastro+", color: "#E2577C" },
+  { nombre: "Gastro+ Business", color: "#F5F3EE" },
+];
+
+const COLORES_PILAR_PLUSA = ["#3FB68B", "#FF7A1A", "#E2577C"];
+
+function FranjaPlusa() {
+  return (
+    <div className="cs-plusa-franja" aria-hidden="true">
+      <span style={{ backgroundColor: "#3FB68B" }} />
+      <span style={{ backgroundColor: "#FF7A1A" }} />
+      <span style={{ backgroundColor: "#E2577C" }} />
+      <span style={{ backgroundColor: "#F5F3EE" }} />
+    </div>
+  );
+}
+
 function CasoPlusa() {
   const capturas = [
     { src: "/img/trayecto/plusa-panel.webp", alt: C.plusa.capturas[0], ancho: 1440, alto: 900 },
@@ -98,50 +142,76 @@ function CasoPlusa() {
         titulo={C.plusa.titulo}
         entrada={C.plusa.entrada}
         acciones={<Externo className="tr-boton tr-boton-claro" href="https://plusa.es/">{C.plusa.visitar}</Externo>}
+        extra={
+          <ul className="cs-plusa-familia" aria-label="Plusa">
+            {FAMILIA_PLUSA.map((app) => (
+              <li key={app.nombre}>
+                {app.caso ? (
+                  <a href={rutaCaso(app.caso)} onClick={(evento) => irConTelon(evento, COLORES_CASO[app.caso as ClaveCaso])}>
+                    <i style={{ backgroundColor: app.color }} aria-hidden="true" />
+                    <span>{app.nombre}</span>
+                  </a>
+                ) : (
+                  <span className="cs-plusa-familia-item">
+                    <i style={{ backgroundColor: app.color }} aria-hidden="true" />
+                    <span>{app.nombre}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        }
         visual={<Movil src="/img/trayecto/plusa-app-inicio.webp" alt={C.plusa.funciones[2].titulo} />}
       />
-      <section className="cs-seccion">
-        <div className="cs-marca-grid">
-          <div>
-            <h2 className="cs-h2">{C.plusa.marcaTitulo}</h2>
-            <p className="tr-texto">{C.plusa.marcaTexto1}</p>
-            <p className="tr-texto">{C.plusa.marcaTexto2}</p>
-          </div>
-          <div className="cs-plusa-emblema" aria-hidden="true">
-            <svg viewBox="-320 -320 640 640">
-              <g transform="rotate(-8)">
-                {PIEZAS_PLUSA.map((pieza) => (
-                  <rect key={pieza.clave} x={pieza.x} y={pieza.y} width={pieza.w} height={pieza.h} rx="10" fill={pieza.color} />
-                ))}
-              </g>
-            </svg>
-          </div>
+      <FranjaPlusa />
+      <div className="cs-plusa-claro">
+        <div className="cs-plusa-interior">
+          <section className="cs-seccion">
+            <div className="cs-marca-grid">
+              <div>
+                <h2 className="cs-h2">{C.plusa.marcaTitulo}</h2>
+                <p className="tr-texto">{C.plusa.marcaTexto1}</p>
+                <p className="tr-texto">{C.plusa.marcaTexto2}</p>
+              </div>
+              <div className="cs-plusa-emblema" aria-hidden="true">
+                <svg viewBox="-320 -320 640 640">
+                  <g transform="rotate(-8)">
+                    {PIEZAS_PLUSA.map((pieza) => (
+                      <rect key={pieza.clave} x={pieza.x} y={pieza.y} width={pieza.w} height={pieza.h} rx="12" fill={pieza.color} />
+                    ))}
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <ul className="cs-pilares">
+              {C.plusa.pilares.map((pilar, i) => (
+                <li key={pilar.titulo} className="cs-pilar">
+                  <span className="cs-pilar-marca" style={{ backgroundColor: COLORES_PILAR_PLUSA[i % COLORES_PILAR_PLUSA.length] }} aria-hidden="true" />
+                  <h3>{pilar.titulo}</h3>
+                  <p>{pilar.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="cs-seccion">
+            <h2 className="cs-h2">{C.plusa.movilTitulo}</h2>
+            <p className="tr-texto">{C.plusa.movilTexto}</p>
+            <Fichas
+              fichas={C.plusa.funciones}
+              imagenes={[
+                "/img/trayecto/plusa-app-elegir.webp",
+                "/img/trayecto/plusa-app-atajos-config.webp",
+                "/img/trayecto/plusa-app-inicio.webp",
+                "/img/trayecto/plusa-app-atajos.webp",
+                "/img/trayecto/plusa-app-mas.webp",
+                "/img/trayecto/plusa-movil-portal.webp",
+              ]}
+            />
+          </section>
         </div>
-        <ul className="cs-pilares">
-          {C.plusa.pilares.map((pilar) => (
-            <li key={pilar.titulo} className="cs-pilar">
-              <h3>{pilar.titulo}</h3>
-              <p>{pilar.texto}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="cs-seccion">
-        <h2 className="cs-h2">{C.plusa.movilTitulo}</h2>
-        <p className="tr-texto">{C.plusa.movilTexto}</p>
-        <Fichas
-          fichas={C.plusa.funciones}
-          imagenes={[
-            "/img/trayecto/plusa-app-elegir.webp",
-            "/img/trayecto/plusa-app-atajos-config.webp",
-            "/img/trayecto/plusa-app-inicio.webp",
-            "/img/trayecto/plusa-app-atajos.webp",
-            "/img/trayecto/plusa-app-mas.webp",
-            "/img/trayecto/plusa-movil-portal.webp",
-          ]}
-        />
-      </section>
-      <section className="cs-seccion">
+      </div>
+      <FranjaPlusa />
+      <section className="cs-seccion cs-plusa-oscuro-primera">
         <h2 className="cs-h2">{C.plusa.panelTitulo}</h2>
         <p className="tr-texto">{C.plusa.panelTexto}</p>
         <div className="cs-diapos cs-diapos-plusa">
@@ -362,7 +432,80 @@ function CasoGaldutakoak() {
   );
 }
 
-export function Cabecera({ volver, rutaIdioma }: { volver: string; rutaIdioma: (codigo: Idioma) => string }) {
+function CasoYGArchive() {
+  const capturasEscritorio = [
+    { src: "/img/projects/archive2.webp", alt: C.ygarchive.capturas[0], ancho: 1172, alto: 580 },
+    { src: "/img/projects/archive5.webp", alt: C.ygarchive.capturas[1], ancho: 1852, alto: 910 },
+    { src: "/img/projects/archive4.webp", alt: C.ygarchive.capturas[2], ancho: 1852, alto: 898 },
+    { src: "/img/projects/archive3.webp", alt: C.ygarchive.capturas[3], ancho: 1847, alto: 896 },
+  ];
+  return (
+    <>
+      <Portada
+        ambito={C.ygarchive.ambito}
+        titulo={C.ygarchive.titulo}
+        entrada={C.ygarchive.entrada}
+        acciones={<Externo className="tr-boton tr-boton-claro" href="https://archive.yeraygarrido.dev/">{C.ygarchive.visitar}</Externo>}
+        visual={
+          <figure className="cs-marco-archivo">
+            <img data-ampliar="si" src="/img/trayecto/ygarchive-entrada.webp" alt={C.ygarchive.titulo} width={1600} height={1000} decoding="async" />
+          </figure>
+        }
+      />
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.ygarchive.historiaTitulo}</h2>
+        <p className="tr-texto">{C.ygarchive.historiaTexto1}</p>
+        <p className="tr-texto">{C.ygarchive.historiaTexto2}</p>
+        <ul className="cs-pilares">
+          {C.ygarchive.pilares.map((pilar) => (
+            <li key={pilar.titulo} className="cs-pilar">
+              <h3>{pilar.titulo}</h3>
+              <p>{pilar.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.ygarchive.movilTitulo}</h2>
+        <p className="tr-texto">{C.ygarchive.movilTexto}</p>
+        <Fichas
+          fichas={C.ygarchive.funciones}
+          imagenes={[
+            "/img/projects/archive_mobile1.webp",
+            "/img/projects/archive_mobile2.webp",
+            "/img/projects/archive_mobile3.webp",
+          ]}
+        />
+      </section>
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.ygarchive.escritorioTitulo}</h2>
+        <p className="tr-texto">{C.ygarchive.escritorioTexto}</p>
+        <div className="cs-diapos cs-diapos-archivo">
+          {capturasEscritorio.map((captura) => (
+            <img key={captura.src} data-ampliar="si" src={captura.src} alt={captura.alt} width={captura.ancho} height={captura.alto} loading="lazy" decoding="async" />
+          ))}
+        </div>
+      </section>
+      <section className="cs-seccion">
+        <h2 className="cs-h2">{C.ygarchive.stackTitulo}</h2>
+        <p className="tr-texto">{C.ygarchive.stackTexto}</p>
+        <dl className="tr-claves cs-stack">
+          {C.ygarchive.stack.map((pieza) => (
+            <div key={pieza.que} className="tr-clave">
+              <dt>{pieza.que}</dt>
+              <dd>{pieza.como}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="tr-acciones">
+          <Externo className="tr-boton tr-boton-claro" href="https://archive.yeraygarrido.dev/">{C.ygarchive.visitar}</Externo>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function Cabecera({ volver, rutaIdioma, clave }: { volver: string; rutaIdioma: (codigo: Idioma) => string; clave?: ClaveCaso }) {
   const irAtras = (evento: MouseEvent<HTMLAnchorElement>) => {
     if (window.history.length > 1 && document.referrer) {
       try {
@@ -380,7 +523,16 @@ export function Cabecera({ volver, rutaIdioma }: { volver: string; rutaIdioma: (
       <a className="tr-logo" href={rutaInicio("")} aria-label={T.cabecera.inicio}>
         <svg viewBox="-87.8 -859.8 2196.3 969.7" aria-hidden="true">
           <path fill="#F5F3EE" d={LETRAS_YG} />
-          <circle cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
+          {clave === "plusa" ? (
+            <g className="tr-logo-quesitos" transform="rotate(-53 1924.7 -73.9)">
+              <path fill="#FFFFFF" d="M1924.7,-73.9 L1924.7,-163.8 A89.9,89.9 0 0,1 2014.6,-73.9 Z" />
+              <path fill="#FF7A1A" d="M1924.7,-73.9 L2014.6,-73.9 A89.9,89.9 0 0,1 1924.7,16.0 Z" />
+              <path fill="#E2577C" d="M1924.7,-73.9 L1924.7,16.0 A89.9,89.9 0 0,1 1834.8,-73.9 Z" />
+              <path fill="#3FB68B" d="M1924.7,-73.9 L1834.8,-73.9 A89.9,89.9 0 0,1 1924.7,-163.8 Z" />
+            </g>
+          ) : (
+            <circle cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
+          )}
         </svg>
       </a>
       <a className="cs-volver" href={volver} onClick={irAtras}>
@@ -428,125 +580,208 @@ export function Pie({ siguiente }: { siguiente?: ClaveCaso }) {
 export default function Caso({ clave }: { clave: ClaveCaso }) {
   const [ampliada, setAmpliada] = useState<Imagen | null>(null);
   const raiz = useRef<HTMLDivElement>(null);
+  const appUso = APP_USO_CASO[clave];
   useEffect(() => {
     const el = raiz.current;
     if (!el) {
       return;
     }
+    let cancelado = false;
     const limpiarInclinacion = inclinarFotos(el);
     const limpiarAmpliar = etiquetaAmpliar(el);
     const limpiarBase = () => {
       limpiarInclinacion();
       limpiarAmpliar();
     };
-    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-      return limpiarBase;
-    }
+    const capaCarga = el.querySelector<HTMLElement>(".cs-entrada");
+    const conMovimiento = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
     const limpiarCifras: (() => void)[] = [];
-    const ctx = gsap.context(() => {
-      const portadaTexto = gsap.utils.toArray<HTMLElement>(".cs-portada-texto > *", el);
-      if (portadaTexto.length > 0) {
-        gsap.from(portadaTexto, {
-          autoAlpha: 0,
-          y: 20,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform",
-        });
+    const ctx = gsap.context(() => {}, el);
+
+    const arrancarAnimaciones = () => {
+      if (cancelado) {
+        return;
       }
-      const portadaVisual = el.querySelector<HTMLElement>(".cs-portada-visual");
-      if (portadaVisual) {
-        gsap.from(portadaVisual, {
-          autoAlpha: 0,
-          y: 26,
-          scale: 0.985,
-          duration: 0.8,
-          delay: 0.16,
-          ease: "power3.out",
-          clearProps: "transform",
-        });
+      if (capaCarga) {
+        if (conMovimiento) {
+          gsap.to(capaCarga, { autoAlpha: 0, duration: 0.42, ease: "power2.out" });
+        } else {
+          gsap.set(capaCarga, { autoAlpha: 0 });
+        }
       }
-      gsap.utils.toArray<HTMLElement>(".cs-portada .tr-metricas strong", el).forEach((dato, i) => {
-        limpiarCifras.push(animarCifra(dato, undefined, 0.28 + i * 0.08));
-      });
-
-      gsap.utils.toArray<HTMLElement>(".cs-seccion .cs-h2, .cs-seccion > .tr-texto, .cs-bloque > div", el).forEach((nodo) => {
-        gsap.from(nodo, {
-          autoAlpha: 0,
-          y: 22,
-          duration: 0.65,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: nodo, start: "top 90%", once: true },
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>(".cs-ficha, .cs-pilar, .cs-hito, .cs-play, .cs-fotos img, .cs-diapos img, .cs-informe, .cs-stack .tr-clave, .tr-papel, .cs-plusa-emblema", el).forEach((nodo) => {
-        gsap.from(nodo, {
-          autoAlpha: 0,
-          y: 28,
-          duration: 0.7,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: nodo, start: "top 90%", once: true },
-        });
-      });
-
-      const emblema = el.querySelector<HTMLElement>(".cs-plusa-emblema");
-      if (emblema) {
-        const piezas = gsap.utils.toArray<SVGRectElement>("rect", emblema);
-        gsap.from(piezas, {
-          autoAlpha: 0,
-          scale: 0.78,
-          svgOrigin: "0 0",
-          duration: 0.7,
-          stagger: 0.09,
-          ease: "power3.out",
-          scrollTrigger: { trigger: emblema, start: "top 88%", once: true },
-        });
+      if (!conMovimiento) {
+        return;
       }
-
-      gsap.utils.toArray<HTMLElement>(".tr-barra", el).forEach((fila, i) => {
-        const barra = fila.querySelector<HTMLElement>(".tr-relleno");
-        const valor = fila.querySelector<HTMLElement>(".tr-valor");
-        const retraso = i * 0.12;
-        if (barra) {
-          gsap.from(barra, {
-            scaleX: 0,
-            duration: 1.05,
-            delay: retraso,
+      ctx.add(() => {
+        const portadaTexto = gsap.utils.toArray<HTMLElement>(".cs-portada-texto > *", el);
+        if (portadaTexto.length > 0) {
+          gsap.from(portadaTexto, {
+            autoAlpha: 0,
+            y: 20,
+            duration: 0.7,
+            stagger: 0.08,
             ease: "power3.out",
-            scrollTrigger: { trigger: fila, start: "top 90%", once: true },
+            clearProps: "transform",
           });
         }
-        if (valor) {
-          limpiarCifras.push(animarCifra(valor, fila, retraso));
+        const portadaVisual = el.querySelector<HTMLElement>(".cs-portada-visual");
+        if (portadaVisual) {
+          gsap.from(portadaVisual, {
+            autoAlpha: 0,
+            y: 26,
+            scale: 0.985,
+            duration: 0.8,
+            delay: 0.16,
+            ease: "power3.out",
+            clearProps: "transform",
+          });
         }
-      });
-
-      gsap.utils.toArray<HTMLElement>(".tr-cifra", el).forEach((cifra, i) => {
-        const numero = cifra.querySelector<HTMLElement>(".tr-cifra-num");
-        gsap.from(cifra, {
-          autoAlpha: 0,
-          y: 20,
-          duration: 0.65,
-          delay: i * 0.08,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: cifra, start: "top 90%", once: true },
+        gsap.utils.toArray<HTMLElement>(".cs-portada .tr-metricas strong", el).forEach((dato, i) => {
+          limpiarCifras.push(animarCifra(dato, undefined, 0.28 + i * 0.08));
         });
-        if (numero) {
-          limpiarCifras.push(animarCifra(numero, cifra, i * 0.08));
+
+        gsap.utils.toArray<HTMLElement>(".cs-seccion .cs-h2, .cs-seccion > .tr-texto, .cs-bloque > div", el).forEach((nodo) => {
+          gsap.from(nodo, {
+            autoAlpha: 0,
+            y: 22,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: { trigger: nodo, start: "top 90%", once: true },
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>(".cs-ficha, .cs-pilar, .cs-hito, .cs-play, .cs-fotos img, .cs-diapos img, .cs-informe, .cs-stack .tr-clave, .tr-papel, .cs-plusa-emblema", el).forEach((nodo) => {
+          gsap.from(nodo, {
+            autoAlpha: 0,
+            y: 28,
+            duration: 0.7,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: { trigger: nodo, start: "top 90%", once: true },
+          });
+        });
+
+        const emblema = el.querySelector<HTMLElement>(".cs-plusa-emblema");
+        if (emblema) {
+          const piezas = gsap.utils.toArray<SVGRectElement>("rect", emblema);
+          gsap.from(piezas, {
+            autoAlpha: 0,
+            scale: 0.78,
+            svgOrigin: "0 0",
+            duration: 0.7,
+            stagger: 0.09,
+            ease: "power3.out",
+            scrollTrigger: { trigger: emblema, start: "top 88%", once: true },
+          });
         }
+
+        gsap.utils.toArray<HTMLElement>(".tr-barra", el).forEach((fila, i) => {
+          const barra = fila.querySelector<HTMLElement>(".tr-relleno");
+          const valor = fila.querySelector<HTMLElement>(".tr-valor");
+          const retraso = i * 0.12;
+          if (barra) {
+            gsap.from(barra, {
+              scaleX: 0,
+              duration: 1.05,
+              delay: retraso,
+              ease: "power3.out",
+              scrollTrigger: { trigger: fila, start: "top 90%", once: true },
+            });
+          }
+          if (valor) {
+            limpiarCifras.push(animarCifra(valor, fila, retraso));
+          }
+        });
+
+        gsap.utils.toArray<HTMLElement>(".tr-cifra", el).forEach((cifra, i) => {
+          const numero = cifra.querySelector<HTMLElement>(".tr-cifra-num");
+          gsap.from(cifra, {
+            autoAlpha: 0,
+            y: 20,
+            duration: 0.65,
+            delay: i * 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: { trigger: cifra, start: "top 90%", once: true },
+          });
+          if (numero) {
+            limpiarCifras.push(animarCifra(numero, cifra, i * 0.08));
+          }
+        });
       });
-    }, el);
+    };
+
+    let giroCarga: gsap.core.Tween | null = null;
+    if (appUso && capaCarga && conMovimiento) {
+      const puntoCarga = capaCarga.querySelector<SVGPathElement>(".cs-entrada-punto");
+      const circulo = "M1834.8,-73.9a89.9,89.9 0 1,0 179.8,0a89.9,89.9 0 1,0 -179.8,0z";
+      const cruz = "M1897.7,-178.9h54v78h78v54h-78v78h-54v-78h-78v-54h78z";
+      let listo = false;
+      Promise.all([document.fonts.ready, esperarUsoApp(appUso)]).then(() => {
+        listo = true;
+      });
+      if (puntoCarga) {
+        const cerrarCarga = () => {
+          if (cancelado) {
+            return;
+          }
+          const cierre = gsap.timeline({
+            onComplete: () => {
+              window.requestAnimationFrame(() => arrancarAnimaciones());
+            },
+          });
+          cierre.to(puntoCarga, { scale: 1, svgOrigin: "1924.7 -73.9", duration: 0.14 }, 0);
+          cierre.to(puntoCarga, { morphSVG: circulo, duration: 0.18, ease: "power2.inOut" }, 0.02);
+        };
+        const girarCarga = () => {
+          if (cancelado) {
+            return;
+          }
+          giroCarga = gsap.to(puntoCarga, {
+            rotation: "+=360",
+            svgOrigin: "1924.7 -73.9",
+            duration: 0.48,
+            ease: "power2.inOut",
+            onComplete: () => {
+              if (cancelado) {
+                return;
+              }
+              if (!listo) {
+                girarCarga();
+              } else {
+                cerrarCarga();
+              }
+            },
+          });
+        };
+        const inicioCarga = gsap.timeline();
+        inicioCarga.to(puntoCarga, { morphSVG: cruz, duration: 0.22, ease: "power2.inOut" }, 0.08);
+        inicioCarga.to(puntoCarga, { scale: 1.16, svgOrigin: "1924.7 -73.9", duration: 0.2, ease: "power2.out" }, 0.12);
+        inicioCarga.call(girarCarga, [], 0.18);
+      } else {
+        Promise.all([document.fonts.ready, esperarUsoApp(appUso)]).then(() => {
+          window.requestAnimationFrame(() => arrancarAnimaciones());
+        });
+      }
+    } else if (appUso) {
+      Promise.all([document.fonts.ready, esperarUsoApp(appUso)]).then(() => {
+        window.requestAnimationFrame(() => arrancarAnimaciones());
+      });
+    } else {
+      arrancarAnimaciones();
+    }
+
     return () => {
+      cancelado = true;
+      if (giroCarga) {
+        giroCarga.kill();
+      }
       limpiarBase();
       limpiarCifras.forEach((fn) => fn());
       ctx.revert();
     };
-  }, [clave]);
+  }, [clave, appUso]);
   const alPulsar = (evento: MouseEvent<HTMLDivElement>) => {
     const imagen = (evento.target as Element).closest("img[data-ampliar]") as HTMLImageElement | null;
     if (imagen) {
@@ -560,12 +795,23 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
   if (clave === "gasolinera-plus") {
     cuerpo = <CasoGas />;
   }
+  if (clave === "ygarchive") {
+    cuerpo = <CasoYGArchive />;
+  }
   if (clave === "galdutakoak") {
     cuerpo = <CasoGaldutakoak />;
   }
   return (
     <div className={`tr cs ${TEMAS[clave]}`} onClick={alPulsar} ref={raiz}>
-      <Cabecera volver={rutaInicio(ANCLAS[clave])} rutaIdioma={(codigo) => rutaCaso(clave, codigo)} />
+      {appUso && (
+        <div className="tr-entrada cs-entrada" aria-hidden="true">
+          <svg className="tr-entrada-logo" viewBox="-87.8 -859.8 2196.3 969.7">
+            <path fill="#F5F3EE" d={LETRAS_YG} />
+            <path className="cs-entrada-punto" fill="#D5C6B1" d="M1834.8,-73.9a89.9,89.9 0 1,0 179.8,0a89.9,89.9 0 1,0 -179.8,0z" />
+          </svg>
+        </div>
+      )}
+      <Cabecera volver={rutaInicio(ANCLAS[clave])} rutaIdioma={(codigo) => rutaCaso(clave, codigo)} clave={clave} />
       <main className="cs-main">
         {cuerpo}
         <Pie siguiente={ORDEN_CASOS[(ORDEN_CASOS.indexOf(clave) + 1) % ORDEN_CASOS.length]} />

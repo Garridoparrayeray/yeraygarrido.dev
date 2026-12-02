@@ -13,6 +13,7 @@ const PAGINAS = [
   { clave: "plusa", ruta: "plusa/", plantilla: "caso.html", contenedor: "caso", imagen: "proyectos" },
   { clave: "bideplus", ruta: "bideplus/", plantilla: "caso.html", contenedor: "caso", imagen: "bideplus" },
   { clave: "gasolinera-plus", ruta: "gasolinera-plus/", plantilla: "caso.html", contenedor: "caso", imagen: "gasolinera-plus" },
+  { clave: "ygarchive", ruta: "ygarchive/", plantilla: "caso.html", contenedor: "caso", imagen: "proyectos" },
   { clave: "galdutakoak", ruta: "galdutakoak/", plantilla: "caso.html", contenedor: "caso", imagen: "galdutakoak" },
   { clave: "proyectos", ruta: "proyectos/", plantilla: "caso.html", contenedor: "caso", imagen: "proyectos" },
   { clave: "legal", ruta: "legal/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
@@ -132,8 +133,8 @@ const trasPintar = (html) => {
 };
 
 const plantillas = {
-  "index.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "index.html"), "utf8"))),
-  "caso.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "caso.html"), "utf8"))),
+  "index.html": enLinea(fs.readFileSync(path.join(DIST, "index.html"), "utf8")),
+  "caso.html": enLinea(fs.readFileSync(path.join(DIST, "caso.html"), "utf8")),
 };
 
 for (const nombre of Object.keys(plantillas)) {

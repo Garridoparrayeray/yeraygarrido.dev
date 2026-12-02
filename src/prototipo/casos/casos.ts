@@ -1,10 +1,16 @@
 import { IDIOMA, type Idioma } from "../textos";
 
-export type ClaveCaso = "plusa" | "bideplus" | "gasolinera-plus" | "galdutakoak";
+export type ClaveCaso = "plusa" | "bideplus" | "gasolinera-plus" | "galdutakoak" | "ygarchive";
 
-export const ORDEN_CASOS: ClaveCaso[] = ["plusa", "bideplus", "gasolinera-plus", "galdutakoak"];
+export const ORDEN_CASOS: ClaveCaso[] = ["plusa", "bideplus", "gasolinera-plus", "ygarchive", "galdutakoak"];
 
-export const COLORES_CASO: Record<ClaveCaso, string> = { plusa: "#0F0F12", bideplus: "#01573C", "gasolinera-plus": "#FF7A1A", galdutakoak: "#0A0A0C" };
+export const COLORES_CASO: Record<ClaveCaso, string> = {
+  plusa: "#0F0F12",
+  bideplus: "#01573C",
+  "gasolinera-plus": "#FF7A1A",
+  ygarchive: "#0A0A0C",
+  galdutakoak: "#0A0A0C",
+};
 
 export const rutaCaso = (clave: ClaveCaso, idioma: Idioma = IDIOMA) => {
   if (idioma === "es") {
@@ -164,6 +170,45 @@ const es = {
       "Problemas y dificultades del proyecto, y cómo los resolvimos",
     ],
   },
+  ygarchive: {
+    titulo: "YGArchive",
+    ambito: "Fotografía · Archivo personal · 2026",
+    rol: "Web fotográfica a medida",
+    entrada: "Mi archivo fotográfico construido desde cero: tira de negativo y visor técnico en escritorio, flujo vertical tipo Reels en móvil y procesado de imágenes propio.",
+    descripcion: "YGArchive: el portfolio y archivo fotográfico de Yeray Garrido, con tira de negativo en escritorio, formato tipo Reels en móvil, miniaturas con Imagick y metadatos IPTC.",
+    visitar: "Visitar archive.yeraygarrido.dev",
+    historiaTitulo: "Un archivo personal, no una plantilla de galería",
+    historiaTexto1: "La fotografía nació del ruido de la ciudad y las ganas de calma: esperar el momento en naturaleza, fauna o calle y poder volver a cada recuerdo cuando quiera. Ninguna galería genérica encajaba con cómo quería enseñarlo.",
+    historiaTexto2: "Diseñé dos experiencias distintas con la misma identidad crema y noche: en ordenador, una tira de negativo horizontal que invita a mirar sin prisas; en móvil, un visor vertical tipo Reels con gesto táctil, datos de disparo y mosaico por colecciones.",
+    pilares: [
+      { titulo: "Dos experiencias reales", texto: "Tira de negativo y ficha EXIF en ordenador; flujo móvil independiente tipo Reels pensado desde cero para el pulgar." },
+      { titulo: "Miniaturas al subir", texto: "Las fotos de 6.000 px agotaban el hosting al procesarlas al vuelo. Con Imagick se generan una sola vez desde el panel." },
+      { titulo: "Autoría en cada archivo", texto: "Cada descarga incrusta marca de agua sutil y metadatos IPTC con la autoría y el copyright dentro del propio archivo." },
+    ],
+    movilTitulo: "En el móvil, un carrete a pantalla completa",
+    movilTexto: "Un flujo móvil construido a mano sin frameworks: portada editorial con foto aleatoria, visor vertical tipo Reels con deslizamiento fluido, metadatos de cámara y mosaico rápido por colección.",
+    funciones: [
+      { etiqueta: "01 · Portada aleatoria", titulo: "Cada entrada abre con una fotografía distinta.", texto: "Estética editorial sobre papel crema con una foto seleccionada del archivo, fecha actual y acceso directo a las colecciones.", dato: "Portada viva · Sin recargas" },
+      { etiqueta: "02 · Visor tipo Reels", titulo: "Desliza foto a foto a pantalla completa.", texto: "Swipe vertical fluido por categoría, apertura y parámetros de disparo en pantalla, me gusta, compartir y descarga directa con marca de autor.", dato: "Swipe vertical · Datos EXIF" },
+      { etiqueta: "03 · Lupa y mosaico", titulo: "Toda la colección de un vistazo.", texto: "Cuadrícula limpia de miniaturas preprocesadas con contador de favoritos y salto instantáneo a cualquier fotografía.", dato: "Miniaturas Imagick · Carga instantánea" },
+    ] as Ficha[],
+    escritorioTitulo: "En escritorio: tira de negativo, mosaico y ficha técnica",
+    escritorioTexto: "En pantallas grandes el archivo respira como una mesa de luz: recorrido horizontal por categorías, vista mosaico en blanco y negro, ficha individual con los datos EXIF de la cámara (ISO, apertura, obturación, focal) y solicitud de impresión.",
+    capturas: [
+      "Tira de negativo horizontal de YGArchive en escritorio recorriendo categorías como Fauna y Otros",
+      "Ficha individual de fotografía en YGArchive con datos EXIF de la Nikon D3200, descarga con marca de autor y solicitud de impresión",
+      "Vista mosaico en blanco y negro de la colección Fauna en YGArchive",
+      "Página editorial Sobre mí en YGArchive con retrato de Yeray Garrido y su cámara Nikon",
+    ],
+    stackTitulo: "Cómo está construido por dentro",
+    stackTexto: "Código nativo y ligero pensado para servir fotografía en alta resolución desde un hosting compartido sin caídas ni tiempos de espera.",
+    stack: [
+      { que: "Backend PHP 8 y MySQL", como: "Arquitectura propia limpia (Core y Models) con panel privado de administración para subir series, gestionar categorías y moderar favoritos." },
+      { que: "Procesado con Imagick", como: "Decodificación con muestreo reducido y generación de miniaturas en el momento de la subida, evitando picos de memoria ante visitas concurrentes." },
+      { que: "Metadatos IPTC y marca de autor", como: "Incrustación automática de autoría y copyright en la cabecera IPTC de cada fotografía descargada, junto con la lectura automática de EXIF." },
+      { que: "Frontend nativo sin frameworks", como: "HTML semántico, CSS editorial con paleta crema y carbón, y JavaScript modular independiente para escritorio y móvil." },
+    ],
+  },
 };
 
 type TextosCasos = typeof es;
@@ -290,6 +335,45 @@ const eu: TextosCasos = {
       "Proiektuaren arazoak eta zailtasunak, eta nola konpondu genituen",
     ],
   },
+  ygarchive: {
+    titulo: "YGArchive",
+    ambito: "Argazkilaritza · Artxibo pertsonala · 2026",
+    rol: "Neurrira egindako argazki-weba",
+    entrada: "Hutsetik eraikitako nire argazki-artxiboa: negatibo-zerrenda eta fitxa teknikoa mahaigainean, Reels estiloko fluxua mugikorrean eta irudi-prozesaketa propioa.",
+    descripcion: "YGArchive: Yeray Garridoren argazki-portfolio eta artxiboa, mahaigaineko negatibo-zerrendarekin, mugikorreko Reels fluxuarekin, Imagick miniaturekin eta IPTC metadatuekin.",
+    visitar: "archive.yeraygarrido.dev bisitatu",
+    historiaTitulo: "Artxibo pertsonal bat, ez galeria-txantiloi bat",
+    historiaTexto1: "Argazkilaritza hiriaren zaratatik eta naturaren lasaitasunaren beharretik jaio zen: une egokiaren zain egon eta oroitzapen bakoitzera nahi duzunean itzultzea. Galeria generiko batek ere ez zuen nik erakutsi nahi nuen modua jasotzen.",
+    historiaTexto2: "Bi esperientzia desberdin diseinatu nituen krema eta gau identitate berarekin: ordenagailuan, patxadaz begiratzeko negatibo-zerrenda horizontala; mugikorrean, Reels estiloko bisore bertikala ukimen-keinuarekin, EXIF datuekin eta bildumaka antolatutako mosaikoarekin.",
+    pilares: [
+      { titulo: "Bi esperientzia erreal", texto: "Negatibo-zerrenda eta EXIF fitxa ordenagailuan; mugikorrerako eskuz egindako Reels fluxu independentea." },
+      { titulo: "Miniaturak igotzean", texto: "6.000 px-ko argazkiek ostalaritzaren memoria agortzen zuten. Imagick-ekin behin bakarrik sortzen dira igotzerakoan." },
+      { titulo: "Egiletza fitxategi bakoitzean", texto: "Deskarga bakoitzak ur-marka leuna eta IPTC egiletza- zein copyright-metadatuak txertatzen ditu barruan." },
+    ],
+    movilTitulo: "Mugikorrean, pantaila osoko argazki-erroilua",
+    movilTexto: "Frameworkrik gabe eskuz eraikitako mugikorreko fluxua: ausazko argazkia duen azala, Reels estiloko bisore bertikala, kameraren datuak eta bildumen mosaiko azkarra.",
+    funciones: [
+      { etiqueta: "01 · Ausazko azala", titulo: "Sarrera bakoitza argazki desberdin batekin irekitzen da.", texto: "Krema koloreko estetika editoriala artxiboko argazki batekin, eguneko datarekin eta bildumetara sarbide zuzenarekin.", dato: "Azal bizia · Azkarra" },
+      { etiqueta: "02 · Reels estiloko bisorea", titulo: "Irristatu argazkiz argazki pantaila osoan.", texto: "Kategoriaka swipe bertikal leuna, irekiera eta tiro-datuak pantailan, atsegin dut, partekatu eta egile-markadun deskarga zuzena.", dato: "Swipe bertikala · EXIF datuak" },
+      { etiqueta: "03 · Lupa eta mosaikoa", titulo: "Bilduma osoa begirada batean.", texto: "Aurreprozesatutako miniaturen sareta garbia gogokoen kontagailuarekin eta edozein argazkira jauzi zuzenarekin.", dato: "Imagick miniaturak · Berehalako karga" },
+    ],
+    escritorioTitulo: "Mahaigainean: negatibo-zerrenda, mosaikoa eta fitxa teknikoa",
+    escritorioTexto: "Pantaila handietan artxiboak argi-mahai baten moduan arnasten du: kategoriaka ibilbide horizontala, zuri-beltzeko mosaikoa, kameraren EXIF datuak dituen fitxa indibiduala (ISO, irekiera, obturazioa, fokala) eta inprimatzeko eskaera.",
+    capturas: [
+      "YGArchiveren negatibo-zerrenda horizontala mahaigainean Fauna eta Otros kategoriak erakusten",
+      "YGArchiveren argazki-fitxa indibiduala Nikon D3200 EXIF datuekin, egile-markadun deskargarekin eta inprimatzeko eskaerarekin",
+      "Fauna bildumaren zuri-beltzeko mosaiko ikuspegia YGArchiven",
+      "Niri buruz orri editoriala YGArchiven, Yeray Garrido bere Nikon kamerarekin",
+    ],
+    stackTitulo: "Barruan nola dagoen eraikita",
+    stackTexto: "Kode natibo eta arina, bereizmen handiko argazkiak ostalaritza partekatu batetik erorikorik eta itxaronaldirik gabe zerbitzatzeko.",
+    stack: [
+      { que: "PHP 8 backend-a eta MySQL", como: "Arkitektura propio garbia (Core eta Models) serieak igotzeko, kategoriak kudeatzeko eta gogokoak kontrolatzeko panel pribatuarekin." },
+      { que: "Imagick prozesaketa", como: "Laginketa murriztuko dekodifikazioa eta miniaturen sorrera igotze-unean, aldi bereko bisitetan memoria-pikoak saihesteko." },
+      { que: "IPTC metadatuak eta ur-marka", como: "Deskargatutako argazki bakoitzaren IPTC goiburuan egiletza eta copyright-a automatikoki txertatzea eta EXIF irakurketa." },
+      { que: "Frameworkrik gabeko frontenda", como: "HTML semantikoa, krema eta ikatz paletadun CSS editoriala, eta mahaigainerako zein mugikorrerako JavaScript modularra." },
+    ],
+  },
 };
 
 const en: TextosCasos = {
@@ -412,6 +496,45 @@ const en: TextosCasos = {
       "Architecture: four services orchestrated with Docker and the application's MVC pattern",
       "Eco-design results: 93, 96, 96 and 90 in Lighthouse",
       "The project's problems and difficulties, and how we solved them",
+    ],
+  },
+  ygarchive: {
+    titulo: "YGArchive",
+    ambito: "Photography · Personal archive · 2026",
+    rol: "Custom photography website",
+    entrada: "My personal photography archive built from scratch: a filmstrip and technical viewer on desktop, a vertical Reels-style flow on mobile, and custom image processing.",
+    descripcion: "YGArchive: Yeray Garrido's custom photography portfolio and archive, with a desktop filmstrip, mobile Reels flow, Imagick thumbnails and embedded IPTC metadata.",
+    visitar: "Visit archive.yeraygarrido.dev",
+    historiaTitulo: "A personal archive, not a generic gallery template",
+    historiaTexto1: "Photography started as a break from city noise and a search for calm: waiting patiently for a moment in wildlife, nature or the street and keeping it to revisit anytime. No off-the-shelf gallery matched how I wanted to show it.",
+    historiaTexto2: "I built two distinct experiences sharing the same cream-and-obsidian identity: on desktop, a horizontal filmstrip that invites unhurried browsing; on mobile, a full-screen vertical Reels viewer with touch swipe, camera settings and collection mosaics.",
+    pilares: [
+      { titulo: "Two tailored experiences", texto: "Horizontal filmstrip and EXIF detail sheet on desktop; an independent thumb-first Reels flow built by hand for mobile." },
+      { titulo: "Thumbnails on upload", texto: "6,000 px photos used to exhaust shared-hosting memory on the fly. With Imagick, every thumbnail is generated once on upload." },
+      { titulo: "Authorship inside every file", texto: "Every download embeds a subtle author mark and full IPTC authorship and copyright metadata directly into the image." },
+    ],
+    movilTitulo: "On mobile, a full-screen photo reel",
+    movilTexto: "A hand-built mobile experience with zero front-end frameworks: editorial cover with a random frame, vertical Reels-style swipe viewer, camera metadata and a fast collection mosaic.",
+    funciones: [
+      { etiqueta: "01 · Random cover", titulo: "Every visit opens with a different frame.", texto: "Warm cream editorial cover pairing a random photograph from the archive with the date and a direct jump into the collections.", dato: "Living cover · Instant load" },
+      { etiqueta: "02 · Reels-style viewer", titulo: "Swipe frame by frame in full screen.", texto: "Fluid vertical swipe through each category, aperture and shooting settings on screen, likes, share and direct watermarked downloads.", dato: "Vertical swipe · EXIF data" },
+      { etiqueta: "03 · Loupe & mosaic", titulo: "The entire collection at a glance.", texto: "Clean grid of pre-generated thumbnails with favourite counts and instant jump to any photograph.", dato: "Imagick thumbnails · Instant grid" },
+    ],
+    escritorioTitulo: "On desktop: filmstrip, mosaic and EXIF detail",
+    escritorioTexto: "On larger screens the archive works like a light table: horizontal category filmstrips, monochrome contact-sheet mosaics, full EXIF detail pages (camera, ISO, aperture, shutter, focal length) and print requests.",
+    capturas: [
+      "YGArchive desktop horizontal filmstrip browsing categories such as Wildlife and Others",
+      "YGArchive individual photo view showing Nikon D3200 EXIF data, watermarked download and print request",
+      "Monochrome mosaic grid of the Wildlife collection in YGArchive",
+      "Editorial About page on YGArchive featuring Yeray Garrido with his Nikon camera",
+    ],
+    stackTitulo: "What powers it under the hood",
+    stackTexto: "Lean native code built to serve high-resolution photography from shared hosting with zero crashes and fast load times.",
+    stack: [
+      { que: "PHP 8 backend & MySQL", como: "Clean custom MVC-style architecture (Core & Models) with a private admin panel to upload series, organise categories and track favourites." },
+      { que: "Imagick processing", como: "Reduced-sample decoding and isolated thumbnail generation at upload time, preventing memory spikes under concurrent traffic." },
+      { que: "IPTC metadata & author mark", como: "Automatic embedding of authorship and copyright inside IPTC headers on every download, alongside automatic EXIF extraction." },
+      { que: "Zero-framework frontend", como: "Semantic HTML, editorial cream-and-charcoal CSS and independent modular JavaScript tailored for desktop and mobile." },
     ],
   },
 };
