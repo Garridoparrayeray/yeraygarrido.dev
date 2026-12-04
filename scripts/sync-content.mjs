@@ -57,6 +57,33 @@ function getCanonicalTitle(paper) {
   return paper.title[lang] || paper.title.en || paper.title.es;
 }
 
+/**
+ * Título para la etiqueta <title> y la tarjeta social: los buscadores cortan hacia los 60-70 caracteres y un título
+ * académico completo mide más de cien. Se queda con la parte anterior a los dos puntos (el título principal), se añade
+ * el autor si cabe y, si aun así es largo, se recorta por palabras. Un paper puede fijar el suyo con `seoTitle`.
+ * El H1, `citation_title` (Google Scholar) y los datos estructurados conservan el título completo.
+ */
+const SEO_TITLE_WITH_AUTHOR_MAX = 65;
+const SEO_TITLE_MAX = 70;
+
+function getSeoTitle(paper) {
+  const lang = getLangCode(paper);
+  if (paper.seoTitle && paper.seoTitle[lang]) {
+    return paper.seoTitle[lang];
+  }
+  const suffix = ` — ${AUTHOR.name}`;
+  let main = getCanonicalTitle(paper).split(":")[0].trim();
+  if (main.length + suffix.length <= SEO_TITLE_WITH_AUTHOR_MAX) {
+    return main + suffix;
+  }
+  if (main.length > SEO_TITLE_MAX) {
+    const cut = main.slice(0, SEO_TITLE_MAX - 1);
+    const space = cut.lastIndexOf(" ");
+    main = cut.slice(0, space > SEO_TITLE_MAX / 2 ? space : cut.length).replace(/[\s,;:·—-]+$/, "") + "…";
+  }
+  return main;
+}
+
 function getLangCode(paper) {
   return (paper.langBadge || "EN").toLowerCase();
 }
@@ -106,6 +133,7 @@ function renderPaperLandingHtml(paper) {
   const isEs = lang === "es";
   const s = paper.scholar || {};
   const title = getCanonicalTitle(paper);
+  const seoTitle = getSeoTitle(paper);
   const canonicalUrl = `${SITE_URL}/papers/${paper.slug}/`;
   const pdfFullUrl = `${SITE_URL}${paper.pdfUrl}`;
   const doiUrl = paper.doiUrl || (paper.doi ? `https://doi.org/${paper.doi}` : canonicalUrl);
@@ -219,7 +247,7 @@ function renderPaperLandingHtml(paper) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escHtml(title)} — ${AUTHOR.name}</title>
+  <title>${escHtml(seoTitle)}</title>
   <meta name="description" content="${escHtml(metaDesc)}" />
   <meta name="author" content="${AUTHOR.name}" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -253,11 +281,11 @@ function renderPaperLandingHtml(paper) {
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:title" content="${escHtml(title)}" />
+  <meta property="og:title" content="${escHtml(seoTitle)}" />
   <meta property="og:description" content="${escHtml(ogDesc)}" />
   <meta property="og:image" content="${escHtml(ogImage)}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escHtml(title)}" />
+  <meta name="twitter:title" content="${escHtml(seoTitle)}" />
   <meta name="twitter:description" content="${escHtml(ogDesc)}" />
   <meta name="twitter:image" content="${escHtml(ogImage)}" />
 
