@@ -132,8 +132,8 @@ const es = {
     ],
     boton: "Abrir Bide+",
     metricas: [
-      { valor: "8.500", texto: "paradas" },
-      { valor: "646", texto: "líneas" },
+      { valor: "8.092", texto: "paradas" },
+      { valor: "571", texto: "líneas" },
     ],
     pruebaTitulo: "¿Cuántas llegadas aciertan con un margen de dos minutos?",
     barras: ["Bideplus", "App oficial de Bizkaibus", "Horario publicado"],
@@ -382,8 +382,8 @@ const eu: Textos = {
     ],
     boton: "Bide+ ireki",
     metricas: [
-      { valor: "8.500", texto: "geltoki" },
-      { valor: "646", texto: "linea" },
+      { valor: "8.092", texto: "geltoki" },
+      { valor: "571", texto: "linea" },
     ],
     pruebaTitulo: "Zenbat iritsiera asmatzen dituzte bi minutuko tartearekin?",
     barras: ["Bideplus", "Bizkaibusen app ofiziala", "Argitaratutako ordutegia"],
@@ -625,8 +625,8 @@ const en: Textos = {
     ],
     boton: "Open Bide+",
     metricas: [
-      { valor: "8,500", texto: "stops" },
-      { valor: "646", texto: "lines" },
+      { valor: "8,092", texto: "stops" },
+      { valor: "571", texto: "lines" },
     ],
     pruebaTitulo: "How many arrivals are right to within two minutes?",
     barras: ["Bideplus", "Official Bizkaibus app", "Published timetable"],
