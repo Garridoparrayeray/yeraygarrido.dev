@@ -51,6 +51,11 @@ const ORDEN_ETIQUETAS: Record<string, number[][]> = {
   elantxobe: [[-1, 0], [-1, 1], [-1, -1], [0, 1], [1, 1]],
 };
 
+// Tras las posiciones preferidas de cada etiqueta se prueban todas las demás, por si en pantallas
+// estrechas ninguna preferida queda libre de la línea o de otras etiquetas.
+// sx fraccionario (0.8) = bajo/sobre el punto pero desplazado hacia ese lado.
+const DIRECCIONES_ETIQUETA = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [0.8, 1], [-0.8, 1], [0.8, -1], [-0.8, -1]];
+
 const ORDEN_DETRAS: Record<string, number[][]> = {
   elantxobe: [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]],
 };
@@ -559,6 +564,10 @@ export default function Trayecto() {
         x1 = ancho - 20;
         y0 = texto.bottom + 26;
         y1 = alto - 26;
+        // La ruta depende del ancho: la altura que sobra se deja libre abajo para las etiquetas
+        // (así no se salen de la pantalla) en vez de repartirla arriba, junto a las cifras.
+        const sobra = y1 - y0 - (x1 - x0) * RUTA_IDEAS.aspecto;
+        y1 -= Math.min(Math.max(sobra - 12, 0), 38);
       }
       if (detras) {
         y0 = 120;
@@ -619,11 +628,13 @@ export default function Trayecto() {
         let mejor = { x: px, y: py, sx: 0, caja: { l: px, t: py, r: px + w, b: py + h } };
         let mejorCoste = Number.POSITIVE_INFINITY;
         const opciones: number[][] = [];
-        [1, 2.4].forEach((distancia) => {
+        [1, 2.4, 3.8].forEach((distancia) => {
           let preferencias = ORDEN_ETIQUETAS[clave] || [[1, 0]];
           if (detras && ORDEN_DETRAS[clave]) {
             preferencias = ORDEN_DETRAS[clave];
           }
+          const restantes = DIRECCIONES_ETIQUETA.filter(([dx, dy]) => !preferencias.some(([sx, sy]) => sx === dx && sy === dy));
+          preferencias = [...preferencias, ...restantes];
           preferencias.forEach(([sx, sy]) => {
             opciones.push([sx, sy, distancia]);
           });
@@ -635,6 +646,9 @@ export default function Trayecto() {
           }
           if (sx > 0) {
             x = px + hueco * distancia;
+          }
+          if (Math.abs(sx) < 1 && sx !== 0) {
+            x = px - w / 2 + sx * (w / 2);
           }
           let y = py - altoTitulo / 2;
           if (sy < 0) {
@@ -1889,6 +1903,19 @@ export default function Trayecto() {
       const terminar = () => {
         ScrollTrigger.addEventListener("refreshInit", recolocar);
         ScrollTrigger.addEventListener("refresh", medir);
+        // Las cifras de la portada llegan después (visitas en vivo) y cambian la altura del bloque:
+        // las etiquetas del mapa se recolocan para no pisarlas.
+        const contenidoPortada = el.querySelector(".tr-portada-contenido") as HTMLElement;
+        let alturaPortada = contenidoPortada.offsetHeight;
+        const vigilaPortada = new ResizeObserver(() => {
+          if (contenidoPortada.offsetHeight === alturaPortada) {
+            return;
+          }
+          alturaPortada = contenidoPortada.offsetHeight;
+          recolocar();
+        });
+        vigilaPortada.observe(contenidoPortada);
+        limpiezas.push(() => vigilaPortada.disconnect());
         ScrollTrigger.refresh();
 
         if (volverA > 0) {
