@@ -267,6 +267,7 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
 }
 
 .tr-menu a {
+  white-space: nowrap;
   text-decoration: none;
   color: var(--gris);
   transition: color 0.3s;
@@ -4244,6 +4245,16 @@ img[data-ampliar="si"] {
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
+  /* Con Medios hay seis enlaces: se aprietan para que no salten de línea */
+  .tr-menu {
+    gap: 14px;
+    font-size: 1rem;
+  }
+
+  .tr-menu-grupo > .tr-menu-enlace::after {
+    margin-left: 6px;
+  }
+
   .tr-familia {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

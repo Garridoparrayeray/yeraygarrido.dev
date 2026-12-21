@@ -18,6 +18,7 @@ const es = {
   submenu: {
     plusa: "Plusa y sus apps",
     recientes: "Publicaciones recientes",
+    ultimo: "Lo último",
   },
   parada: (n: number) => `Parada ${n}`,
   nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Gasolinera+", "Plusa", "Investigación", "Servicios"],
@@ -219,7 +220,8 @@ const es = {
   },
   medios: {
     nombre: "En medios",
-    titulo: "Televisión, prensa y charlas",
+    titulo: "En los medios",
+    menu: "Medios",
     texto: "Entrevistas y apariciones sobre Bide+, Plusa y el camino construyendo productos propios.",
     ver: "Ver aparición",
     salioEn: "Salió en",
@@ -270,6 +272,7 @@ const eu: Textos = {
   submenu: {
     plusa: "Plusa eta haren appak",
     recientes: "Azken argitalpenak",
+    ultimo: "Azkena",
   },
   parada: (n: number) => `${n}. geltokia`,
   nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Gasolinera+", "Plusa", "Ikerketa", "Zerbitzuak"],
@@ -466,7 +469,8 @@ const eu: Textos = {
   },
   medios: {
     nombre: "Hedabideetan",
-    titulo: "Telebista, prentsa eta hitzaldiak",
+    titulo: "Hedabideetan",
+    menu: "Hedabideak",
     texto: "Bide+, Plusa eta produktu propioak sortzeko bideari buruzko elkarrizketak eta agerraldiak.",
     ver: "Agerraldia ikusi",
     salioEn: "Hemen agertu da:",
@@ -515,6 +519,7 @@ const en: Textos = {
   submenu: {
     plusa: "Plusa and its apps",
     recientes: "Recent publications",
+    ultimo: "Latest",
   },
   parada: (n: number) => `Stop ${n}`,
   nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Gasolinera+", "Plusa", "Research", "Services"],
@@ -716,7 +721,8 @@ const en: Textos = {
   },
   medios: {
     nombre: "Press & talks",
-    titulo: "TV, press and talks",
+    titulo: "In the media",
+    menu: "Media",
     texto: "Interviews and appearances about Bide+, Plusa and building independent software products.",
     ver: "View appearance",
     salioEn: "As seen in",
