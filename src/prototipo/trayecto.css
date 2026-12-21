@@ -2188,7 +2188,7 @@ img[data-ampliar="si"] {
 
 .tr-medios-lista {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: 1fr;
   gap: 28px;
   max-width: 1120px;
   margin: 0;
@@ -2203,10 +2203,16 @@ img[data-ampliar="si"] {
   background-color: rgba(245, 243, 238, 0.03);
 }
 
+.tr-medio-tarjeta {
+  flex-direction: row;
+}
+
 .tr-medio-foto {
-  aspect-ratio: 16 / 9;
+  flex: 0 0 56%;
+  aspect-ratio: 2 / 1;
+  align-self: center;
   overflow: hidden;
-  border-bottom: 1px solid var(--tenue);
+  border-right: 1px solid var(--tenue);
   background-color: #141418;
 }
 
@@ -4126,6 +4132,17 @@ img[data-ampliar="si"] {
 
   .tr-acto-banda {
     margin-top: 26px;
+  }
+
+  .tr-medio-tarjeta {
+    flex-direction: column;
+  }
+
+  .tr-medio-foto {
+    flex: none;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--tenue);
   }
 
   .tr-medios-lista {

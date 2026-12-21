@@ -21,24 +21,22 @@ export const ETIQUETAS_TIPO: Record<Idioma, Record<TipoAparicion, string>> = {
 
 // Cuando salga la entrevista de TV por Bide+ (u otras apariciones), añade aquí el objeto y el bloque se activa solo.
 export const APARICIONES: Aparicion[] = [
-  /*
   {
-    id: "tv-bideplus-2026",
-    tipo: "tv",
-    medio: "ETB / Cadena",
-    fecha: "Diciembre de 2026",
+    id: "prensa-sudouest-gasolinera-2026",
+    tipo: "prensa",
+    medio: "Sud Ouest",
+    fecha: "20/12/2026",
     titulo: {
-      es: "Entrevista en televisión sobre Bide+ y el transporte público en Euskadi",
-      eu: "Telebistako elkarrizketa Bide+ eta Euskadiko garraio publikoari buruz",
-      en: "TV interview about Bide+ and public transport in the Basque Country",
+      es: "Gasolinera+ sale en Sud Ouest",
+      eu: "Gasolinera+ Sud Ouest egunkarian",
+      en: "Gasolinera+ in Sud Ouest",
     },
     resumen: {
-      es: "Cómo nació Bide+ desde una queja en casa hasta reunir 16 redes de transporte en tiempo real.",
-      eu: "Etxeko kexa batetik 16 garraio-sare denbora errealean biltzerainoko bidea.",
-      en: "How Bide+ grew from a complaint at home into 16 live transit networks.",
+      es: "El diario francés Sud Ouest publicó un artículo sobre Gasolinera+, la app gratuita y sin publicidad que compara precios de carburantes en cuatro países. En francés, para suscriptores.",
+      eu: "Sud Ouest egunkari frantsesak Gasolinera+ aplikazioari buruzko artikulua argitaratu zuen: doakoa, publizitaterik gabekoa, eta lau herrialdetako erregaien prezioak alderatzen ditu. Frantsesez, harpidedunentzat.",
+      en: "French daily Sud Ouest ran a piece on Gasolinera+, the free, ad-free app that compares fuel prices across four countries. In French, subscribers only.",
     },
-    enlace: "https://...",
-    imagen: "/img/trayecto/entrevista-bideplus.webp",
+    enlace: "https://www.sudouest.fr/pyrenees-atlantiques/hendaye/prix-des-carburants-en-france-ce-basque-propose-une-application-transfrontaliere-gratuite-et-sans-publicite-pour-trouver-les-stations-les-moins-cheres-31785310.php",
+    imagen: "/img/trayecto/sudouest-gasolinera.webp",
   },
-  */
 ];
