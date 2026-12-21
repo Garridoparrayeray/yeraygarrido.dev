@@ -12,7 +12,7 @@ import { C, COLORES_CASO, ORDEN_CASOS, rutaCaso, rutaInicio, type ClaveCaso } fr
 const ANCLAS: Record<ClaveCaso, string> = {
   plusa: "#parada-6",
   bideplus: "#parada-5",
-  "gasolinera-plus": "#parada-6",
+  "gasolinera-plus": "#gasolinera",
   ygarchive: "#parada-1",
   galdutakoak: "#parada-3",
 };

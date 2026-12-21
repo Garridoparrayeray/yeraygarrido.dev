@@ -4462,3 +4462,184 @@ img[data-ampliar="si"] {
 .tr-servicio a {
   grid-template-columns: minmax(0, 1fr);
 }
+
+
+/* Capítulo de Gasolinera+ */
+.tr-gas .tr-marca-producto {
+  color: #141210;
+  background-color: #ff7a1a;
+}
+
+.tr-gas .tr-mas {
+  color: inherit;
+}
+
+.tr-gas-escena {
+  display: grid;
+  grid-template-columns: auto minmax(0, 520px);
+  align-items: center;
+  justify-content: start;
+  gap: 6vw;
+  padding: 2vh var(--derecha) 8vh var(--margen);
+}
+
+.tr-gas-moviles {
+  display: flex;
+  gap: 22px;
+}
+
+.tr-gas-moviles .tr-movil {
+  width: clamp(150px, 15vw, 220px);
+}
+
+.tr-gas-moviles .tr-movil:last-child {
+  margin-top: 44px;
+}
+
+.tr-gas-texto .tr-metricas {
+  margin-top: 0;
+}
+
+.tr-gas-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 14px 22px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid rgba(245, 243, 238, 0.28);
+  background-color: rgba(245, 243, 238, 0.06);
+  transition: border-color 0.3s;
+}
+
+.tr-gas-play:hover {
+  border-color: #ff7a1a;
+}
+
+.tr-gas-play svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.tr-gas-play span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tr-gas-play small {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--gris);
+}
+
+.tr-gas-play strong {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tr-gas-texto .tr-acciones {
+  margin-top: 22px;
+}
+
+@media (max-width: 1023px) {
+  .tr-gas-escena {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .tr-gas-moviles .tr-movil {
+    width: calc(50% - 11px);
+    max-width: 200px;
+  }
+}
+
+
+/* Aviso discreto (src/data/anuncio.json) */
+.tr-anuncio {
+  position: fixed;
+  left: 28px;
+  bottom: 28px;
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 56px);
+  padding: 12px 8px 12px 18px;
+  color: var(--hueso);
+  border: 1px solid rgba(245, 243, 238, 0.28);
+  background-color: rgba(10, 10, 12, 0.92);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.5s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tr-anuncio.visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.tr-anuncio p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.tr-anuncio-punto {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background-color: #ff7a1a;
+  box-shadow: 0 0 0 4px rgba(255, 122, 26, 0.22);
+}
+
+.tr-anuncio a {
+  flex: none;
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: #141210;
+  text-decoration: none;
+  background-color: var(--hueso);
+}
+
+.tr-anuncio button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--gris);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tr-anuncio button:hover {
+  color: var(--hueso);
+}
+
+@media (max-width: 1023px) {
+  .tr-anuncio {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+
+  .tr-anuncio p {
+    flex: 1;
+    font-size: 0.82rem;
+  }
+}

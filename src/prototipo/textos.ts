@@ -20,7 +20,7 @@ const es = {
     recientes: "Publicaciones recientes",
   },
   parada: (n: number) => `Parada ${n}`,
-  nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Plusa", "Investigación", "Servicios"],
+  nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Gasolinera+", "Plusa", "Investigación", "Servicios"],
   portada: {
     antetitulo: "Ingeniero de software · Creador de Plusa",
     subtitulo: "Webs, apps y software a medida.",
@@ -271,7 +271,7 @@ const eu: Textos = {
     recientes: "Azken argitalpenak",
   },
   parada: (n: number) => `${n}. geltokia`,
-  nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Plusa", "Ikerketa", "Zerbitzuak"],
+  nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Gasolinera+", "Plusa", "Ikerketa", "Zerbitzuak"],
   portada: {
     antetitulo: "Software ingeniaria · Plusaren sortzailea",
     subtitulo: "Webak, appak eta neurrira egindako softwarea.",
@@ -515,7 +515,7 @@ const en: Textos = {
     recientes: "Recent publications",
   },
   parada: (n: number) => `Stop ${n}`,
-  nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Plusa", "Research", "Services"],
+  nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Gasolinera+", "Plusa", "Research", "Services"],
   portada: {
     antetitulo: "Software Engineer · Creator of Plusa",
     subtitulo: "Websites, apps & custom software.",

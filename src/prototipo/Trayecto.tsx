@@ -7,7 +7,8 @@ import { SplitText } from "gsap/SplitText";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { RUTA_IDEAS } from "./rutaIdeas";
-import { CIFRAS_BERMEO, METRICAS_BIDE, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "./historia";
+import { CIFRAS_BERMEO, METRICAS_BIDE, METRICAS_GAS, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "./historia";
+import { Anuncio } from "./Anuncio";
 import { APARICIONES, ETIQUETAS_TIPO, formatearFecha } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
@@ -76,6 +77,7 @@ type OpcionMenu = { destino: string; texto: string; telon?: string };
 const SUBMENUS: Record<string, OpcionMenu[]> = {
   "#parada-5": [
     { destino: "#parada-5", texto: "Bide+" },
+    { destino: "#gasolinera", texto: "Gasolinera+" },
     { destino: "#parada-6", texto: T.submenu.plusa },
     { destino: "#parada-3", texto: "Galdutakoak" },
     { destino: rutaCaso("ygarchive"), texto: "YGArchive", telon: COLORES_CASO["ygarchive"] },
@@ -512,7 +514,7 @@ export default function Trayecto() {
     const ondaDos = el.querySelector(".tr-onda-dos") as SVGCircleElement;
     const fondo = el.querySelector(".tr-fondo") as HTMLElement;
     const bideEl = el.querySelector(".tr-bide") as HTMLElement;
-    const plusaEl = el.querySelector(".tr-plusa") as HTMLElement;
+    const gasEl = el.querySelector(".tr-gas") as HTMLElement;
     const parada2El = el.querySelector("#parada-2") as HTMLElement;
     const hitosDom = gsap.utils.toArray<HTMLElement>(".tr-hito", el);
     const verde = getComputedStyle(el).getPropertyValue("--bide-fondo").trim();
@@ -768,7 +770,7 @@ export default function Trayecto() {
       yObra: 0,
       yParada2: 0,
       yBide: 0,
-      yPlusa: 0,
+      ySalidaBide: 0,
     };
     const marcas: HTMLElement[] = [];
     let cancelado = false;
@@ -886,7 +888,7 @@ export default function Trayecto() {
       // Interpolación cromática única y determinista (noche <-> verde Bide+).
       const tramo = Math.max(alto * 0.5, 1);
       const entradaVerde = Math.min(Math.max((scrollY + alto * 0.72 - estado.yBide) / tramo, 0), 1);
-      const salidaVerde = Math.min(Math.max((scrollY + alto * 0.65 - estado.yPlusa) / tramo, 0), 1);
+      const salidaVerde = Math.min(Math.max((scrollY + alto * 0.65 - estado.ySalidaBide) / tramo, 0), 1);
       const factorVerde = Math.round(Math.min(Math.max(entradaVerde * (1 - salidaVerde), 0), 1) * 200) / 200;
       if (factorVerde !== ultimoFactorVerde) {
         ultimoFactorVerde = factorVerde;
@@ -923,7 +925,7 @@ export default function Trayecto() {
       estado.finPin = Math.max(estado.yLinea - alto, 0);
       estado.yParada2 = parada2El.getBoundingClientRect().top + window.scrollY - arriba;
       estado.yBide = bideEl.getBoundingClientRect().top + window.scrollY - arriba;
-      estado.yPlusa = plusaEl.getBoundingClientRect().top + window.scrollY - arriba;
+      estado.ySalidaBide = gasEl.getBoundingClientRect().top + window.scrollY - arriba;
       estado.ys = anclas.map((ancla) => {
         const caja = ancla.getBoundingClientRect();
         return caja.top + window.scrollY - arriba + caja.height / 2;
@@ -1969,9 +1971,9 @@ export default function Trayecto() {
     };
   }, []);
 
-  let numeroServicios = 7;
+  let numeroServicios = 8;
   if (APARICIONES.length > 0) {
-    numeroServicios = 8;
+    numeroServicios = 9;
   }
   let clasePistaCrecimiento = "";
   if (proyectoCrecimiento === 1) {
@@ -2422,9 +2424,48 @@ export default function Trayecto() {
           </div>
         </section>
 
-        <section className="tr-capitulo tr-plusa" id="parada-6" data-numero={T.parada(5)} data-nombre={T.nombresParada[4]} data-menu="#parada-5">
+        <section className="tr-capitulo tr-gas" id="gasolinera" data-numero={T.parada(5)} data-nombre={T.nombresParada[4]} data-menu="#parada-5">
           <div className="tr-cap-cab">
-            <p className="tr-parada" data-ancla="si">{T.parada(5)}</p>
+            <p className="tr-parada" data-ancla="si">
+              {T.parada(5)}
+              <span className="tr-marca-producto">Gasolinera<span className="tr-mas">+</span></span>
+            </p>
+            <h2 className="tr-titulo">Gasolinera+</h2>
+            <p className="tr-texto tr-aparece">{T.p6.texto}</p>
+          </div>
+          <div className="tr-gas-escena">
+            <div className="tr-gas-moviles tr-aparece">
+              {["/img/trayecto/gasolinera-01.webp", "/img/trayecto/gasolinera-02.webp"].map((img) => (
+                <figure key={img} className="tr-movil">
+                  <img src={img} alt="Gasolinera+" width={540} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+            <div className="tr-gas-texto">
+              <MetricasVivas app="gasolinera-plus" fijas={METRICAS_GAS} />
+              <a className="tr-gas-play tr-aparece" href="https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus&referrer=utm_source%3Dyeraygarrido%26utm_medium%3Dhome" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.6 2.3c-.3.3-.6.9-.6 1.6v16.2c0 .7.3 1.3.6 1.6l.1.1 9.1-9.1v-.2L3.7 2.2l-.1.1z" fill="#3FB68B" />
+                  <path d="M15.8 15.7l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0z" fill="#FFD166" />
+                  <path d="M15.9 15.6L12.8 12.5 3.6 21.7c.3.4.9.4 1.6 0l10.7-6.1z" fill="#E2577C" />
+                  <path d="M15.9 9.4L5.2 3.3c-.7-.4-1.3-.4-1.6 0l9.2 9.2 3.1-3.1z" fill="#FF7A1A" />
+                </svg>
+                <span>
+                  <small>{C.gasolinera.playInsigniaSub}</small>
+                  <strong>{C.gasolinera.playInsigniaTienda}</strong>
+                </span>
+              </a>
+              <div className="tr-acciones tr-aparece">
+                <a className="tr-boton tr-boton-claro" href={rutaCaso("gasolinera-plus")} onClick={(evento) => irConTelon(evento, COLORES_CASO["gasolinera-plus"])}>{C.comun.verCaso}</a>
+                <a className="tr-boton tr-boton-borde" href="https://gasolineraplus.app/">{T.p6.boton}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="tr-capitulo tr-plusa" id="parada-6" data-numero={T.parada(6)} data-nombre={T.nombresParada[5]} data-menu="#parada-5">
+          <div className="tr-cap-cab">
+            <p className="tr-parada" data-ancla="si">{T.parada(6)}</p>
             <h2 className="tr-titulo">Plusa</h2>
             <p className="tr-texto tr-aparece">{T.p7.texto}</p>
             <p className="tr-ahora tr-aparece">
@@ -2487,9 +2528,9 @@ export default function Trayecto() {
           </ul>
         </section>
 
-        <section className="tr-capitulo tr-investigacion" id="parada-7" data-numero={T.parada(6)} data-nombre={T.nombresParada[5]} data-menu="#parada-7">
+        <section className="tr-capitulo tr-investigacion" id="parada-7" data-numero={T.parada(7)} data-nombre={T.nombresParada[6]} data-menu="#parada-7">
           <div className="tr-cap-cab">
-            <p className="tr-parada" data-ancla="si">{T.parada(6)}</p>
+            <p className="tr-parada" data-ancla="si">{T.parada(7)}</p>
             <h2 className="tr-titulo">{T.p8.titulo}</h2>
             <p className="tr-texto tr-aparece">{T.p8.texto}</p>
           </div>
@@ -2525,9 +2566,9 @@ export default function Trayecto() {
         </section>
 
         {APARICIONES.length > 0 && (
-          <section className="tr-capitulo tr-medios" id="medios" data-numero={T.parada(7)} data-nombre={T.medios.nombre} data-menu="#parada-7">
+          <section className="tr-capitulo tr-medios" id="medios" data-numero={T.parada(8)} data-nombre={T.medios.nombre} data-menu="#parada-7">
             <div className="tr-cap-cab">
-              <p className="tr-parada" data-ancla="si">{T.parada(7)}</p>
+              <p className="tr-parada" data-ancla="si">{T.parada(8)}</p>
               <h2 className="tr-titulo">{T.medios.titulo}</h2>
               <p className="tr-texto tr-aparece">{T.medios.texto}</p>
             </div>
@@ -2584,7 +2625,7 @@ export default function Trayecto() {
           </section>
         )}
 
-        <section className="tr-capitulo tr-servicios" id="parada-8" data-numero={T.parada(numeroServicios)} data-nombre={T.nombresParada[6]} data-menu="#parada-8">
+        <section className="tr-capitulo tr-servicios" id="parada-8" data-numero={T.parada(numeroServicios)} data-nombre={T.nombresParada[7]} data-menu="#parada-8">
           <div className="tr-cap-cab">
             <p className="tr-parada" data-ancla="si">{T.parada(numeroServicios)}</p>
             <h2 className="tr-titulo">{T.p9.titulo}</h2>
@@ -2665,6 +2706,7 @@ export default function Trayecto() {
       </main>
       <PieLegal />
       <Medicion />
+      <Anuncio />
       <button type="button" className="tr-subir" aria-label={T.cabecera.subir} title={T.cabecera.subir}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

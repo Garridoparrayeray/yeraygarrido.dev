@@ -1,0 +1,16 @@
+{
+  "activo": true,
+  "id": "gasolinera-google-play-2026-12",
+  "hasta": "2027-02-28",
+  "texto": {
+    "es": "Gasolinera+ ya está en Google Play",
+    "eu": "Gasolinera+ dagoeneko Google Playn dago",
+    "en": "Gasolinera+ is now on Google Play"
+  },
+  "boton": {
+    "es": "Descargar",
+    "eu": "Deskargatu",
+    "en": "Get it"
+  },
+  "enlace": "https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus&referrer=utm_source%3Dyeraygarrido%26utm_medium%3Danuncio"
+}
