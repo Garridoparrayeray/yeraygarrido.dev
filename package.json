@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "sync": "node scripts/sync-content.mjs",
+    "medio": "node scripts/nuevo-medio.mjs",
     "prebuild": "node scripts/sync-content.mjs",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",

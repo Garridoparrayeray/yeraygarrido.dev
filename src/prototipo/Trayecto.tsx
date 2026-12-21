@@ -7,8 +7,9 @@ import { SplitText } from "gsap/SplitText";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { RUTA_IDEAS } from "./rutaIdeas";
-import { CIFRAS_BERMEO, METRICAS_BIDE, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "./historia";
-import { APARICIONES, ETIQUETAS_TIPO } from "./medios";
+import { CIFRAS_BERMEO, METRICAS_BIDE, METRICAS_GAS, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "./historia";
+import { Anuncio } from "./Anuncio";
+import { APARICIONES, ETIQUETAS_TIPO, formatearFecha } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
 import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
@@ -30,13 +31,17 @@ const INICIOS = T.p1.inicios;
 
 type Paso = { img: string; img2?: string; etiqueta: string; titulo: string; texto: string; dato: string; largo?: boolean; redes?: number };
 
+// El paso de las 7 redes se resume en el de las 16: menos scroll sin perder la historia.
 const PASOS: Paso[] = [
   { img: "/img/trayecto/bizkaibus-primera.webp", redes: 1 },
-  { img: "/img/trayecto/bide-euskadi.webp", redes: 7 },
   { img: "/img/trayecto/bide-05.webp", redes: 16, largo: true },
   { img: "/img/trayecto/bide-01.webp", img2: "/img/trayecto/bide-03.webp" },
   { img: "" },
-].map((datos, i) => ({ ...datos, ...T.p5.pasos[i] }));
+].map((datos, i) => {
+  const original = [0, 2, 3, 4][i];
+  const textos = T.p5.pasos[original];
+  return { ...datos, ...textos, etiqueta: textos.etiqueta.replace(/^\d+/, String(i + 1).padStart(2, "0")) };
+});
 
 
 
@@ -60,11 +65,11 @@ const ORDEN_DETRAS: Record<string, number[][]> = {
   elantxobe: [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]],
 };
 
-const FAMILIA: { caso?: ClaveCaso; nombre: string; color: string; texto: string; img: string }[] = [
-  { caso: "bideplus", nombre: "Bide+", color: "#3FB68B", texto: C.bideplus.entrada, img: "/img/trayecto/bide-01.webp" },
-  { caso: "gasolinera-plus", nombre: "Gasolinera+", color: "#FF7A1A", texto: C.gasolinera.entrada, img: "/img/trayecto/gasolinera-01.webp" },
-  { nombre: "Gastro+", color: "#E2577C", texto: T.p7.gastroTexto, img: "/img/trayecto/gastro-plus.webp" },
-  { nombre: "Gastro+ Business", color: "#FFFFFF", texto: T.p7.gastroTexto, img: "/img/trayecto/gastro-plus-business.webp" },
+const FAMILIA: { caso?: ClaveCaso; nombre: string; color: string }[] = [
+  { caso: "bideplus", nombre: "Bide+", color: "#3FB68B" },
+  { caso: "gasolinera-plus", nombre: "Gasolinera+", color: "#FF7A1A" },
+  { nombre: "Gastro+", color: "#E2577C" },
+  { nombre: "Gastro+ Business", color: "#FFFFFF" },
 ];
 
 type OpcionMenu = { destino: string; texto: string; telon?: string };
@@ -72,6 +77,7 @@ type OpcionMenu = { destino: string; texto: string; telon?: string };
 const SUBMENUS: Record<string, OpcionMenu[]> = {
   "#parada-5": [
     { destino: "#parada-5", texto: "Bide+" },
+    { destino: "#gasolinera", texto: "Gasolinera+" },
     { destino: "#parada-6", texto: T.submenu.plusa },
     { destino: "#parada-3", texto: "Galdutakoak" },
     { destino: rutaCaso("ygarchive"), texto: "YGArchive", telon: COLORES_CASO["ygarchive"] },
@@ -101,6 +107,9 @@ const enlaceOpcion = (opcion: OpcionMenu, alElegir?: () => void) => {
     </a>
   );
 };
+
+// Los más vistos en Zenodo (95 y 61 visitas a 22/12/2026): informe técnico de predicción y evaluación emparejada.
+const PAPELES_DESTACADOS = PAPELES.filter((papel) => ["10.5281/zenodo.24041572", "10.5281/zenodo.24286027"].includes(papel.doi));
 
 const MENU = ["#parada-1", "#parada-5", "#parada-7", "#parada-8"].map((destino, i) => ({ destino, texto: T.menu[i] }));
 
@@ -239,7 +248,7 @@ function FormularioContacto() {
   );
 }
 
-function Recorrido({ pasos, clase, dorso, boton, enlace, botonClase, extra, cuenta }: { pasos: Paso[]; clase: string; dorso: ReactNode; boton: string; enlace: string; botonClase: string; extra?: ReactNode; cuenta?: boolean }) {
+function Recorrido({ pasos, clase, dorso, boton, enlace, botonClase, extra, cuenta, saltar }: { pasos: Paso[]; clase: string; dorso: ReactNode; boton: string; enlace: string; botonClase: string; extra?: ReactNode; cuenta?: boolean; saltar?: { texto: string; destino: string } }) {
   return (
     <>
     <div className={`tr-tour ${clase}`}>
@@ -308,6 +317,9 @@ function Recorrido({ pasos, clase, dorso, boton, enlace, botonClase, extra, cuen
           <span className="tr-tour-cuenta-num">{pasos[0].redes}</span>
           <span className="tr-tour-cuenta-texto">{T.redes(pasos[0].redes || 0)}</span>
         </p>
+      )}
+      {saltar && (
+        <a className="tr-tour-saltar" href={saltar.destino}>{saltar.texto} ↓</a>
       )}
       <div className="tr-tour-barra" aria-label="Pasos">
         {pasos.map((paso, i) => (
@@ -505,7 +517,7 @@ export default function Trayecto() {
     const ondaDos = el.querySelector(".tr-onda-dos") as SVGCircleElement;
     const fondo = el.querySelector(".tr-fondo") as HTMLElement;
     const bideEl = el.querySelector(".tr-bide") as HTMLElement;
-    const plusaEl = el.querySelector(".tr-plusa") as HTMLElement;
+    const gasEl = el.querySelector(".tr-gas") as HTMLElement;
     const parada2El = el.querySelector("#parada-2") as HTMLElement;
     const hitosDom = gsap.utils.toArray<HTMLElement>(".tr-hito", el);
     const verde = getComputedStyle(el).getPropertyValue("--bide-fondo").trim();
@@ -761,7 +773,7 @@ export default function Trayecto() {
       yObra: 0,
       yParada2: 0,
       yBide: 0,
-      yPlusa: 0,
+      ySalidaBide: 0,
     };
     const marcas: HTMLElement[] = [];
     let cancelado = false;
@@ -879,7 +891,7 @@ export default function Trayecto() {
       // Interpolación cromática única y determinista (noche <-> verde Bide+).
       const tramo = Math.max(alto * 0.5, 1);
       const entradaVerde = Math.min(Math.max((scrollY + alto * 0.72 - estado.yBide) / tramo, 0), 1);
-      const salidaVerde = Math.min(Math.max((scrollY + alto * 0.65 - estado.yPlusa) / tramo, 0), 1);
+      const salidaVerde = Math.min(Math.max((scrollY + alto * 0.65 - estado.ySalidaBide) / tramo, 0), 1);
       const factorVerde = Math.round(Math.min(Math.max(entradaVerde * (1 - salidaVerde), 0), 1) * 200) / 200;
       if (factorVerde !== ultimoFactorVerde) {
         ultimoFactorVerde = factorVerde;
@@ -916,7 +928,7 @@ export default function Trayecto() {
       estado.finPin = Math.max(estado.yLinea - alto, 0);
       estado.yParada2 = parada2El.getBoundingClientRect().top + window.scrollY - arriba;
       estado.yBide = bideEl.getBoundingClientRect().top + window.scrollY - arriba;
-      estado.yPlusa = plusaEl.getBoundingClientRect().top + window.scrollY - arriba;
+      estado.ySalidaBide = gasEl.getBoundingClientRect().top + window.scrollY - arriba;
       estado.ys = anclas.map((ancla) => {
         const caja = ancla.getBoundingClientRect();
         return caja.top + window.scrollY - arriba + caja.height / 2;
@@ -1487,7 +1499,7 @@ export default function Trayecto() {
           if (escritorio) {
             const palabras = SplitText.create(".tr-giro-frase", { type: "words", aria: "none" });
             const giroTl = gsap.timeline({
-              scrollTrigger: { trigger: giro, start: "top top", end: "+=65%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
+              scrollTrigger: { trigger: giro, start: "top top", end: "+=28%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
             });
             giroTl.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.04, duration: 1.0, ease: "none" }, 0);
             giroTl.fromTo(palabras.words, { opacity: 0.5, y: 14 }, { opacity: 1, y: 0, stagger: 0.075, duration: 0.42, ease: "power2.out" }, 0.04);
@@ -1523,28 +1535,6 @@ export default function Trayecto() {
                 scrollTrigger: { trigger: pantallaZalbi, start: "top 88%", once: true },
               });
             }
-          }
-
-          if (escritorio) {
-            gsap.utils.toArray<HTMLElement>(".tr-carril i", el).forEach((linea, k) => {
-              gsap.fromTo(linea, { scaleX: 0 }, {
-                scaleX: 1,
-                ease: "none",
-                scrollTrigger: { trigger: ".tr-paralelo", start: "top " + (92 - k * 4) + "%", end: "top 45%", scrub: true },
-              });
-            });
-          } else {
-            gsap.fromTo(
-              gsap.utils.toArray<HTMLElement>(".tr-carril i", el),
-              { scaleX: 0 },
-              {
-                scaleX: 1,
-                duration: 0.85,
-                stagger: 0.18,
-                ease: "power3.out",
-                scrollTrigger: { trigger: ".tr-paralelo", start: "top 86%", once: true },
-              }
-            );
           }
         }, () => {
         gsap.utils.toArray<HTMLElement>(".tr-tour", el).forEach((tour) => {
@@ -1721,7 +1711,7 @@ export default function Trayecto() {
           // En escritorio: recorrido 3D cinematográfico por scroll (cortina vertical + brillo + inclinación + giro 180° final).
           const marcasPasos: number[] = [0];
           const recorridoTour = gsap.timeline({
-            scrollTrigger: { trigger: tour, start: "top top", end: `+=${pasos.length * 60}%`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: tour, start: "top top", end: `+=${pasos.length * 24}%`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
           });
           recorridoTour.to({}, { duration: 0.5 });
 
@@ -1984,9 +1974,9 @@ export default function Trayecto() {
     };
   }, []);
 
-  let numeroServicios = 7;
+  let numeroServicios = 8;
   if (APARICIONES.length > 0) {
-    numeroServicios = 8;
+    numeroServicios = 9;
   }
   let clasePistaCrecimiento = "";
   if (proyectoCrecimiento === 1) {
@@ -2159,6 +2149,14 @@ export default function Trayecto() {
               <a className="tr-portada-enlaces-movil" href="#contacto">{T.cabecera.contacto}</a>
             </p>
             <PruebasPortada />
+            {APARICIONES.length > 0 && (
+              <p className="tr-salio-en">
+                <span>{T.medios.salioEn}</span>
+                {Array.from(new Set(APARICIONES.map((item) => item.medio))).slice(0, 3).map((medio) => (
+                  <a key={medio} href="#medios">{medio}</a>
+                ))}
+              </p>
+            )}
             </div>
           </div>
           </div>
@@ -2391,19 +2389,6 @@ export default function Trayecto() {
               ))}
             </ul>
           </div>
-          <div className="tr-paralelo" aria-hidden="true">
-            <div className="tr-carril">
-              <span>{T.p4.carrilHorion}</span>
-              <i />
-            </div>
-            <div className="tr-carril tr-carril-propio">
-              <span>{T.p4.carrilPropio}</span>
-              <i />
-            </div>
-          </div>
-          <div className="tr-paralelo-nota">
-            <p className="tr-texto tr-aparece">{T.p4.paralelo}</p>
-          </div>
           <div className="tr-acto-corte">
             <p className="tr-remate">{T.p4.remate}</p>
             <div className="tr-acto-banda tr-aparece">
@@ -2435,6 +2420,7 @@ export default function Trayecto() {
             enlace="https://www.bideplus.eus/"
             botonClase="tr-boton-claro"
             cuenta
+            saltar={{ texto: T.p5.saltar, destino: "#gasolinera" }}
             extra={<MetricasVivas app="bide-plus" fijas={METRICAS_BIDE} />}
           />
           <div className="tr-caso-enlace tr-aparece">
@@ -2442,9 +2428,56 @@ export default function Trayecto() {
           </div>
         </section>
 
-        <section className="tr-capitulo tr-plusa" id="parada-6" data-numero={T.parada(5)} data-nombre={T.nombresParada[4]} data-menu="#parada-5">
+        <section className="tr-capitulo tr-gas" id="gasolinera" data-numero={T.parada(5)} data-nombre={T.nombresParada[4]} data-menu="#parada-5">
           <div className="tr-cap-cab">
-            <p className="tr-parada" data-ancla="si">{T.parada(5)}</p>
+            <p className="tr-parada" data-ancla="si">
+              {T.parada(5)}
+              <span className="tr-marca-producto">Gasolinera<span className="tr-mas">+</span></span>
+            </p>
+            <h2 className="tr-titulo">Gasolinera+</h2>
+            <p className="tr-texto tr-aparece">{T.p6.texto}</p>
+          </div>
+          <div className="tr-gas-escena">
+            <div className="tr-gas-moviles tr-aparece">
+              {["/img/trayecto/gasolinera-01.webp", "/img/trayecto/gasolinera-02.webp"].map((img) => (
+                <figure key={img} className="tr-movil">
+                  <img src={img} alt="Gasolinera+" width={540} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+            <div className="tr-gas-texto">
+              <MetricasVivas app="gasolinera-plus" fijas={METRICAS_GAS} />
+              <a className="tr-gas-play tr-aparece" href="https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus&referrer=utm_source%3Dyeraygarrido%26utm_medium%3Dhome" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.6 2.3c-.3.3-.6.9-.6 1.6v16.2c0 .7.3 1.3.6 1.6l.1.1 9.1-9.1v-.2L3.7 2.2l-.1.1z" fill="#3FB68B" />
+                  <path d="M15.8 15.7l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0z" fill="#FFD166" />
+                  <path d="M15.9 15.6L12.8 12.5 3.6 21.7c.3.4.9.4 1.6 0l10.7-6.1z" fill="#E2577C" />
+                  <path d="M15.9 9.4L5.2 3.3c-.7-.4-1.3-.4-1.6 0l9.2 9.2 3.1-3.1z" fill="#FF7A1A" />
+                </svg>
+                <span>
+                  <small>{C.gasolinera.playInsigniaSub}</small>
+                  <strong>{C.gasolinera.playInsigniaTienda}</strong>
+                </span>
+              </a>
+              {APARICIONES.some((item) => item.producto === "gasolinera-plus") && (
+                <p className="tr-salio-en tr-aparece">
+                  <span>{T.medios.salioEn}</span>
+                  {Array.from(new Set(APARICIONES.filter((item) => item.producto === "gasolinera-plus").map((item) => item.medio))).map((medio) => (
+                    <a key={medio} href="#medios">{medio}</a>
+                  ))}
+                </p>
+              )}
+              <div className="tr-acciones tr-aparece">
+                <a className="tr-boton tr-boton-claro" href={rutaCaso("gasolinera-plus")} onClick={(evento) => irConTelon(evento, COLORES_CASO["gasolinera-plus"])}>{C.comun.verCaso}</a>
+                <a className="tr-boton tr-boton-borde" href="https://gasolineraplus.app/">{T.p6.boton}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="tr-capitulo tr-plusa" id="parada-6" data-numero={T.parada(6)} data-nombre={T.nombresParada[5]} data-menu="#parada-5">
+          <div className="tr-cap-cab">
+            <p className="tr-parada" data-ancla="si">{T.parada(6)}</p>
             <h2 className="tr-titulo">Plusa</h2>
             <p className="tr-texto tr-aparece">{T.p7.texto}</p>
             <p className="tr-ahora tr-aparece">
@@ -2484,18 +2517,22 @@ export default function Trayecto() {
               </div>
             </div>
           </div>
-          <ul className="tr-familia">
+          <ul className="tr-familia-lista">
             {FAMILIA.map((app) => {
               const caso = app.caso;
+              const contenido = (
+                <>
+                  <i style={{ backgroundColor: app.color }} aria-hidden="true" />
+                  {app.nombre}
+                  {caso && <span aria-hidden="true">↗</span>}
+                </>
+              );
               return (
-                <li key={app.nombre} className="tr-app tr-aparece" style={{ borderTopColor: app.color }}>
-                  <figure className="tr-movil">
-                    <img src={app.img} alt={app.nombre} width={540} loading="lazy" decoding="async" />
-                  </figure>
-                  <h3 className="tr-app-nombre">{app.nombre}</h3>
-                  <p className="tr-app-texto">{app.texto}</p>
-                  {caso && (
-                    <a className="tr-boton tr-boton-borde" href={rutaCaso(caso)} onClick={(evento) => irConTelon(evento, COLORES_CASO[caso])}>{C.comun.verCaso}</a>
+                <li key={app.nombre} className="tr-aparece">
+                  {caso ? (
+                    <a href={rutaCaso(caso)} onClick={(evento) => irConTelon(evento, COLORES_CASO[caso])}>{contenido}</a>
+                  ) : (
+                    <span>{contenido}</span>
                   )}
                 </li>
               );
@@ -2503,14 +2540,14 @@ export default function Trayecto() {
           </ul>
         </section>
 
-        <section className="tr-capitulo tr-investigacion" id="parada-7" data-numero={T.parada(6)} data-nombre={T.nombresParada[5]} data-menu="#parada-7">
+        <section className="tr-capitulo tr-investigacion" id="parada-7" data-numero={T.parada(7)} data-nombre={T.nombresParada[6]} data-menu="#parada-7">
           <div className="tr-cap-cab">
-            <p className="tr-parada" data-ancla="si">{T.parada(6)}</p>
+            <p className="tr-parada" data-ancla="si">{T.parada(7)}</p>
             <h2 className="tr-titulo">{T.p8.titulo}</h2>
             <p className="tr-texto tr-aparece">{T.p8.texto}</p>
           </div>
           <ul className="tr-papeles">
-            {PAPELES.slice(-4).map((papel) => (
+            {PAPELES_DESTACADOS.map((papel) => (
               <li key={papel.doi} className="tr-papel">
                 <a className="tr-papel-portada" href={papel.enlace} aria-label={T.p8.leer(papel.texto)}>
                   <img src={papel.img} alt="" width={760} height={984} loading="lazy" decoding="async" />
@@ -2541,14 +2578,14 @@ export default function Trayecto() {
         </section>
 
         {APARICIONES.length > 0 && (
-          <section className="tr-capitulo tr-medios" id="medios" data-numero={T.parada(7)} data-nombre={T.medios.nombre} data-menu="#parada-7">
+          <section className="tr-capitulo tr-medios" id="medios" data-numero={T.parada(8)} data-nombre={T.medios.nombre} data-menu="#parada-7">
             <div className="tr-cap-cab">
-              <p className="tr-parada" data-ancla="si">{T.parada(7)}</p>
+              <p className="tr-parada" data-ancla="si">{T.parada(8)}</p>
               <h2 className="tr-titulo">{T.medios.titulo}</h2>
               <p className="tr-texto tr-aparece">{T.medios.texto}</p>
             </div>
             <ul className="tr-medios-lista">
-              {APARICIONES.map((item) => (
+              {APARICIONES.slice(0, 1).map((item) => (
                 <li key={item.id} className="tr-medio-tarjeta tr-aparece">
                   {item.imagen && (
                     <div className="tr-medio-foto">
@@ -2559,10 +2596,11 @@ export default function Trayecto() {
                     <p className="tr-medio-meta">
                       <span className="tr-medio-tipo">{ETIQUETAS_TIPO[IDIOMA][item.tipo]}</span>
                       <span>{item.medio}</span>
-                      <span>{item.fecha}</span>
+                      <span>{formatearFecha(item.fecha, IDIOMA)}</span>
                     </p>
                     <h3 className="tr-medio-titulo">{item.titulo[IDIOMA]}</h3>
-                    <p className="tr-medio-resumen">{item.resumen[IDIOMA]}</p>
+                    {item.resumen[IDIOMA] && <p className="tr-medio-resumen">{item.resumen[IDIOMA]}</p>}
+                    {item.credito && <p className="tr-medio-credito">{item.credito}</p>}
                     {item.enlace && (
                       <a className="tr-boton tr-boton-borde tr-medio-enlace" href={item.enlace} target="_blank" rel="noopener noreferrer">
                         {T.medios.ver} ↗
@@ -2572,10 +2610,34 @@ export default function Trayecto() {
                 </li>
               ))}
             </ul>
+            {APARICIONES.length > 1 && (
+              <ul className="tr-medios-resto">
+                {APARICIONES.slice(1).map((item) => {
+                  const contenido = (
+                    <>
+                      <span className="tr-medio-tipo">{ETIQUETAS_TIPO[IDIOMA][item.tipo]}</span>
+                      <span className="tr-medio-resto-medio">{item.medio}</span>
+                      <strong className="tr-medio-resto-titulo">{item.titulo[IDIOMA]}</strong>
+                      <span className="tr-medio-resto-fecha">{formatearFecha(item.fecha, IDIOMA)}</span>
+                      {item.enlace && <span className="tr-medio-resto-flecha" aria-hidden="true">↗</span>}
+                    </>
+                  );
+                  return (
+                    <li key={item.id} className="tr-aparece">
+                      {item.enlace ? (
+                        <a href={item.enlace} target="_blank" rel="noopener noreferrer">{contenido}</a>
+                      ) : (
+                        <div>{contenido}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
         )}
 
-        <section className="tr-capitulo tr-servicios" id="parada-8" data-numero={T.parada(numeroServicios)} data-nombre={T.nombresParada[6]} data-menu="#parada-8">
+        <section className="tr-capitulo tr-servicios" id="parada-8" data-numero={T.parada(numeroServicios)} data-nombre={T.nombresParada[7]} data-menu="#parada-8">
           <div className="tr-cap-cab">
             <p className="tr-parada" data-ancla="si">{T.parada(numeroServicios)}</p>
             <h2 className="tr-titulo">{T.p9.titulo}</h2>
@@ -2660,6 +2722,7 @@ export default function Trayecto() {
       </main>
       <PieLegal />
       <Medicion />
+      <Anuncio />
       <button type="button" className="tr-subir" aria-label={T.cabecera.subir} title={T.cabecera.subir}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

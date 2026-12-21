@@ -1,6 +1,24 @@
 import type { Idioma } from "./textos";
+import datos from "../data/medios.json";
+
+// Para añadir una aparición NO hace falta tocar este archivo: ejecuta `npm run medio`
+// (o añade un objeto a src/data/medios.json). Guía: CONTENT_GUIDE.md → "Medios".
 
 export type TipoAparicion = "tv" | "prensa" | "podcast" | "charla";
+
+type Texto = string | Partial<Record<Idioma, string>>;
+
+type Registro = {
+  tipo: TipoAparicion;
+  medio: string;
+  fecha: string; // AAAA-MM-DD
+  titulo: Texto;
+  resumen?: Texto;
+  enlace?: string;
+  imagen?: string;
+  credito?: string;
+  producto?: string; // "gasolinera-plus", "bide-plus"…: sale también en el capítulo de esa app
+};
 
 export type Aparicion = {
   id: string;
@@ -11,6 +29,8 @@ export type Aparicion = {
   resumen: Record<Idioma, string>;
   enlace?: string;
   imagen?: string;
+  credito?: string;
+  producto?: string;
 };
 
 export const ETIQUETAS_TIPO: Record<Idioma, Record<TipoAparicion, string>> = {
@@ -19,26 +39,38 @@ export const ETIQUETAS_TIPO: Record<Idioma, Record<TipoAparicion, string>> = {
   en: { tv: "Television", prensa: "Press", podcast: "Podcast", charla: "Talk" },
 };
 
-// Cuando salga la entrevista de TV por Bide+ (u otras apariciones), añade aquí el objeto y el bloque se activa solo.
-export const APARICIONES: Aparicion[] = [
-  /*
-  {
-    id: "tv-bideplus-2026",
-    tipo: "tv",
-    medio: "ETB / Cadena",
-    fecha: "Diciembre de 2026",
-    titulo: {
-      es: "Entrevista en televisión sobre Bide+ y el transporte público en Euskadi",
-      eu: "Telebistako elkarrizketa Bide+ eta Euskadiko garraio publikoari buruz",
-      en: "TV interview about Bide+ and public transport in the Basque Country",
-    },
-    resumen: {
-      es: "Cómo nació Bide+ desde una queja en casa hasta reunir 16 redes de transporte en tiempo real.",
-      eu: "Etxeko kexa batetik 16 garraio-sare denbora errealean biltzerainoko bidea.",
-      en: "How Bide+ grew from a complaint at home into 16 live transit networks.",
-    },
-    enlace: "https://...",
-    imagen: "/img/trayecto/entrevista-bideplus.webp",
-  },
-  */
-];
+const IDIOMAS: Idioma[] = ["es", "eu", "en"];
+
+// Si falta un idioma se usa el castellano; si el texto es una cadena, vale para los tres.
+function enTresIdiomas(texto: Texto | undefined): Record<Idioma, string> {
+  const salida = {} as Record<Idioma, string>;
+  const base = typeof texto === "string" ? texto : texto?.es || Object.values(texto || {})[0] || "";
+  IDIOMAS.forEach((idioma) => {
+    salida[idioma] = typeof texto === "string" ? texto : texto?.[idioma] || base;
+  });
+  return salida;
+}
+
+export function formatearFecha(fecha: string, idioma: Idioma): string {
+  const dia = new Date(`${fecha}T12:00:00`);
+  if (Number.isNaN(dia.getTime())) {
+    return fecha;
+  }
+  return new Intl.DateTimeFormat(idioma, { day: "numeric", month: "long", year: "numeric" }).format(dia);
+}
+
+// Lo más reciente primero. El primero se enseña grande; el resto, en lista.
+export const APARICIONES: Aparicion[] = (datos as Registro[])
+  .map((registro, i) => ({
+    id: `${registro.fecha}-${registro.medio}-${i}`,
+    tipo: registro.tipo,
+    medio: registro.medio,
+    fecha: registro.fecha,
+    titulo: enTresIdiomas(registro.titulo),
+    resumen: enTresIdiomas(registro.resumen),
+    enlace: registro.enlace,
+    imagen: registro.imagen,
+    credito: registro.credito,
+    producto: registro.producto,
+  }))
+  .sort((a, b) => b.fecha.localeCompare(a.fecha));

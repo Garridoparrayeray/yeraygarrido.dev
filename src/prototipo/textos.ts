@@ -20,7 +20,7 @@ const es = {
     recientes: "Publicaciones recientes",
   },
   parada: (n: number) => `Parada ${n}`,
-  nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Plusa", "Investigación", "Servicios"],
+  nombresParada: ["Los inicios", "Crecimiento", "Horión", "Bide+", "Gasolinera+", "Plusa", "Investigación", "Servicios"],
   portada: {
     antetitulo: "Ingeniero de software · Creador de Plusa",
     subtitulo: "Webs, apps y software a medida.",
@@ -131,6 +131,7 @@ const es = {
       { etiqueta: "05 · Y mucho más", titulo: "Esto es solo el principio.", texto: "16 redes, tiempo real donde el operador lo ofrece, planificador de rutas propio en el móvil, horarios sin conexión, cuatro idiomas y ningún rastreador. Ábrela y descubre el resto, gratis.", dato: "" },
     ],
     boton: "Abrir Bide+",
+    saltar: "Saltar el recorrido",
     metricas: [
       { valor: "8.092", texto: "paradas" },
       { valor: "571", texto: "líneas" },
@@ -189,7 +190,7 @@ const es = {
     gastroTexto: "Próximamente. La presentaré en DEMA Enpresari Bizkaia.",
     conocer: "Conocer Plusa",
     ahoraEtiqueta: "Construyendo ahora",
-    ahoraTexto: "Gasolinera+ rumbo a Google Play · Gastro+ y Gastro+ Business para DEMA Enpresari Bizkaia.",
+    ahoraTexto: "Gastro+ y Gastro+ Business para DEMA Enpresari Bizkaia.",
   },
   p8: {
     titulo: "Investigación",
@@ -201,7 +202,7 @@ const es = {
       { fecha: "22 de noviembre de 2026", texto: "Planificación de rutas en el móvil del pasajero, con quince redes unidas." },
     ],
     leer: (texto: string) => `Leer: ${texto}`,
-    pie: "Estos cuatro salen de Bide+; los siguientes no tienen por qué.",
+    pie: "Los cuatro salen de Bide+; los siguientes no tienen por qué.",
     todas: "Ver todas las investigaciones",
     publicaciones: (n: number) => `${n} publicaciones`,
     archivo: "El archivo completo, con cada artículo listo para citar.",
@@ -221,6 +222,7 @@ const es = {
     titulo: "Televisión, prensa y charlas",
     texto: "Entrevistas y apariciones sobre Bide+, Plusa y el camino construyendo productos propios.",
     ver: "Ver aparición",
+    salioEn: "Salió en",
   },
   contacto: {
     nombre: "Contacto",
@@ -270,7 +272,7 @@ const eu: Textos = {
     recientes: "Azken argitalpenak",
   },
   parada: (n: number) => `${n}. geltokia`,
-  nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Plusa", "Ikerketa", "Zerbitzuak"],
+  nombresParada: ["Hasierak", "Hazkundea", "Horión", "Bide+", "Gasolinera+", "Plusa", "Ikerketa", "Zerbitzuak"],
   portada: {
     antetitulo: "Software ingeniaria · Plusaren sortzailea",
     subtitulo: "Webak, appak eta neurrira egindako softwarea.",
@@ -381,6 +383,7 @@ const eu: Textos = {
       { etiqueta: "05 · Eta askoz gehiago", titulo: "Hasiera besterik ez da.", texto: "16 sare, denbora erreala operadoreak ematen duenean, ibilbide-planifikatzailea mugikorrean bertan, konexiorik gabeko ordutegiak, lau hizkuntza eta jarraitzailerik ez. Ireki eta ezagutu gainerakoa, doan.", dato: "" },
     ],
     boton: "Bide+ ireki",
+    saltar: "Ibilbidea saltatu",
     metricas: [
       { valor: "8.092", texto: "geltoki" },
       { valor: "571", texto: "linea" },
@@ -434,7 +437,7 @@ const eu: Textos = {
     gastroTexto: "Laster. DEMA Enpresari Bizkaian aurkeztuko dut.",
     conocer: "Plusa ezagutu",
     ahoraEtiqueta: "Orain eraikitzen",
-    ahoraTexto: "Gasolinera+ Google Playrako bidean · Gastro+ eta Gastro+ Business DEMA Enpresari Bizkaiarako.",
+    ahoraTexto: "Gastro+ eta Gastro+ Business DEMA Enpresari Bizkaiarako.",
   },
   p8: {
     titulo: "Ikerketa",
@@ -446,7 +449,7 @@ const eu: Textos = {
       { fecha: "2026ko azaroaren 22a", texto: "Ibilbideen plangintza bidaiariaren mugikorrean, hamabost sare elkartuta." },
     ],
     leer: (texto: string) => `Irakurri: ${texto}`,
-    pie: "Lau hauek Bide+etik datoz; hurrengoek ez dute zertan.",
+    pie: "Lauak Bide+etik datoz; hurrengoek ez dute zertan.",
     todas: "Ikerketa guztiak ikusi",
     publicaciones: (n: number) => `${n} argitalpen`,
     archivo: "Artxibo osoa, artikulu bakoitza aipatzeko prest.",
@@ -466,6 +469,7 @@ const eu: Textos = {
     titulo: "Telebista, prentsa eta hitzaldiak",
     texto: "Bide+, Plusa eta produktu propioak sortzeko bideari buruzko elkarrizketak eta agerraldiak.",
     ver: "Agerraldia ikusi",
+    salioEn: "Hemen agertu da:",
   },
   contacto: {
     nombre: "Kontaktua",
@@ -513,7 +517,7 @@ const en: Textos = {
     recientes: "Recent publications",
   },
   parada: (n: number) => `Stop ${n}`,
-  nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Plusa", "Research", "Services"],
+  nombresParada: ["Where it began", "Growth", "Horión", "Bide+", "Gasolinera+", "Plusa", "Research", "Services"],
   portada: {
     antetitulo: "Software Engineer · Creator of Plusa",
     subtitulo: "Websites, apps & custom software.",
@@ -624,6 +628,7 @@ const en: Textos = {
       { etiqueta: "05 · And much more", titulo: "This is just the beginning.", texto: "16 networks, real time where the operator offers it, an on-device journey planner, offline timetables, four languages and no trackers. Open it and see the rest, for free.", dato: "" },
     ],
     boton: "Open Bide+",
+    saltar: "Skip the tour",
     metricas: [
       { valor: "8,092", texto: "stops" },
       { valor: "571", texto: "lines" },
@@ -682,7 +687,7 @@ const en: Textos = {
     gastroTexto: "Coming soon. I will present it at DEMA Enpresari Bizkaia.",
     conocer: "Discover Plusa",
     ahoraEtiqueta: "Building now",
-    ahoraTexto: "Gasolinera+ heading to Google Play · Gastro+ and Gastro+ Business for DEMA Enpresari Bizkaia.",
+    ahoraTexto: "Gastro+ and Gastro+ Business for DEMA Enpresari Bizkaia.",
   },
   p8: {
     titulo: "Research",
@@ -694,7 +699,7 @@ const en: Textos = {
       { fecha: "22 November 2026", texto: "Journey planning on the passenger's phone, with fifteen networks combined." },
     ],
     leer: (texto: string) => `Read: ${texto}`,
-    pie: "These four come from Bide+; the next ones don't have to.",
+    pie: "All four come from Bide+; the next ones don't have to.",
     todas: "See all research",
     publicaciones: (n: number) => `${n} publications`,
     archivo: "The full archive, with every paper ready to cite.",
@@ -714,6 +719,7 @@ const en: Textos = {
     titulo: "TV, press and talks",
     texto: "Interviews and appearances about Bide+, Plusa and building independent software products.",
     ver: "View appearance",
+    salioEn: "As seen in",
   },
   contacto: {
     nombre: "Contact",

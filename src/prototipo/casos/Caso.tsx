@@ -12,7 +12,7 @@ import { C, COLORES_CASO, ORDEN_CASOS, rutaCaso, rutaInicio, type ClaveCaso } fr
 const ANCLAS: Record<ClaveCaso, string> = {
   plusa: "#parada-6",
   bideplus: "#parada-5",
-  "gasolinera-plus": "#parada-6",
+  "gasolinera-plus": "#gasolinera",
   ygarchive: "#parada-1",
   galdutakoak: "#parada-3",
 };
@@ -351,7 +351,7 @@ function CasoGas() {
             <h2 className="cs-h2">{C.gasolinera.playTitulo}</h2>
             <p className="tr-texto">{C.gasolinera.playTexto}</p>
           </div>
-          <div className="cs-play-insignia" aria-label={`${C.gasolinera.playInsigniaSub} ${C.gasolinera.playInsigniaTienda}`}>
+          <a className="cs-play-insignia" href="https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus&referrer=utm_source%3Dyeraygarrido%26utm_medium%3Dcaso" target="_blank" rel="noopener noreferrer" aria-label={`${C.gasolinera.playInsigniaSub} ${C.gasolinera.playInsigniaTienda}`}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3.6 2.3c-.3.3-.6.9-.6 1.6v16.2c0 .7.3 1.3.6 1.6l.1.1 9.1-9.1v-.2L3.7 2.2l-.1.1z" fill="#3FB68B" />
               <path d="M15.8 15.7l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0z" fill="#FFD166" />
@@ -362,7 +362,7 @@ function CasoGas() {
               <small>{C.gasolinera.playInsigniaSub}</small>
               <strong>{C.gasolinera.playInsigniaTienda}</strong>
             </span>
-          </div>
+          </a>
         </div>
       </section>
       <section className="cs-seccion">
