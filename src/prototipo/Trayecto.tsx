@@ -1487,7 +1487,7 @@ export default function Trayecto() {
           if (escritorio) {
             const palabras = SplitText.create(".tr-giro-frase", { type: "words", aria: "none" });
             const giroTl = gsap.timeline({
-              scrollTrigger: { trigger: giro, start: "top top", end: "+=65%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
+              scrollTrigger: { trigger: giro, start: "top top", end: "+=40%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
             });
             giroTl.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.04, duration: 1.0, ease: "none" }, 0);
             giroTl.fromTo(palabras.words, { opacity: 0.5, y: 14 }, { opacity: 1, y: 0, stagger: 0.075, duration: 0.42, ease: "power2.out" }, 0.04);
@@ -1523,28 +1523,6 @@ export default function Trayecto() {
                 scrollTrigger: { trigger: pantallaZalbi, start: "top 88%", once: true },
               });
             }
-          }
-
-          if (escritorio) {
-            gsap.utils.toArray<HTMLElement>(".tr-carril i", el).forEach((linea, k) => {
-              gsap.fromTo(linea, { scaleX: 0 }, {
-                scaleX: 1,
-                ease: "none",
-                scrollTrigger: { trigger: ".tr-paralelo", start: "top " + (92 - k * 4) + "%", end: "top 45%", scrub: true },
-              });
-            });
-          } else {
-            gsap.fromTo(
-              gsap.utils.toArray<HTMLElement>(".tr-carril i", el),
-              { scaleX: 0 },
-              {
-                scaleX: 1,
-                duration: 0.85,
-                stagger: 0.18,
-                ease: "power3.out",
-                scrollTrigger: { trigger: ".tr-paralelo", start: "top 86%", once: true },
-              }
-            );
           }
         }, () => {
         gsap.utils.toArray<HTMLElement>(".tr-tour", el).forEach((tour) => {
@@ -1721,7 +1699,7 @@ export default function Trayecto() {
           // En escritorio: recorrido 3D cinematográfico por scroll (cortina vertical + brillo + inclinación + giro 180° final).
           const marcasPasos: number[] = [0];
           const recorridoTour = gsap.timeline({
-            scrollTrigger: { trigger: tour, start: "top top", end: `+=${pasos.length * 60}%`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: tour, start: "top top", end: `+=${pasos.length * 24}%`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
           });
           recorridoTour.to({}, { duration: 0.5 });
 
@@ -2391,19 +2369,6 @@ export default function Trayecto() {
               ))}
             </ul>
           </div>
-          <div className="tr-paralelo" aria-hidden="true">
-            <div className="tr-carril">
-              <span>{T.p4.carrilHorion}</span>
-              <i />
-            </div>
-            <div className="tr-carril tr-carril-propio">
-              <span>{T.p4.carrilPropio}</span>
-              <i />
-            </div>
-          </div>
-          <div className="tr-paralelo-nota">
-            <p className="tr-texto tr-aparece">{T.p4.paralelo}</p>
-          </div>
           <div className="tr-acto-corte">
             <p className="tr-remate">{T.p4.remate}</p>
             <div className="tr-acto-banda tr-aparece">
@@ -2510,7 +2475,7 @@ export default function Trayecto() {
             <p className="tr-texto tr-aparece">{T.p8.texto}</p>
           </div>
           <ul className="tr-papeles">
-            {PAPELES.slice(-4).map((papel) => (
+            {PAPELES.slice(-2).map((papel) => (
               <li key={papel.doi} className="tr-papel">
                 <a className="tr-papel-portada" href={papel.enlace} aria-label={T.p8.leer(papel.texto)}>
                   <img src={papel.img} alt="" width={760} height={984} loading="lazy" decoding="async" />

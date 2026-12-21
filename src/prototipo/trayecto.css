@@ -1148,7 +1148,7 @@ img[data-ampliar="si"] {
 }
 
 .tr-cap-cab {
-  padding: 24vh var(--derecha) 8vh var(--margen);
+  padding: 15vh var(--derecha) 5vh var(--margen);
 }
 
 .tr-cap-corta {
@@ -2871,7 +2871,7 @@ img[data-ampliar="si"] {
 .tr-papeles {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 300px));
   gap: 28px;
   margin: 0;
   padding: 2vh var(--derecha) 6vh var(--margen);
@@ -3050,7 +3050,7 @@ img[data-ampliar="si"] {
   align-items: center;
   column-gap: 40px;
   row-gap: 10px;
-  padding: 4vh 0;
+  padding: 2.6vh 0;
   text-decoration: none;
   border-top: 1px solid var(--tenue);
 }
