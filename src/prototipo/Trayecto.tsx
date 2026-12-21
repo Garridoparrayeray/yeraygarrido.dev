@@ -102,6 +102,9 @@ const enlaceOpcion = (opcion: OpcionMenu, alElegir?: () => void) => {
   );
 };
 
+// Los más vistos en Zenodo (95 y 61 visitas a 22/12/2026): informe técnico de predicción y evaluación emparejada.
+const PAPELES_DESTACADOS = PAPELES.filter((papel) => ["10.5281/zenodo.24041572", "10.5281/zenodo.24286027"].includes(papel.doi));
+
 const MENU = ["#parada-1", "#parada-5", "#parada-7", "#parada-8"].map((destino, i) => ({ destino, texto: T.menu[i] }));
 
 
@@ -2475,7 +2478,7 @@ export default function Trayecto() {
             <p className="tr-texto tr-aparece">{T.p8.texto}</p>
           </div>
           <ul className="tr-papeles">
-            {PAPELES.slice(-2).map((papel) => (
+            {PAPELES_DESTACADOS.map((papel) => (
               <li key={papel.doi} className="tr-papel">
                 <a className="tr-papel-portada" href={papel.enlace} aria-label={T.p8.leer(papel.texto)}>
                   <img src={papel.img} alt="" width={760} height={984} loading="lazy" decoding="async" />
