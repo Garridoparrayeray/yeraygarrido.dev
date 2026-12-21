@@ -1057,6 +1057,23 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
   color: var(--gris);
 }
 
+.tr-salio-en {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 14px 0 0;
+  font-size: 0.84rem;
+  color: var(--gris);
+}
+
+.tr-salio-en a {
+  font-weight: 750;
+  color: var(--hueso);
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+}
+
 .tr-ahora {
   display: inline-flex;
   flex-wrap: wrap;
@@ -3614,6 +3631,11 @@ img[data-ampliar="si"] {
     gap: 10px;
     margin: 12px 0 0;
     padding: 10px 0 0;
+  }
+
+  .tr-salio-en {
+    margin: 8px 0 0;
+    font-size: 0.72rem;
   }
 
   .tr-pruebas strong {

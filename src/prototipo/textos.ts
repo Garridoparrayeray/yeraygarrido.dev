@@ -221,6 +221,7 @@ const es = {
     titulo: "Televisión, prensa y charlas",
     texto: "Entrevistas y apariciones sobre Bide+, Plusa y el camino construyendo productos propios.",
     ver: "Ver aparición",
+    salioEn: "Salió en",
   },
   contacto: {
     nombre: "Contacto",
@@ -466,6 +467,7 @@ const eu: Textos = {
     titulo: "Telebista, prentsa eta hitzaldiak",
     texto: "Bide+, Plusa eta produktu propioak sortzeko bideari buruzko elkarrizketak eta agerraldiak.",
     ver: "Agerraldia ikusi",
+    salioEn: "Hemen agertu da:",
   },
   contacto: {
     nombre: "Kontaktua",
@@ -714,6 +716,7 @@ const en: Textos = {
     titulo: "TV, press and talks",
     texto: "Interviews and appearances about Bide+, Plusa and building independent software products.",
     ver: "View appearance",
+    salioEn: "As seen in",
   },
   contacto: {
     nombre: "Contact",
