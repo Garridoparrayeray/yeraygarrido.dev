@@ -189,7 +189,7 @@ const es = {
     gastroTexto: "Próximamente. La presentaré en DEMA Enpresari Bizkaia.",
     conocer: "Conocer Plusa",
     ahoraEtiqueta: "Construyendo ahora",
-    ahoraTexto: "Gasolinera+ rumbo a Google Play · Gastro+ y Gastro+ Business para DEMA Enpresari Bizkaia.",
+    ahoraTexto: "Gastro+ y Gastro+ Business para DEMA Enpresari Bizkaia.",
   },
   p8: {
     titulo: "Investigación",
@@ -435,7 +435,7 @@ const eu: Textos = {
     gastroTexto: "Laster. DEMA Enpresari Bizkaian aurkeztuko dut.",
     conocer: "Plusa ezagutu",
     ahoraEtiqueta: "Orain eraikitzen",
-    ahoraTexto: "Gasolinera+ Google Playrako bidean · Gastro+ eta Gastro+ Business DEMA Enpresari Bizkaiarako.",
+    ahoraTexto: "Gastro+ eta Gastro+ Business DEMA Enpresari Bizkaiarako.",
   },
   p8: {
     titulo: "Ikerketa",
@@ -684,7 +684,7 @@ const en: Textos = {
     gastroTexto: "Coming soon. I will present it at DEMA Enpresari Bizkaia.",
     conocer: "Discover Plusa",
     ahoraEtiqueta: "Building now",
-    ahoraTexto: "Gasolinera+ heading to Google Play · Gastro+ and Gastro+ Business for DEMA Enpresari Bizkaia.",
+    ahoraTexto: "Gastro+ and Gastro+ Business for DEMA Enpresari Bizkaia.",
   },
   p8: {
     titulo: "Research",
