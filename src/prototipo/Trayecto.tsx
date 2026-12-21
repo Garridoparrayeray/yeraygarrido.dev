@@ -88,6 +88,10 @@ const SUBMENUS: Record<string, OpcionMenu[]> = {
     { destino: "#parada-7", texto: T.submenu.recientes },
     { destino: "/papers/", texto: T.p8.todas },
   ],
+  "#medios": [
+    { destino: "#medios", texto: T.submenu.ultimo },
+    { destino: rutaMedios(), texto: C.comun.todosMedios, telon: "#0A0A0C" },
+  ],
 };
 
 const enlaceOpcion = (opcion: OpcionMenu, alElegir?: () => void) => {
@@ -111,7 +115,14 @@ const enlaceOpcion = (opcion: OpcionMenu, alElegir?: () => void) => {
 // Los más vistos en Zenodo (95 y 61 visitas a 22/12/2026): informe técnico de predicción y evaluación emparejada.
 const PAPELES_DESTACADOS = PAPELES.filter((papel) => ["10.5281/zenodo.24041572", "10.5281/zenodo.24286027"].includes(papel.doi));
 
-const MENU = ["#parada-1", "#parada-5", "#parada-7", "#parada-8"].map((destino, i) => ({ destino, texto: T.menu[i] }));
+// "Medios" solo está en el menú si hay apariciones, entre Investigación y Servicios
+const MENU = [
+  { destino: "#parada-1", texto: T.menu[0] },
+  { destino: "#parada-5", texto: T.menu[1] },
+  { destino: "#parada-7", texto: T.menu[2] },
+  ...(APARICIONES.length > 0 ? [{ destino: "#medios", texto: T.medios.menu }] : []),
+  { destino: "#parada-8", texto: T.menu[3] },
+];
 
 
 const recordarIdioma = (codigo: Idioma) => {
@@ -2578,7 +2589,7 @@ export default function Trayecto() {
         </section>
 
         {APARICIONES.length > 0 && (
-          <section className="tr-capitulo tr-medios" id="medios" data-numero={T.parada(8)} data-nombre={T.medios.nombre} data-menu="#parada-7">
+          <section className="tr-capitulo tr-medios" id="medios" data-numero={T.parada(8)} data-nombre={T.medios.nombre} data-menu="#medios">
             <div className="tr-cap-cab">
               <p className="tr-parada" data-ancla="si">{T.parada(8)}</p>
               <h2 className="tr-titulo">{T.medios.titulo}</h2>
