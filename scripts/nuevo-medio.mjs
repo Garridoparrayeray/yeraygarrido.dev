@@ -54,6 +54,7 @@ try {
   const resumenEs = await preguntar("Resumen en castellano (1-2 frases, Enter para omitir): ");
   const resumenEu = resumenEs ? await preguntar("  Resumen en euskera (Enter = igual): ") : "";
   const resumenEn = resumenEs ? await preguntar("  Resumen en inglés (Enter = igual): ") : "";
+  const producto = await preguntar("¿Habla de un producto? gasolinera-plus, bide-plus… (Enter para omitir): ");
   const enlace = await preguntar("Enlace al artículo o vídeo (Enter para omitir): ");
   const foto = await preguntar("Ruta de la foto en tu ordenador (Enter para omitir): ");
   const credito = foto ? await preguntar("Crédito de la foto (p. ej. Foto: Nombre / Medio, Enter para omitir): ") : "";
@@ -62,6 +63,7 @@ try {
   entrada.titulo = { es: tituloEs, eu: tituloEu || tituloEs, en: tituloEn || tituloEs };
   if (resumenEs) entrada.resumen = { es: resumenEs, eu: resumenEu || resumenEs, en: resumenEn || resumenEs };
   if (enlace) entrada.enlace = enlace;
+  if (producto) entrada.producto = producto;
 
   if (foto) {
     const origen = foto.replace(/^["']|["']$/g, "");

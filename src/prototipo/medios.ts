@@ -17,6 +17,7 @@ type Registro = {
   enlace?: string;
   imagen?: string;
   credito?: string;
+  producto?: string; // "gasolinera-plus", "bide-plus"…: sale también en el capítulo de esa app
 };
 
 export type Aparicion = {
@@ -29,6 +30,7 @@ export type Aparicion = {
   enlace?: string;
   imagen?: string;
   credito?: string;
+  producto?: string;
 };
 
 export const ETIQUETAS_TIPO: Record<Idioma, Record<TipoAparicion, string>> = {
@@ -69,5 +71,6 @@ export const APARICIONES: Aparicion[] = (datos as Registro[])
     enlace: registro.enlace,
     imagen: registro.imagen,
     credito: registro.credito,
+    producto: registro.producto,
   }))
   .sort((a, b) => b.fecha.localeCompare(a.fecha));

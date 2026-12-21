@@ -3044,7 +3044,7 @@ img[data-ampliar="si"] {
   grid-template-columns: minmax(0, 400px) minmax(0, 460px);
   align-items: center;
   gap: 7vw;
-  padding: 2vh var(--derecha) 18vh var(--margen);
+  padding: 2vh var(--derecha) 3vh var(--margen);
 }
 
 .tr-plusa-logo-boton {
@@ -4100,7 +4100,7 @@ img[data-ampliar="si"] {
   .tr-plusa-escena {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 2vh var(--derecha) 10vh var(--margen);
+    padding: 2vh var(--derecha) 3vh var(--margen);
   }
 
   .tr-plusa-logo {
@@ -4435,7 +4435,7 @@ img[data-ampliar="si"] {
   flex-wrap: wrap;
   gap: 10px 12px;
   margin: 0;
-  padding: 4vh var(--derecha) 2vh var(--margen);
+  padding: 2vh var(--derecha) 12vh var(--margen);
   list-style: none;
 }
 

@@ -2455,6 +2455,14 @@ export default function Trayecto() {
                   <strong>{C.gasolinera.playInsigniaTienda}</strong>
                 </span>
               </a>
+              {APARICIONES.some((item) => item.producto === "gasolinera-plus") && (
+                <p className="tr-salio-en tr-aparece">
+                  <span>{T.medios.salioEn}</span>
+                  {Array.from(new Set(APARICIONES.filter((item) => item.producto === "gasolinera-plus").map((item) => item.medio))).map((medio) => (
+                    <a key={medio} href="#medios">{medio}</a>
+                  ))}
+                </p>
+              )}
               <div className="tr-acciones tr-aparece">
                 <a className="tr-boton tr-boton-claro" href={rutaCaso("gasolinera-plus")} onClick={(evento) => irConTelon(evento, COLORES_CASO["gasolinera-plus"])}>{C.comun.verCaso}</a>
                 <a className="tr-boton tr-boton-borde" href="https://gasolineraplus.app/">{T.p6.boton}</a>
