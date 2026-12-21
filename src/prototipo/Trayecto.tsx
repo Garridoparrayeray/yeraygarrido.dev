@@ -248,7 +248,7 @@ function FormularioContacto() {
   );
 }
 
-function Recorrido({ pasos, clase, dorso, boton, enlace, botonClase, extra, cuenta }: { pasos: Paso[]; clase: string; dorso: ReactNode; boton: string; enlace: string; botonClase: string; extra?: ReactNode; cuenta?: boolean }) {
+function Recorrido({ pasos, clase, dorso, boton, enlace, botonClase, extra, cuenta, saltar }: { pasos: Paso[]; clase: string; dorso: ReactNode; boton: string; enlace: string; botonClase: string; extra?: ReactNode; cuenta?: boolean; saltar?: { texto: string; destino: string } }) {
   return (
     <>
     <div className={`tr-tour ${clase}`}>
@@ -317,6 +317,9 @@ function Recorrido({ pasos, clase, dorso, boton, enlace, botonClase, extra, cuen
           <span className="tr-tour-cuenta-num">{pasos[0].redes}</span>
           <span className="tr-tour-cuenta-texto">{T.redes(pasos[0].redes || 0)}</span>
         </p>
+      )}
+      {saltar && (
+        <a className="tr-tour-saltar" href={saltar.destino}>{saltar.texto} ↓</a>
       )}
       <div className="tr-tour-barra" aria-label="Pasos">
         {pasos.map((paso, i) => (
@@ -2417,6 +2420,7 @@ export default function Trayecto() {
             enlace="https://www.bideplus.eus/"
             botonClase="tr-boton-claro"
             cuenta
+            saltar={{ texto: T.p5.saltar, destino: "#gasolinera" }}
             extra={<MetricasVivas app="bide-plus" fijas={METRICAS_BIDE} />}
           />
           <div className="tr-caso-enlace tr-aparece">

@@ -4643,3 +4643,28 @@ img[data-ampliar="si"] {
     font-size: 0.82rem;
   }
 }
+
+
+/* Atajo para saltar el recorrido fijo de Bide+ (solo escritorio) */
+.tr-tour-saltar {
+  position: absolute;
+  right: var(--derecha);
+  bottom: 62px;
+  z-index: 8;
+  padding: 6px 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: rgba(245, 243, 238, 0.82);
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
+}
+
+.tr-tour-saltar:hover {
+  color: var(--hueso);
+}
+
+@media (max-width: 1023px) {
+  .tr-tour-saltar {
+    display: none;
+  }
+}

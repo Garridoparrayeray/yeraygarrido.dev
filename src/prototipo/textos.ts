@@ -131,6 +131,7 @@ const es = {
       { etiqueta: "05 · Y mucho más", titulo: "Esto es solo el principio.", texto: "16 redes, tiempo real donde el operador lo ofrece, planificador de rutas propio en el móvil, horarios sin conexión, cuatro idiomas y ningún rastreador. Ábrela y descubre el resto, gratis.", dato: "" },
     ],
     boton: "Abrir Bide+",
+    saltar: "Saltar el recorrido",
     metricas: [
       { valor: "8.092", texto: "paradas" },
       { valor: "571", texto: "líneas" },
@@ -382,6 +383,7 @@ const eu: Textos = {
       { etiqueta: "05 · Eta askoz gehiago", titulo: "Hasiera besterik ez da.", texto: "16 sare, denbora erreala operadoreak ematen duenean, ibilbide-planifikatzailea mugikorrean bertan, konexiorik gabeko ordutegiak, lau hizkuntza eta jarraitzailerik ez. Ireki eta ezagutu gainerakoa, doan.", dato: "" },
     ],
     boton: "Bide+ ireki",
+    saltar: "Ibilbidea saltatu",
     metricas: [
       { valor: "8.092", texto: "geltoki" },
       { valor: "571", texto: "linea" },
@@ -626,6 +628,7 @@ const en: Textos = {
       { etiqueta: "05 · And much more", titulo: "This is just the beginning.", texto: "16 networks, real time where the operator offers it, an on-device journey planner, offline timetables, four languages and no trackers. Open it and see the rest, for free.", dato: "" },
     ],
     boton: "Open Bide+",
+    saltar: "Skip the tour",
     metricas: [
       { valor: "8,092", texto: "stops" },
       { valor: "571", texto: "lines" },
