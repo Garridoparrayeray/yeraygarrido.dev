@@ -2644,6 +2644,10 @@ export default function Trayecto() {
                 <a href={servicio.destino}>
                   <span className="tr-servicio-que">{servicio.que}</span>
                   <span className="tr-servicio-como">{servicio.como}</span>
+                  <span className="tr-servicio-fotos">
+                    <img className="tr-servicio-img" src={servicio.img} alt="" loading="lazy" decoding="async" />
+                    {servicio.img2 && <img className="tr-servicio-img tr-servicio-img2" src={servicio.img2} alt="" loading="lazy" decoding="async" />}
+                  </span>
                 </a>
               </li>
             ))}

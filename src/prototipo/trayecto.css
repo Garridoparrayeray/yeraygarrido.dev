@@ -3123,7 +3123,7 @@ img[data-ampliar="si"] {
 
 .tr-servicio a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
+  grid-template-columns: minmax(0, 1fr) 150px;
   grid-template-rows: auto auto;
   align-items: center;
   column-gap: 40px;
@@ -3172,9 +3172,9 @@ img[data-ampliar="si"] {
 
 .tr-servicio-img2 {
   position: absolute;
-  right: -18px;
-  bottom: -22px;
-  width: 68%;
+  right: -10px;
+  bottom: -10px;
+  width: 62%;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 243, 238, 0.14);
   transition-delay: 0.08s;
 }
@@ -4464,10 +4464,6 @@ img[data-ampliar="si"] {
 
 .tr-familia-lista a span {
   color: var(--gris);
-}
-
-.tr-servicio a {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 
