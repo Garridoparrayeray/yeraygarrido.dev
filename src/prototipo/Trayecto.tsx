@@ -2149,10 +2149,10 @@ export default function Trayecto() {
               <a className="tr-portada-enlaces-movil" href="#contacto">{T.cabecera.contacto}</a>
             </p>
             <PruebasPortada />
-            {APARICIONES.length > 0 && (
+            {APARICIONES.some((item) => item.tipo !== "redes") && (
               <p className="tr-salio-en">
                 <span>{T.medios.salioEn}</span>
-                {Array.from(new Set(APARICIONES.map((item) => item.medio))).slice(0, 3).map((medio) => (
+                {Array.from(new Set(APARICIONES.filter((item) => item.tipo !== "redes").map((item) => item.medio))).slice(0, 3).map((medio) => (
                   <a key={medio} href="#medios">{medio}</a>
                 ))}
               </p>
