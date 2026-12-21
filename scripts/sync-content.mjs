@@ -549,6 +549,7 @@ ${cardsHtml}
 const PAGINAS_WEB = [
   { ruta: "", prioridad: "1.0", frecuencia: "weekly" },
   { ruta: "proyectos/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "medios/", prioridad: "0.7", frecuencia: "weekly" },
   { ruta: "plusa/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "bideplus/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "gasolinera-plus/", prioridad: "0.8", frecuencia: "monthly" },

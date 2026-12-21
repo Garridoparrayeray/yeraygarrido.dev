@@ -13,7 +13,7 @@ import { APARICIONES, ETIQUETAS_TIPO, formatearFecha } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
 import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
-import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaProyectos, type ClaveCaso } from "./casos/casos";
+import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaMedios, rutaProyectos, type ClaveCaso } from "./casos/casos";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, CustomEase);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -2611,28 +2611,9 @@ export default function Trayecto() {
               ))}
             </ul>
             {APARICIONES.length > 1 && (
-              <ul className="tr-medios-resto">
-                {APARICIONES.slice(1).map((item) => {
-                  const contenido = (
-                    <>
-                      <span className="tr-medio-tipo">{ETIQUETAS_TIPO[IDIOMA][item.tipo]}</span>
-                      <span className="tr-medio-resto-medio">{item.medio}</span>
-                      <strong className="tr-medio-resto-titulo">{item.titulo[IDIOMA]}</strong>
-                      <span className="tr-medio-resto-fecha">{formatearFecha(item.fecha, IDIOMA)}</span>
-                      {item.enlace && <span className="tr-medio-resto-flecha" aria-hidden="true">↗</span>}
-                    </>
-                  );
-                  return (
-                    <li key={item.id} className="tr-aparece">
-                      {item.enlace ? (
-                        <a href={item.enlace} target="_blank" rel="noopener noreferrer">{contenido}</a>
-                      ) : (
-                        <div>{contenido}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="tr-medios-todos tr-aparece">
+                <a className="tr-boton tr-boton-borde" href={rutaMedios()} onClick={(evento) => irConTelon(evento, "#0A0A0C")}>{C.comun.todosMedios} ({APARICIONES.length})</a>
+              </div>
             )}
           </section>
         )}

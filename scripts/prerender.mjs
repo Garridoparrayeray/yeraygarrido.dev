@@ -16,6 +16,7 @@ const PAGINAS = [
   { clave: "ygarchive", ruta: "ygarchive/", plantilla: "caso.html", contenedor: "caso", imagen: "ygarchive" },
   { clave: "galdutakoak", ruta: "galdutakoak/", plantilla: "caso.html", contenedor: "caso", imagen: "galdutakoak" },
   { clave: "proyectos", ruta: "proyectos/", plantilla: "caso.html", contenedor: "caso", imagen: "proyectos" },
+  { clave: "medios", ruta: "medios/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
   { clave: "legal", ruta: "legal/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
 ];
 
@@ -46,7 +47,7 @@ const enJson = (datos) => JSON.stringify(datos).replace(/</g, "\\u003c");
 const grafoPagina = (idioma, pagina, datos) => {
   const propia = direccion(idioma, pagina.ruta);
   let tipo = "WebPage";
-  if (pagina.clave === "proyectos") {
+  if (pagina.clave === "proyectos" || pagina.clave === "medios") {
     tipo = "CollectionPage";
   }
   const web = {
