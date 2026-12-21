@@ -115,12 +115,13 @@ const enlaceOpcion = (opcion: OpcionMenu, alElegir?: () => void) => {
 // Los más vistos en Zenodo (95 y 61 visitas a 22/12/2026): informe técnico de predicción y evaluación emparejada.
 const PAPELES_DESTACADOS = PAPELES.filter((papel) => ["10.5281/zenodo.24041572", "10.5281/zenodo.24286027"].includes(papel.doi));
 
-// "Medios" solo está en el menú si hay apariciones, entre Investigación y Servicios
+// "Medios" entra en el menú cuando hay al menos dos apariciones que no sean redes sociales (si no, queda flojo)
+const MEDIOS_EN_MENU = APARICIONES.filter((item) => item.tipo !== "redes").length >= 2;
 const MENU = [
   { destino: "#parada-1", texto: T.menu[0] },
   { destino: "#parada-5", texto: T.menu[1] },
   { destino: "#parada-7", texto: T.menu[2] },
-  ...(APARICIONES.length > 0 ? [{ destino: "#medios", texto: T.medios.menu }] : []),
+  ...(MEDIOS_EN_MENU ? [{ destino: "#medios", texto: T.medios.menu }] : []),
   { destino: "#parada-8", texto: T.menu[3] },
 ];
 
