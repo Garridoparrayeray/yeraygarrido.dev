@@ -13,7 +13,7 @@ import { APARICIONES, ETIQUETAS_TIPO, formatearFecha } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
 import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
-import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaProyectos, type ClaveCaso } from "./casos/casos";
+import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaMedios, rutaProyectos, type ClaveCaso } from "./casos/casos";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, CustomEase);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -2149,10 +2149,10 @@ export default function Trayecto() {
               <a className="tr-portada-enlaces-movil" href="#contacto">{T.cabecera.contacto}</a>
             </p>
             <PruebasPortada />
-            {APARICIONES.length > 0 && (
+            {APARICIONES.some((item) => item.tipo !== "redes") && (
               <p className="tr-salio-en">
                 <span>{T.medios.salioEn}</span>
-                {Array.from(new Set(APARICIONES.map((item) => item.medio))).slice(0, 3).map((medio) => (
+                {Array.from(new Set(APARICIONES.filter((item) => item.tipo !== "redes").map((item) => item.medio))).slice(0, 3).map((medio) => (
                   <a key={medio} href="#medios">{medio}</a>
                 ))}
               </p>
@@ -2611,28 +2611,9 @@ export default function Trayecto() {
               ))}
             </ul>
             {APARICIONES.length > 1 && (
-              <ul className="tr-medios-resto">
-                {APARICIONES.slice(1).map((item) => {
-                  const contenido = (
-                    <>
-                      <span className="tr-medio-tipo">{ETIQUETAS_TIPO[IDIOMA][item.tipo]}</span>
-                      <span className="tr-medio-resto-medio">{item.medio}</span>
-                      <strong className="tr-medio-resto-titulo">{item.titulo[IDIOMA]}</strong>
-                      <span className="tr-medio-resto-fecha">{formatearFecha(item.fecha, IDIOMA)}</span>
-                      {item.enlace && <span className="tr-medio-resto-flecha" aria-hidden="true">↗</span>}
-                    </>
-                  );
-                  return (
-                    <li key={item.id} className="tr-aparece">
-                      {item.enlace ? (
-                        <a href={item.enlace} target="_blank" rel="noopener noreferrer">{contenido}</a>
-                      ) : (
-                        <div>{contenido}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="tr-medios-todos tr-aparece">
+                <a className="tr-boton tr-boton-borde" href={rutaMedios()} onClick={(evento) => irConTelon(evento, "#0A0A0C")}>{C.comun.todosMedios} ({APARICIONES.length})</a>
+              </div>
             )}
           </section>
         )}

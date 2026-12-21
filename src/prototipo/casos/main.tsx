@@ -2,9 +2,10 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import Caso from "./Caso";
 import Proyectos from "./Proyectos";
+import Medios from "./Medios";
 import Legal from "./Legal";
 import { IDIOMA } from "../textos";
-import { C, claveDeRuta, esRutaLegal, esRutaProyectos } from "./casos";
+import { C, claveDeRuta, esRutaLegal, esRutaMedios, esRutaProyectos } from "./casos";
 import "../trayecto.css";
 import "./caso.css";
 
@@ -18,6 +19,11 @@ if (esRutaProyectos(ruta)) {
   titulo = C.proyectos.titulo;
   resumen = C.proyectos.descripcion;
   pagina = <Proyectos />;
+}
+if (esRutaMedios(ruta)) {
+  titulo = C.medios.titulo;
+  resumen = C.medios.descripcion;
+  pagina = <Medios />;
 }
 if (esRutaLegal(ruta)) {
   titulo = C.legal.titulo;

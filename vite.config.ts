@@ -46,7 +46,7 @@ function staticSubdirIndexPlugin(): Plugin {
 }
 
 function casosTrayectoPlugin(): Plugin {
-  const rutaCaso = /^\/(?:(?:eu|en)\/)?(?:plusa|bideplus|gasolinera-plus|galdutakoak|ygarchive|proyectos|legal)\/?$/;
+  const rutaCaso = /^\/(?:(?:eu|en)\/)?(?:plusa|bideplus|gasolinera-plus|galdutakoak|ygarchive|proyectos|medios|legal)\/?$/;
   const rutaInicio = /^\/(?:eu|en)\/?$/;
   return {
     name: 'casos-trayecto',

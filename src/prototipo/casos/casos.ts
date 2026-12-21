@@ -44,6 +44,15 @@ export const rutaProyectos = (idioma: Idioma = IDIOMA) => {
 
 export const esRutaProyectos = (ruta: string) => ruta.split("/").includes("proyectos");
 
+export const rutaMedios = (idioma: Idioma = IDIOMA) => {
+  if (idioma === "es") {
+    return "/medios/";
+  }
+  return `/${idioma}/medios/`;
+};
+
+export const esRutaMedios = (ruta: string) => ruta.split("/").includes("medios");
+
 export const claveDeRuta = (ruta: string): ClaveCaso => ORDEN_CASOS.find((clave) => ruta.split("/").includes(clave)) || "bideplus";
 
 type Ficha = { etiqueta: string; titulo: string; texto: string; dato: string };
@@ -66,6 +75,13 @@ const es = {
     visitar: "Visitar",
     codigo: "Ver el código",
   },
+  medios: {
+    titulo: "Medios",
+    entrada: "Prensa, televisión, podcasts, charlas y redes sociales donde ha salido mi trabajo.",
+    descripcion: "Apariciones de Yeray Garrido en prensa, televisión y redes sociales: Sud Ouest, CIFP Zornotza y más.",
+    todos: "Todos",
+    filtro: "Filtrar por tipo",
+  },
   comun: {
     volver: "Atrás",
     verCaso: "Ver el caso completo",
@@ -73,6 +89,7 @@ const es = {
     escribir: "Escribirme",
     funciones: "Qué hace",
     todosProyectos: "Ver todos los proyectos",
+    todosMedios: "Ver todos los medios",
   },
   plusa: {
     titulo: "Plusa",
@@ -235,6 +252,13 @@ const eu: TextosCasos = {
     visitar: "Bisitatu",
     codigo: "Kodea ikusi",
   },
+  medios: {
+    titulo: "Hedabideak",
+    entrada: "Nire lana agertu den prentsa, telebista, podcast, hitzaldi eta sare sozialak.",
+    descripcion: "Yeray Garridoren agerraldiak prentsan, telebistan eta sare sozialetan: Sud Ouest, CIFP Zornotza eta gehiago.",
+    todos: "Guztiak",
+    filtro: "Motaren arabera iragazi",
+  },
   comun: {
     volver: "Atzera",
     verCaso: "Kasu osoa ikusi",
@@ -242,6 +266,7 @@ const eu: TextosCasos = {
     escribir: "Idatzi niri",
     funciones: "Zer egiten duen",
     todosProyectos: "Proiektu guztiak ikusi",
+    todosMedios: "Hedabide guztiak ikusi",
   },
   plusa: {
     titulo: "Plusa",
@@ -402,6 +427,13 @@ const en: TextosCasos = {
     visitar: "Visit",
     codigo: "See the code",
   },
+  medios: {
+    titulo: "Media",
+    entrada: "Press, television, podcasts, talks and social media where my work has appeared.",
+    descripcion: "Yeray Garrido's appearances in press, TV and social media: Sud Ouest, CIFP Zornotza and more.",
+    todos: "All",
+    filtro: "Filter by type",
+  },
   comun: {
     volver: "Back",
     verCaso: "See the full case study",
@@ -409,6 +441,7 @@ const en: TextosCasos = {
     escribir: "Write to me",
     funciones: "What it does",
     todosProyectos: "See all projects",
+    todosMedios: "See all media",
   },
   plusa: {
     titulo: "Plusa",

@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const JSON_RUTA = path.join(RAIZ, "src", "data", "medios.json");
 const FOTOS = path.join(RAIZ, "public", "img", "medios");
-const TIPOS = { 1: "tv", 2: "prensa", 3: "podcast", 4: "charla" };
+const TIPOS = { 1: "tv", 2: "prensa", 3: "podcast", 4: "charla", 5: "redes" };
 
 const rl = readline.createInterface({ input: process.stdin });
 const lineas = rl[Symbol.asyncIterator]();
@@ -39,9 +39,9 @@ try {
   const lista = JSON.parse(fs.readFileSync(JSON_RUTA, "utf8"));
   console.log("\nNueva aparición en medios (Ctrl+C para cancelar)\n");
 
-  console.log("Tipo:  1) Televisión   2) Prensa   3) Podcast   4) Charla");
+  console.log("Tipo:  1) Televisión   2) Prensa   3) Podcast   4) Charla   5) Redes sociales");
   let tipo;
-  while (!tipo) tipo = TIPOS[await preguntar("Elige 1-4: ")];
+  while (!tipo) tipo = TIPOS[await preguntar("Elige 1-5: ")];
 
   const medio = await preguntar("Medio (p. ej. Hamaika Bilbao, Sud Ouest): ", { obligatorio: true });
 
@@ -56,6 +56,7 @@ try {
   const resumenEn = resumenEs ? await preguntar("  Resumen en inglés (Enter = igual): ") : "";
   const producto = await preguntar("¿Habla de un producto? gasolinera-plus, bide-plus… (Enter para omitir): ");
   const enlace = await preguntar("Enlace al artículo o vídeo (Enter para omitir): ");
+  const destacado = (await preguntar("¿Destacarla como la principal aunque haya algo más reciente? (s/N): ")).toLowerCase() === "s";
   const foto = await preguntar("Ruta de la foto en tu ordenador (Enter para omitir): ");
   const credito = foto ? await preguntar("Crédito de la foto (p. ej. Foto: Nombre / Medio, Enter para omitir): ") : "";
 
@@ -64,6 +65,7 @@ try {
   if (resumenEs) entrada.resumen = { es: resumenEs, eu: resumenEu || resumenEs, en: resumenEn || resumenEs };
   if (enlace) entrada.enlace = enlace;
   if (producto) entrada.producto = producto;
+  if (destacado) entrada.destacado = true;
 
   if (foto) {
     const origen = foto.replace(/^["']|["']$/g, "");

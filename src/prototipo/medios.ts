@@ -4,7 +4,7 @@ import datos from "../data/medios.json";
 // Para añadir una aparición NO hace falta tocar este archivo: ejecuta `npm run medio`
 // (o añade un objeto a src/data/medios.json). Guía: CONTENT_GUIDE.md → "Medios".
 
-export type TipoAparicion = "tv" | "prensa" | "podcast" | "charla";
+export type TipoAparicion = "tv" | "prensa" | "podcast" | "charla" | "redes";
 
 type Texto = string | Partial<Record<Idioma, string>>;
 
@@ -18,6 +18,7 @@ type Registro = {
   imagen?: string;
   credito?: string;
   producto?: string; // "gasolinera-plus", "bide-plus"…: sale también en el capítulo de esa app
+  destacado?: boolean; // sale grande aunque haya algo más reciente
 };
 
 export type Aparicion = {
@@ -31,12 +32,13 @@ export type Aparicion = {
   imagen?: string;
   credito?: string;
   producto?: string;
+  destacado?: boolean;
 };
 
 export const ETIQUETAS_TIPO: Record<Idioma, Record<TipoAparicion, string>> = {
-  es: { tv: "Televisión", prensa: "Prensa", podcast: "Podcast", charla: "Charla" },
-  eu: { tv: "Telebista", prensa: "Prentsa", podcast: "Podcast", charla: "Hitzaldia" },
-  en: { tv: "Television", prensa: "Press", podcast: "Podcast", charla: "Talk" },
+  es: { tv: "Televisión", prensa: "Prensa", podcast: "Podcast", charla: "Charla", redes: "Redes sociales" },
+  eu: { tv: "Telebista", prensa: "Prentsa", podcast: "Podcast", charla: "Hitzaldia", redes: "Sare sozialak" },
+  en: { tv: "Television", prensa: "Press", podcast: "Podcast", charla: "Talk", redes: "Social media" },
 };
 
 const IDIOMAS: Idioma[] = ["es", "eu", "en"];
@@ -59,7 +61,7 @@ export function formatearFecha(fecha: string, idioma: Idioma): string {
   return new Intl.DateTimeFormat(idioma, { day: "numeric", month: "long", year: "numeric" }).format(dia);
 }
 
-// Lo más reciente primero. El primero se enseña grande; el resto, en lista.
+// Lo marcado como destacado primero y después lo más reciente. El primero se enseña grande; el resto, en lista.
 export const APARICIONES: Aparicion[] = (datos as Registro[])
   .map((registro, i) => ({
     id: `${registro.fecha}-${registro.medio}-${i}`,
@@ -72,5 +74,6 @@ export const APARICIONES: Aparicion[] = (datos as Registro[])
     imagen: registro.imagen,
     credito: registro.credito,
     producto: registro.producto,
+    destacado: registro.destacado,
   }))
-  .sort((a, b) => b.fecha.localeCompare(a.fecha));
+  .sort((a, b) => Number(Boolean(b.destacado)) - Number(Boolean(a.destacado)) || b.fecha.localeCompare(a.fecha));

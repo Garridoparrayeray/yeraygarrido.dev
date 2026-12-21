@@ -1189,3 +1189,42 @@
     max-width: 220px;
   }
 }
+
+
+/* Página de medios: filtro por tipo y crédito de la foto */
+.md-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 36px;
+}
+
+.md-filtros button {
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--hueso);
+  border: 1px solid rgba(245, 243, 238, 0.28);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.md-filtros button:hover {
+  border-color: var(--hueso);
+}
+
+.md-filtros button[aria-pressed="true"] {
+  color: #141210;
+  background-color: var(--hueso);
+  border-color: var(--hueso);
+}
+
+.md-credito {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--gris);
+  opacity: 0.8;
+}

@@ -16,6 +16,40 @@
     "enlace": "https://www.sudouest.fr/pyrenees-atlantiques/hendaye/prix-des-carburants-en-france-ce-basque-propose-une-application-transfrontaliere-gratuite-et-sans-publicite-pour-trouver-les-stations-les-moins-cheres-31785310.php",
     "imagen": "/img/trayecto/sudouest-gasolinera.webp",
     "credito": "Foto: Pierre Mailharin / Sud Ouest",
-    "producto": "gasolinera-plus"
+    "producto": "gasolinera-plus",
+    "destacado": true
+  },
+  {
+    "tipo": "redes",
+    "medio": "CIFP Zornotza LHII",
+    "fecha": "2026-12-21",
+    "titulo": {
+      "es": "El CIFP Zornotza presenta el trabajo con el Ayuntamiento de Bermeo",
+      "eu": "CIFP Zornotzak Bermeoko Udalarekin egindako lana aurkezten du",
+      "en": "CIFP Zornotza presents the work with Bermeo Town Hall"
+    },
+    "resumen": {
+      "es": "El centro cuenta en Instagram que el alumnado de Desarrollo de Aplicaciones Web ha creado versiones nuevas de las aplicaciones del Ayuntamiento de Bermeo, con aplicaciones Java y páginas web nuevas, y que el viernes fue a presentarlas a Bermeo.",
+      "eu": "Zentroak Instagramen kontatzen du Web Aplikazioen Garapeneko ikasleek Bermeoko Udalak lehendik zituen aplikazioen bertsio berriak garatu dituztela, Java aplikazio eta web-orri berriak sortuz, eta ostiralean Bermeora joan zirela lana aurkeztera.",
+      "en": "The school says on Instagram that its Web Application Development students built new versions of Bermeo Town Hall's existing apps, with new Java applications and web pages, and presented them in Bermeo on Friday."
+    },
+    "enlace": "https://www.instagram.com/p/DhNpt_hnU0z/"
+  },
+  {
+    "tipo": "redes",
+    "medio": "CIFP Zornotza LHII",
+    "fecha": "2026-12-10",
+    "producto": "bide-plus",
+    "titulo": {
+      "es": "El CIFP Zornotza dedica un reel a Bide+",
+      "eu": "CIFP Zornotzak Bide+i buruzko reel bat argitaratu du",
+      "en": "CIFP Zornotza posts a reel about Bide+"
+    },
+    "resumen": {
+      "es": "Reel del centro en Instagram sobre Bide+, con las etiquetas #bideplus, #garraiopublikoa (transporte público) y #berrikuntza (innovación).",
+      "eu": "Zentroaren Instagrameko reela Bide+i buruz, #bideplus, #garraiopublikoa eta #berrikuntza etiketekin.",
+      "en": "The school's Instagram reel about Bide+, tagged #bideplus, #garraiopublikoa (public transport) and #berrikuntza (innovation)."
+    },
+    "enlace": "https://www.instagram.com/reel/DgzJJDhswbb/"
   }
 ]
