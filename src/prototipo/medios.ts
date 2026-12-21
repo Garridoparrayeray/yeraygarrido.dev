@@ -16,7 +16,7 @@ type Registro = {
   resumen?: Texto;
   enlace?: string;
   imagen?: string;
-  credito?: string;
+  credito?: Texto;
   producto?: string; // "gasolinera-plus", "bide-plus"…: sale también en el capítulo de esa app
   destacado?: boolean; // sale grande aunque haya algo más reciente
 };
@@ -30,7 +30,7 @@ export type Aparicion = {
   resumen: Record<Idioma, string>;
   enlace?: string;
   imagen?: string;
-  credito?: string;
+  credito?: Record<Idioma, string>;
   producto?: string;
   destacado?: boolean;
 };
@@ -72,7 +72,7 @@ export const APARICIONES: Aparicion[] = (datos as Registro[])
     resumen: enTresIdiomas(registro.resumen),
     enlace: registro.enlace,
     imagen: registro.imagen,
-    credito: registro.credito,
+    credito: registro.credito ? enTresIdiomas(registro.credito) : undefined,
     producto: registro.producto,
     destacado: registro.destacado,
   }))

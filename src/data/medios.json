@@ -33,7 +33,13 @@
       "eu": "Zentroak Instagramen kontatzen du Web Aplikazioen Garapeneko ikasleek Bermeoko Udalak lehendik zituen aplikazioen bertsio berriak garatu dituztela, Java aplikazio eta web-orri berriak sortuz, eta ostiralean Bermeora joan zirela lana aurkeztera.",
       "en": "The school says on Instagram that its Web Application Development students built new versions of Bermeo Town Hall's existing apps, with new Java applications and web pages, and presented them in Bermeo on Friday."
     },
-    "enlace": "https://www.instagram.com/p/DhNpt_hnU0z/"
+    "enlace": "https://www.instagram.com/p/DhNpt_hnU0z/",
+    "imagen": "/img/medios/2026-12-21-cifp-zornotza-bermeo.webp",
+    "credito": {
+      "es": "Foto: CIFP Zornotza LHII, vía Instagram",
+      "eu": "Argazkia: CIFP Zornotza LHII, Instagramen bidez",
+      "en": "Photo: CIFP Zornotza LHII, via Instagram"
+    }
   },
   {
     "tipo": "redes",
@@ -50,6 +56,12 @@
       "eu": "Zentroaren Instagrameko reela Bide+i buruz, #bideplus, #garraiopublikoa eta #berrikuntza etiketekin.",
       "en": "The school's Instagram reel about Bide+, tagged #bideplus, #garraiopublikoa (public transport) and #berrikuntza (innovation)."
     },
-    "enlace": "https://www.instagram.com/reel/DgzJJDhswbb/"
+    "enlace": "https://www.instagram.com/reel/DgzJJDhswbb/",
+    "imagen": "/img/medios/2026-12-10-cifp-zornotza-bideplus.webp",
+    "credito": {
+      "es": "Foto: CIFP Zornotza LHII, vía Instagram",
+      "eu": "Argazkia: CIFP Zornotza LHII, Instagramen bidez",
+      "en": "Photo: CIFP Zornotza LHII, via Instagram"
+    }
   }
 ]

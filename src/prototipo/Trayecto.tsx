@@ -2600,7 +2600,7 @@ export default function Trayecto() {
                     </p>
                     <h3 className="tr-medio-titulo">{item.titulo[IDIOMA]}</h3>
                     {item.resumen[IDIOMA] && <p className="tr-medio-resumen">{item.resumen[IDIOMA]}</p>}
-                    {item.credito && <p className="tr-medio-credito">{item.credito}</p>}
+                    {item.credito && <p className="tr-medio-credito">{item.credito[IDIOMA]}</p>}
                     {item.enlace && (
                       <a className="tr-boton tr-boton-borde tr-medio-enlace" href={item.enlace} target="_blank" rel="noopener noreferrer">
                         {T.medios.ver} ↗

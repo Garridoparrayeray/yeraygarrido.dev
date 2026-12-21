@@ -70,7 +70,7 @@ export default function Medios() {
                   </span>
                   <span className="pr-titulo">{item.titulo[IDIOMA]}</span>
                   {item.resumen[IDIOMA] && <span className="pr-texto">{item.resumen[IDIOMA]}</span>}
-                  {item.credito && <span className="md-credito">{item.credito}</span>}
+                  {item.credito && <span className="md-credito">{item.credito[IDIOMA]}</span>}
                 </a>
                 {item.enlace && (
                   <div className="pr-acciones">
