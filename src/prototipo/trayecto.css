@@ -1349,7 +1349,7 @@ img[data-ampliar="si"] {
 
 .tr-giro {
   position: relative;
-  height: 100svh;
+  height: 72svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1845,7 +1845,7 @@ img[data-ampliar="si"] {
 }
 
 .tr-crecimiento {
-  padding: 5vh var(--derecha) 8vh var(--margen);
+  padding: 3vh var(--derecha) 5vh var(--margen);
 }
 
 .tr-crecimiento-cabeza {
@@ -1854,7 +1854,7 @@ img[data-ampliar="si"] {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px 40px;
-  margin-bottom: 54px;
+  margin-bottom: 34px;
   border-bottom: 1px solid var(--tenue);
 }
 

@@ -30,13 +30,17 @@ const INICIOS = T.p1.inicios;
 
 type Paso = { img: string; img2?: string; etiqueta: string; titulo: string; texto: string; dato: string; largo?: boolean; redes?: number };
 
+// El paso de las 7 redes se resume en el de las 16: menos scroll sin perder la historia.
 const PASOS: Paso[] = [
   { img: "/img/trayecto/bizkaibus-primera.webp", redes: 1 },
-  { img: "/img/trayecto/bide-euskadi.webp", redes: 7 },
   { img: "/img/trayecto/bide-05.webp", redes: 16, largo: true },
   { img: "/img/trayecto/bide-01.webp", img2: "/img/trayecto/bide-03.webp" },
   { img: "" },
-].map((datos, i) => ({ ...datos, ...T.p5.pasos[i] }));
+].map((datos, i) => {
+  const original = [0, 2, 3, 4][i];
+  const textos = T.p5.pasos[original];
+  return { ...datos, ...textos, etiqueta: textos.etiqueta.replace(/^\d+/, String(i + 1).padStart(2, "0")) };
+});
 
 
 
@@ -1490,7 +1494,7 @@ export default function Trayecto() {
           if (escritorio) {
             const palabras = SplitText.create(".tr-giro-frase", { type: "words", aria: "none" });
             const giroTl = gsap.timeline({
-              scrollTrigger: { trigger: giro, start: "top top", end: "+=40%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
+              scrollTrigger: { trigger: giro, start: "top top", end: "+=28%", pin: true, scrub: 0.5, invalidateOnRefresh: true },
             });
             giroTl.fromTo(".tr-giro-foco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.04, duration: 1.0, ease: "none" }, 0);
             giroTl.fromTo(palabras.words, { opacity: 0.5, y: 14 }, { opacity: 1, y: 0, stagger: 0.075, duration: 0.42, ease: "power2.out" }, 0.04);
