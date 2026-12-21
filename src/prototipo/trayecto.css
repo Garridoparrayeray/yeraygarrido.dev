@@ -2307,6 +2307,10 @@ img[data-ampliar="si"] {
   padding: 0 var(--derecha) 14vh var(--margen);
 }
 
+.tr-medios-lista + .tr-medios-todos {
+  margin-top: -9vh;
+}
+
 .tr-folleto {
   position: relative;
   height: 185svh;
