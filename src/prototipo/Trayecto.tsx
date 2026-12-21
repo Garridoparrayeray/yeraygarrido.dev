@@ -8,7 +8,7 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { RUTA_IDEAS } from "./rutaIdeas";
 import { CIFRAS_BERMEO, METRICAS_BIDE, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "./historia";
-import { APARICIONES, ETIQUETAS_TIPO } from "./medios";
+import { APARICIONES, ETIQUETAS_TIPO, formatearFecha } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
 import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
@@ -2516,7 +2516,7 @@ export default function Trayecto() {
               <p className="tr-texto tr-aparece">{T.medios.texto}</p>
             </div>
             <ul className="tr-medios-lista">
-              {APARICIONES.map((item) => (
+              {APARICIONES.slice(0, 1).map((item) => (
                 <li key={item.id} className="tr-medio-tarjeta tr-aparece">
                   {item.imagen && (
                     <div className="tr-medio-foto">
@@ -2527,10 +2527,11 @@ export default function Trayecto() {
                     <p className="tr-medio-meta">
                       <span className="tr-medio-tipo">{ETIQUETAS_TIPO[IDIOMA][item.tipo]}</span>
                       <span>{item.medio}</span>
-                      <span>{item.fecha}</span>
+                      <span>{formatearFecha(item.fecha, IDIOMA)}</span>
                     </p>
                     <h3 className="tr-medio-titulo">{item.titulo[IDIOMA]}</h3>
-                    <p className="tr-medio-resumen">{item.resumen[IDIOMA]}</p>
+                    {item.resumen[IDIOMA] && <p className="tr-medio-resumen">{item.resumen[IDIOMA]}</p>}
+                    {item.credito && <p className="tr-medio-credito">{item.credito}</p>}
                     {item.enlace && (
                       <a className="tr-boton tr-boton-borde tr-medio-enlace" href={item.enlace} target="_blank" rel="noopener noreferrer">
                         {T.medios.ver} ↗
@@ -2540,6 +2541,30 @@ export default function Trayecto() {
                 </li>
               ))}
             </ul>
+            {APARICIONES.length > 1 && (
+              <ul className="tr-medios-resto">
+                {APARICIONES.slice(1).map((item) => {
+                  const contenido = (
+                    <>
+                      <span className="tr-medio-tipo">{ETIQUETAS_TIPO[IDIOMA][item.tipo]}</span>
+                      <span className="tr-medio-resto-medio">{item.medio}</span>
+                      <strong className="tr-medio-resto-titulo">{item.titulo[IDIOMA]}</strong>
+                      <span className="tr-medio-resto-fecha">{formatearFecha(item.fecha, IDIOMA)}</span>
+                      {item.enlace && <span className="tr-medio-resto-flecha" aria-hidden="true">↗</span>}
+                    </>
+                  );
+                  return (
+                    <li key={item.id} className="tr-aparece">
+                      {item.enlace ? (
+                        <a href={item.enlace} target="_blank" rel="noopener noreferrer">{contenido}</a>
+                      ) : (
+                        <div>{contenido}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
         )}
 
