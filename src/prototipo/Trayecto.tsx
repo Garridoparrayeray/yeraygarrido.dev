@@ -64,11 +64,11 @@ const ORDEN_DETRAS: Record<string, number[][]> = {
   elantxobe: [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]],
 };
 
-const FAMILIA: { caso?: ClaveCaso; nombre: string; color: string; texto: string; img: string }[] = [
-  { caso: "bideplus", nombre: "Bide+", color: "#3FB68B", texto: C.bideplus.entrada, img: "/img/trayecto/bide-01.webp" },
-  { caso: "gasolinera-plus", nombre: "Gasolinera+", color: "#FF7A1A", texto: C.gasolinera.entrada, img: "/img/trayecto/gasolinera-01.webp" },
-  { nombre: "Gastro+", color: "#E2577C", texto: T.p7.gastroTexto, img: "/img/trayecto/gastro-plus.webp" },
-  { nombre: "Gastro+ Business", color: "#FFFFFF", texto: T.p7.gastroTexto, img: "/img/trayecto/gastro-plus-business.webp" },
+const FAMILIA: { caso?: ClaveCaso; nombre: string; color: string }[] = [
+  { caso: "bideplus", nombre: "Bide+", color: "#3FB68B" },
+  { caso: "gasolinera-plus", nombre: "Gasolinera+", color: "#FF7A1A" },
+  { nombre: "Gastro+", color: "#E2577C" },
+  { nombre: "Gastro+ Business", color: "#FFFFFF" },
 ];
 
 type OpcionMenu = { destino: string; texto: string; telon?: string };
@@ -2464,18 +2464,22 @@ export default function Trayecto() {
               </div>
             </div>
           </div>
-          <ul className="tr-familia">
+          <ul className="tr-familia-lista">
             {FAMILIA.map((app) => {
               const caso = app.caso;
+              const contenido = (
+                <>
+                  <i style={{ backgroundColor: app.color }} aria-hidden="true" />
+                  {app.nombre}
+                  {caso && <span aria-hidden="true">↗</span>}
+                </>
+              );
               return (
-                <li key={app.nombre} className="tr-app tr-aparece" style={{ borderTopColor: app.color }}>
-                  <figure className="tr-movil">
-                    <img src={app.img} alt={app.nombre} width={540} loading="lazy" decoding="async" />
-                  </figure>
-                  <h3 className="tr-app-nombre">{app.nombre}</h3>
-                  <p className="tr-app-texto">{app.texto}</p>
-                  {caso && (
-                    <a className="tr-boton tr-boton-borde" href={rutaCaso(caso)} onClick={(evento) => irConTelon(evento, COLORES_CASO[caso])}>{C.comun.verCaso}</a>
+                <li key={app.nombre} className="tr-aparece">
+                  {caso ? (
+                    <a href={rutaCaso(caso)} onClick={(evento) => irConTelon(evento, COLORES_CASO[caso])}>{contenido}</a>
+                  ) : (
+                    <span>{contenido}</span>
                   )}
                 </li>
               );
@@ -2591,10 +2595,6 @@ export default function Trayecto() {
                 <a href={servicio.destino}>
                   <span className="tr-servicio-que">{servicio.que}</span>
                   <span className="tr-servicio-como">{servicio.como}</span>
-                  <span className="tr-servicio-fotos">
-                    <img className="tr-servicio-img" src={servicio.img} alt="" loading="lazy" decoding="async" />
-                    {servicio.img2 && <img className="tr-servicio-img tr-servicio-img2" src={servicio.img2} alt="" loading="lazy" decoding="async" />}
-                  </span>
                 </a>
               </li>
             ))}
