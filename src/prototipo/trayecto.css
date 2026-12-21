@@ -1068,10 +1068,17 @@ html.lenis.lenis-stopped:not(.lenis-autoToggle) {
 }
 
 .tr-salio-en a {
-  font-weight: 750;
+  padding: 4px 12px;
+  font-weight: 800;
   color: var(--hueso);
-  text-decoration: underline 1px;
-  text-underline-offset: 4px;
+  text-decoration: none;
+  border: 1px solid rgba(245, 243, 238, 0.4);
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.tr-salio-en a:hover {
+  color: #141210;
+  background-color: var(--hueso);
 }
 
 .tr-ahora {
@@ -4593,13 +4600,10 @@ img[data-ampliar="si"] {
   font-weight: 650;
 }
 
-.tr-anuncio-punto {
-  width: 9px;
-  height: 9px;
+.tr-anuncio-logo {
+  width: 26px;
+  height: 26px;
   flex: none;
-  border-radius: 50%;
-  background-color: #ff7a1a;
-  box-shadow: 0 0 0 4px rgba(255, 122, 26, 0.22);
 }
 
 .tr-anuncio a {
