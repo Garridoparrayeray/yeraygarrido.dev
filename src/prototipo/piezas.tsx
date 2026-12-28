@@ -512,10 +512,19 @@ export function MetricasVivas({ app, fijas }: { app: string; fijas: Metrica[] })
   );
 }
 
+// Enlace de pago de Stripe, el mismo en todas mis webs; la etiqueta dice de cuál viene
+const ENLACE_CAFE = "https://buy.stripe.com/28E3cv7ou1F04S0ekI9IQ00?client_reference_id=portfolio";
+const ENLACE_KOFI = "https://ko-fi.com/ygarrido";
+
 export function PieLegal() {
   return (
     <footer className="tr-pie-legal">
       <span>© 2026 Yeray Garrido</span>
+      <nav className="tr-apoyo" aria-label={C.apoyo.titulo}>
+        <span>{C.apoyo.titulo}</span>
+        <a href={ENLACE_CAFE} target="_blank" rel="noopener noreferrer">{C.apoyo.cafe}</a>
+        <a href={ENLACE_KOFI} target="_blank" rel="noopener noreferrer">{C.apoyo.kofi}</a>
+      </nav>
       <nav aria-label={C.legal.titulo}>
         {C.legal.secciones.map((seccion) => (
           <a key={seccion.id} href={`${rutaLegal()}#${seccion.id}`}>
