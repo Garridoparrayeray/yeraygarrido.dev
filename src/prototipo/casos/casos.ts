@@ -58,6 +58,7 @@ export const claveDeRuta = (ruta: string): ClaveCaso => ORDEN_CASOS.find((clave)
 type Ficha = { etiqueta: string; titulo: string; texto: string; dato: string };
 
 const es = {
+  apoyo: { titulo: "Apóyame", cafe: "Invítame a un café", kofi: "Prefiero Ko-fi" },
   legal: {
     titulo: "Información legal",
     descripcion: "Aviso legal, política de privacidad y cookies de yeraygarrido.dev.",
@@ -235,6 +236,7 @@ const es = {
 type TextosCasos = typeof es;
 
 const eu: TextosCasos = {
+  apoyo: { titulo: "Lagundu nazazu", cafe: "Gonbidatu nazazu kafe batera", kofi: "Nahiago dut Ko-fi" },
   legal: {
     titulo: "Lege-informazioa",
     descripcion: "yeraygarrido.dev webgunearen lege-oharra, pribatutasun-politika eta cookieak.",
@@ -410,6 +412,7 @@ const eu: TextosCasos = {
 };
 
 const en: TextosCasos = {
+  apoyo: { titulo: "Support me", cafe: "Buy me a coffee", kofi: "I prefer Ko-fi" },
   legal: {
     titulo: "Legal information",
     descripcion: "Legal notice, privacy policy and cookies of yeraygarrido.dev.",

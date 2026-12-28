@@ -2594,6 +2594,10 @@ img[data-ampliar="si"] {
   color: var(--hueso);
 }
 
+.tr-apoyo a {
+  color: var(--champan);
+}
+
 .tr-subir {
   position: fixed;
   right: 28px;
