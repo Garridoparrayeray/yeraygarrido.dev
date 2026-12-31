@@ -4,6 +4,7 @@ import Trayecto from "./Trayecto";
 import Caso from "./casos/Caso";
 import Proyectos from "./casos/Proyectos";
 import Medios from "./casos/Medios";
+import Etb from "./casos/Etb";
 import Legal from "./casos/Legal";
 import { C, type ClaveCaso } from "./casos/casos";
 import { T } from "./textos";
@@ -17,6 +18,9 @@ export const render = (pagina: string) => {
   }
   if (pagina === "medios") {
     arbol = <Medios />;
+  }
+  if (pagina === "etb") {
+    arbol = <Etb />;
   }
   if (pagina === "legal") {
     arbol = <Legal />;
@@ -38,6 +42,7 @@ export const cabecera = (pagina: string) => {
     ygarchive: { titulo: `${C.ygarchive.tituloPagina} · Yeray Garrido`, descripcion: C.ygarchive.descripcion, nombre: C.ygarchive.titulo },
     proyectos: { titulo: `${C.proyectos.titulo} · Yeray Garrido`, descripcion: C.proyectos.descripcion, nombre: C.proyectos.titulo },
     medios: { titulo: `${C.medios.titulo} · Yeray Garrido`, descripcion: C.medios.descripcion, nombre: C.medios.titulo },
+    etb: { titulo: `${C.etb.titulo} · Yeray Garrido`, descripcion: C.etb.descripcion, nombre: C.etb.titulo },
     legal: { titulo: `${C.legal.titulo} · Yeray Garrido`, descripcion: C.legal.descripcion, nombre: C.legal.titulo },
   };
   return datos[pagina];

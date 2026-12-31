@@ -53,6 +53,15 @@ export const rutaMedios = (idioma: Idioma = IDIOMA) => {
 
 export const esRutaMedios = (ruta: string) => ruta.split("/").includes("medios");
 
+export const rutaEtb = (idioma: Idioma = IDIOMA) => {
+  if (idioma === "es") {
+    return "/etb/";
+  }
+  return `/${idioma}/etb/`;
+};
+
+export const esRutaEtb = (ruta: string) => ruta.split("/").includes("etb");
+
 export const claveDeRuta = (ruta: string): ClaveCaso => ORDEN_CASOS.find((clave) => ruta.split("/").includes(clave)) || "bideplus";
 
 type Ficha = { etiqueta: string; titulo: string; texto: string; dato: string };
@@ -82,6 +91,25 @@ const es = {
     descripcion: "Apariciones de Yeray Garrido en prensa, televisión y redes sociales: Sud Ouest, CIFP Zornotza y más.",
     todos: "Todos",
     filtro: "Filtrar por tipo",
+  },
+  etb: {
+    titulo: "Hola, soy Yeray",
+    descripcion: "Yeray Garrido, ingeniero de software de Bizkaia. Prueba Bide+ y Gasolinera+, dos productos que he construido yo.",
+    antetitulo: "Si me has visto en ETB",
+    h1: "Hola, soy Yeray.",
+    entrada: "Soy ingeniero de software de Bizkaia y construyo mis propios productos, de la idea al móvil. Estos son los que puedes probar ahora mismo.",
+    probar: "Pruébalas ahora",
+    bideTexto: "Horarios y tiempo real de 16 redes de transporte público de Euskal Herria: autobús, metro, tren y tranvía.",
+    bideBoton: "Abrir Bide+",
+    gasTexto: "La gasolinera más barata cerca de ti, con los precios oficiales de España, Portugal y Francia.",
+    gasBoton: "Abrir Gasolinera+",
+    qr: "Escanéalo con el móvil",
+    quien: "Quién soy",
+    quienTexto: "Todo empezó con una queja en casa: la app oficial de Bizkaibus no me decía cuándo pasaba el siguiente autobús. Hice una que respondía en dos segundos, y de ahí salió Bide+. Después llegó Gasolinera+, y Plusa es la casa donde viven todas mis apps.",
+    historia: "Leer mi historia completa",
+    prensa: "He salido en",
+    contacto: "¿Quieres hablar conmigo?",
+    escribir: "Escríbeme",
   },
   comun: {
     volver: "Atrás",
@@ -261,6 +289,25 @@ const eu: TextosCasos = {
     todos: "Guztiak",
     filtro: "Motaren arabera iragazi",
   },
+  etb: {
+    titulo: "Kaixo, Yeray naiz",
+    descripcion: "Yeray Garrido, Bizkaiko software ingeniaria. Probatu Bide+ eta Gasolinera+, nik eraikitako bi produktu.",
+    antetitulo: "ETBn ikusi banauzu",
+    h1: "Kaixo, Yeray naiz.",
+    entrada: "Bizkaiko software ingeniaria naiz eta nire produktu propioak eraikitzen ditut, ideiatik mugikorrera. Hauek dira orain probatu ditzakezunak.",
+    probar: "Probatu orain",
+    bideTexto: "Euskal Herriko 16 garraio-sareren ordutegiak eta denbora erreala: autobusa, metroa, trena eta tranbia.",
+    bideBoton: "Bide+ ireki",
+    gasTexto: "Zure inguruko gasolindegirik merkeena, Espainiako, Portugalgo eta Frantziako prezio ofizialekin.",
+    gasBoton: "Gasolinera+ ireki",
+    qr: "Mugikorrarekin eskaneatu",
+    quien: "Nor naiz",
+    quienTexto: "Dena etxeko kexa batekin hasi zen: Bizkaibusen app ofizialak ez zidan esaten hurrengo autobusa noiz pasatzen zen. Bi segundotan erantzuten zuen bat egin nuen, eta handik atera zen Bide+. Gero Gasolinera+ etorri zen, eta Plusa nire app guztiak bizi diren etxea da.",
+    historia: "Nire istorio osoa irakurri",
+    prensa: "Hedabideetan agertu naiz",
+    contacto: "Nirekin hitz egin nahi duzu?",
+    escribir: "Idatzi iezadazu",
+  },
   comun: {
     volver: "Atzera",
     verCaso: "Kasu osoa ikusi",
@@ -436,6 +483,25 @@ const en: TextosCasos = {
     descripcion: "Yeray Garrido's appearances in press, TV and social media: Sud Ouest, CIFP Zornotza and more.",
     todos: "All",
     filtro: "Filter by type",
+  },
+  etb: {
+    titulo: "Hi, I'm Yeray",
+    descripcion: "Yeray Garrido, software engineer from Biscay. Try Bide+ and Gasolinera+, two products I built myself.",
+    antetitulo: "If you saw me on ETB",
+    h1: "Hi, I'm Yeray.",
+    entrada: "I'm a software engineer from Biscay and I build my own products, from the idea to your phone. These are the ones you can try right now.",
+    probar: "Try them now",
+    bideTexto: "Timetables and live times for 16 public transport networks in the Basque Country: bus, metro, train and tram.",
+    bideBoton: "Open Bide+",
+    gasTexto: "The cheapest petrol station near you, with official prices from Spain, Portugal and France.",
+    gasBoton: "Open Gasolinera+",
+    qr: "Scan it with your phone",
+    quien: "Who I am",
+    quienTexto: "It all started with a complaint at home: the official Bizkaibus app didn't tell me when the next bus was coming. I built one that answered in two seconds, and Bide+ came out of that. Then came Gasolinera+, and Plusa is the home where all my apps live.",
+    historia: "Read my full story",
+    prensa: "I've been in",
+    contacto: "Want to talk to me?",
+    escribir: "Write to me",
   },
   comun: {
     volver: "Back",
