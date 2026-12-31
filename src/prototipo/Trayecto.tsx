@@ -9,11 +9,12 @@ import { CustomEase } from "gsap/CustomEase";
 import { RUTA_IDEAS } from "./rutaIdeas";
 import { CIFRAS_BERMEO, METRICAS_BIDE, METRICAS_GAS, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "./historia";
 import { Anuncio } from "./Anuncio";
+import { FormularioContacto } from "./Contacto";
 import { APARICIONES, ETIQUETAS_TIPO, formatearFecha } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
 import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
-import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaMedios, rutaProyectos, type ClaveCaso } from "./casos/casos";
+import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaMedios, rutaProyectos, rutaTrayecto, type ClaveCaso } from "./casos/casos";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, CustomEase);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -145,118 +146,12 @@ function Idiomas({ clase }: { clase: string }) {
           actual = "true";
         }
         return (
-          <a key={codigo} className={activo} href={rutaInicio("", codigo)} hrefLang={codigo} lang={codigo} aria-label={NOMBRES_IDIOMA[codigo]} aria-current={actual} onClick={() => recordarIdioma(codigo)}>
+          <a key={codigo} className={activo} href={rutaTrayecto("", codigo)} hrefLang={codigo} lang={codigo} aria-label={NOMBRES_IDIOMA[codigo]} aria-current={actual} onClick={() => recordarIdioma(codigo)}>
             {codigo.toUpperCase()}
           </a>
         );
       })}
     </div>
-  );
-}
-
-type EstadoEnvio = "listo" | "enviando" | "enviado" | "error";
-
-function FormularioContacto() {
-  const [abierto, setAbierto] = useState(false);
-  const [estado, setEstado] = useState<EstadoEnvio>("listo");
-  const [nombre, setNombre] = useState("");
-  const [correo, setCorreo] = useState("");
-  const [mensaje, setMensaje] = useState("");
-  const [trampa, setTrampa] = useState("");
-  const primerCampo = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (!abierto) {
-      return;
-    }
-    ScrollTrigger.refresh();
-    if (primerCampo.current) {
-      primerCampo.current.focus();
-    }
-  }, [abierto]);
-
-  const enviar = (evento: FormEvent<HTMLFormElement>) => {
-    evento.preventDefault();
-    setEstado("enviando");
-    fetch("https://plusa.es/api/public/inquiries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        app: "yeraygarrido-dev",
-        kind: "other",
-        locale: IDIOMA,
-        email: correo.trim(),
-        message: `${nombre.trim()} escribe desde yeraygarrido.dev:\n\n${mensaje.trim()}`,
-        website: trampa,
-        context: { page: window.location.pathname },
-      }),
-    })
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error(String(respuesta.status));
-        }
-        setEstado("enviado");
-        setNombre("");
-        setCorreo("");
-        setMensaje("");
-      })
-      .catch(() => {
-        setEstado("error");
-      });
-  };
-
-  let textoBoton = T.formulario.enviar;
-  if (estado === "enviando") {
-    textoBoton = T.formulario.enviando;
-  }
-  let aviso: ReactNode = null;
-  if (estado === "enviado") {
-    aviso = <p className="tr-formulario-aviso">{T.formulario.enviado}</p>;
-  }
-  if (estado === "error") {
-    aviso = (
-      <p className="tr-formulario-aviso tr-formulario-error">
-        {T.formulario.error} <a href="mailto:garridoparrayeraytx@gmail.com">garridoparrayeraytx@gmail.com</a>.
-      </p>
-    );
-  }
-
-  return (
-    <>
-      <div className="tr-acciones tr-aparece">
-        <button type="button" className="tr-boton tr-boton-claro" aria-expanded={abierto} aria-controls="tr-formulario" onClick={() => setAbierto(!abierto)}>
-          {T.formulario.escribirme}
-        </button>
-        <a className="tr-boton tr-boton-borde" href="#plusa-calendar">{T.formulario.reservar}</a>
-      </div>
-      {abierto && (
-        <form className="tr-formulario" id="tr-formulario" onSubmit={enviar}>
-          <label className="tr-campo">
-            <span>{T.formulario.nombre}</span>
-            <input ref={primerCampo} type="text" name="nombre" autoComplete="name" required maxLength={120} value={nombre} onChange={(evento) => setNombre(evento.target.value)} />
-          </label>
-          <label className="tr-campo">
-            <span>{T.formulario.correo}</span>
-            <input type="email" name="correo" autoComplete="email" required maxLength={190} value={correo} onChange={(evento) => setCorreo(evento.target.value)} />
-          </label>
-          <label className="tr-campo tr-campo-entero">
-            <span>{T.formulario.mensaje}</span>
-            <textarea name="mensaje" required minLength={5} maxLength={4000} rows={5} value={mensaje} onChange={(evento) => setMensaje(evento.target.value)} />
-          </label>
-          <label className="tr-trampa" aria-hidden="true">
-            Web
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" value={trampa} onChange={(evento) => setTrampa(evento.target.value)} />
-          </label>
-          <div className="tr-formulario-pie">
-            <button type="submit" className="tr-boton tr-boton-claro" disabled={estado === "enviando"}>
-              {textoBoton}
-            </button>
-            <p className="tr-formulario-privacidad">{T.formulario.privacidad}</p>
-          </div>
-          <div aria-live="polite">{aviso}</div>
-        </form>
-      )}
-    </>
   );
 }
 
@@ -2011,7 +1906,7 @@ export default function Trayecto() {
       <div className="tr-vuelo" aria-hidden="true" />
 
       <header className="tr-cab">
-        <a className="tr-logo" href="#inicio" aria-label={T.cabecera.inicio}>
+        <a className="tr-logo" href={rutaInicio("")} aria-label={T.cabecera.inicio}>
           <svg viewBox="-87.8 -859.8 2196.3 969.7" aria-hidden="true">
             <path fill="#F5F3EE" d={LETRAS_YG} />
             <circle className="tr-logo-punto" cx="1924.7" cy="-73.9" r="89.9" fill="#D5C6B1" />
@@ -2029,7 +1924,7 @@ export default function Trayecto() {
           <span className="tr-cab-km" />
         </p>
         <nav className="tr-menu" aria-label={T.cabecera.secciones}>
-          <a className="tr-menu-enlace" href="#inicio">{T.cabecera.home}</a>
+          <a className="tr-menu-enlace" href={rutaInicio("")}>{T.cabecera.home}</a>
           {MENU.map((enlace) => {
             const opciones = SUBMENUS[enlace.destino];
             if (!opciones) {

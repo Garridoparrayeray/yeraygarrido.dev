@@ -1,0 +1,61 @@
+[
+  {
+    "id": "galdutakoak",
+    "nombre": "Galdutakoak",
+    "tipo": { "es": "Web y aplicación", "eu": "Weba eta aplikazioa", "en": "Website and app" },
+    "anio": "2026",
+    "texto": {
+      "es": "Los objetos perdidos del Ayuntamiento de Bermeo: un portal para la ciudadanía y una aplicación para el personal. Lo hicimos entre dos en el CIFP Zornotza.",
+      "eu": "Bermeoko Udaleko objektu galduak: herritarrentzako ataria eta langileentzako aplikazioa. Bion artean egin genuen, CIFP Zornotzan.",
+      "en": "Lost property for Bermeo Town Hall: a public portal and an app for the staff. Two of us built it at CIFP Zornotza."
+    },
+    "imagen": "/img/trayecto/bermeo-portal.webp",
+    "caso": "galdutakoak"
+  },
+  {
+    "id": "zalbi",
+    "nombre": "Zalbi",
+    "tipo": { "es": "Web", "eu": "Weba", "en": "Website" },
+    "anio": "2026",
+    "texto": {
+      "es": "La web de mi primer cliente, una empresa de Sopela que monta hinchables y eventos infantiles. La actualizan ellos, sin tocar código.",
+      "eu": "Nire lehen bezeroaren weba: puzgarriak eta haurrentzako ekitaldiak antolatzen dituen Sopelako enpresa bat. Beraiek eguneratzen dute, koderik ukitu gabe.",
+      "en": "My first client's website, a company in Sopela that sets up bouncy castles and children's events. They update it themselves, no code involved."
+    },
+    "imagen": "/img/trayecto/zalbi-web.webp",
+    "enlace": "https://zalbi.eu/"
+  },
+  {
+    "id": "ygarchive",
+    "nombre": "YGArchive",
+    "tipo": { "es": "Fotografía", "eu": "Argazkigintza", "en": "Photography" },
+    "anio": "2026",
+    "texto": {
+      "es": "Mi archivo de fotografía, con su propio panel para publicar.",
+      "eu": "Nire argazki-artxiboa, argitaratzeko panel propioarekin.",
+      "en": "My photography archive, with its own publishing panel."
+    },
+    "imagen": "/img/trayecto/ygarchive-entrada.webp",
+    "caso": "ygarchive"
+  },
+  {
+    "id": "pelotazo",
+    "nombre": "Pelotazo",
+    "tipo": { "es": "Juego", "eu": "Jokoa", "en": "Game" },
+    "anio": "",
+    "texto": "[PENDIENTE: una frase de qué es, enlace y captura]",
+    "borrador": true
+  },
+  {
+    "id": "noteplus",
+    "nombre": "noteplus",
+    "tipo": { "es": "App", "eu": "App", "en": "App" },
+    "anio": "",
+    "texto": {
+      "es": "Planificador, tareas y diario. [PENDIENTE: enlace y captura]",
+      "eu": "Plangintza, zereginak eta egunkaria. [PENDIENTE: enlace y captura]",
+      "en": "Planner, tasks and journal. [PENDIENTE: enlace y captura]"
+    },
+    "borrador": true
+  }
+]

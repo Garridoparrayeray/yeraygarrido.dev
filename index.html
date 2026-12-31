@@ -26,13 +26,23 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
   <link rel="manifest" href="/img/site.webmanifest" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-var.woff2" crossorigin />
-  <link rel="preload" as="fetch" href="https://plusa.es/api/public/apps/bide-plus/uso" crossorigin="anonymous" />
-  <link rel="preload" as="fetch" href="https://plusa.es/api/public/apps/gasolinera-plus/uso" crossorigin="anonymous" />
   <style>
     html { background-color: #0A0A0C; }
     @view-transition { navigation: auto; }
     @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   </style>
+  <script>
+    (function () {
+      var ancla = location.hash;
+      if (/^#(parada-[0-9]|gasolinera|inicio)$/.test(ancla)) {
+        location.replace(location.pathname.replace(/\/?$/, "/") + "trayecto/" + ancla);
+        return;
+      }
+      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("anima");
+      }
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -334,7 +344,7 @@
   </script>
 </head>
 <body>
-  <div id="trayecto"></div>
-  <script type="module" src="/src/prototipo/main.tsx"></script>
+  <div id="portada"></div>
+  <script type="module" src="/src/prototipo/portada/main.tsx"></script>
 </body>
 </html>

@@ -348,7 +348,7 @@ const conMiles = (numero: number) => String(numero).replace(/\B(?=(\d{3})+(?!\d)
 
 const pedirUsoCrudo = (app: string): Promise<UsoCrudo> => {
   if (!usoCrudoPlusa[app]) {
-    usoCrudoPlusa[app] = fetch(`https://plusa.es/api/public/apps/${app}/uso`)
+    usoCrudoPlusa[app] = fetch(`/api/uso?app=${app}`)
       .then((respuesta) => {
         if (!respuesta.ok) {
           throw new Error(String(respuesta.status));
@@ -380,7 +380,7 @@ const pedirUso = (app: string): Promise<Metrica[]> => pedirUsoCrudo(app).then(aM
 
 const USO_PENDIENTE: Metrica[] = T.uso.pendiente.map((texto) => ({ valor: "…", texto }));
 
-// Slugs públicos activos en plusa.es/api/public/apps/<slug>/uso.
+// Slugs públicos activos en plusa.es/api/public/apps/<slug>/uso, que sirve con caché api/uso.js (añádelo también allí).
 // Cuando expongas plusa.es o yeraygarrido.dev en esa API, añade aquí su slug y se suman automáticamente.
 export const APPS_USO_GLOBAL = ["bide-plus", "gasolinera-plus"];
 
@@ -453,6 +453,30 @@ const aPruebasPortada = (total: UsoCrudo): Metrica[] => {
     T.portada.extraPrueba,
   ];
 };
+
+// Una sola cifra, grande: la gente que ha usado las apps este mes. Si no hay datos, no sale nada.
+export function UsuariosDelMes({ clase }: { clase: string }) {
+  const [valor, setValor] = useState("");
+  useEffect(() => {
+    let activo = true;
+    pedirUsoGlobal().then((total) => {
+      if (activo && total) {
+        setValor(conMiles(total.visitors));
+      }
+    });
+    return () => {
+      activo = false;
+    };
+  }, []);
+  if (!valor) {
+    return null;
+  }
+  return (
+    <p className={clase}>
+      <strong>{valor}</strong> {T.portada.usuarios30}
+    </p>
+  );
+}
 
 const PRUEBAS_CARGANDO: Metrica[] = T.portada.pruebas;
 
