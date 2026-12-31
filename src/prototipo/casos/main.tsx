@@ -3,9 +3,10 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import Caso from "./Caso";
 import Proyectos from "./Proyectos";
 import Medios from "./Medios";
+import Etb from "./Etb";
 import Legal from "./Legal";
 import { IDIOMA } from "../textos";
-import { C, claveDeRuta, esRutaLegal, esRutaMedios, esRutaProyectos } from "./casos";
+import { C, claveDeRuta, esRutaEtb, esRutaLegal, esRutaMedios, esRutaProyectos } from "./casos";
 import "../trayecto.css";
 import "./caso.css";
 
@@ -24,6 +25,11 @@ if (esRutaMedios(ruta)) {
   titulo = C.medios.titulo;
   resumen = C.medios.descripcion;
   pagina = <Medios />;
+}
+if (esRutaEtb(ruta)) {
+  titulo = C.etb.titulo;
+  resumen = C.etb.descripcion;
+  pagina = <Etb />;
 }
 if (esRutaLegal(ruta)) {
   titulo = C.legal.titulo;

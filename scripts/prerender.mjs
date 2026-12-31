@@ -17,6 +17,7 @@ const PAGINAS = [
   { clave: "galdutakoak", ruta: "galdutakoak/", plantilla: "caso.html", contenedor: "caso", imagen: "galdutakoak" },
   { clave: "proyectos", ruta: "proyectos/", plantilla: "caso.html", contenedor: "caso", imagen: "proyectos" },
   { clave: "medios", ruta: "medios/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
+  { clave: "etb", ruta: "etb/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
   { clave: "legal", ruta: "legal/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
 ];
 
