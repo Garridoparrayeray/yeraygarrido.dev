@@ -50,19 +50,19 @@
       }
     },
     {
-      "ano": "2023",
-      "texto": {
-        "es": "Glocalium. Prácticas: dos plugins en PHP y auditorías de seguridad.",
-        "eu": "Glocalium. Praktikak: PHPko bi plugin eta segurtasun-auditoriak.",
-        "en": "Glocalium. Internship: two PHP plugins and security audits."
-      }
-    },
-    {
       "ano": "2024",
       "texto": {
         "es": "CIFP Zornotza. Grado superior de Desarrollo de Aplicaciones Web, en FP dual.",
         "eu": "CIFP Zornotza. Web Aplikazioen Garapeneko goi-mailako zikloa, LH dualean.",
         "en": "CIFP Zornotza. Higher degree in Web Application Development, as a dual programme."
+      }
+    },
+    {
+      "ano": "2025",
+      "texto": {
+        "es": "Glocalium. Prácticas: dos plugins en PHP y auditorías de seguridad.",
+        "eu": "Glocalium. Praktikak: PHPko bi plugin eta segurtasun-auditoriak.",
+        "en": "Glocalium. Internship: two PHP plugins and security audits."
       }
     },
     {

@@ -1,0 +1,87 @@
+{
+  "orden": 6,
+  "grupo": "cliente",
+  "nombre": "Glocalium",
+  "ano": "2025",
+  "tipo": {
+    "es": "Web para cliente",
+    "eu": "Bezero baten weba",
+    "en": "Client website"
+  },
+  "lema": {
+    "es": "La web de una consultora de Bilbao, con los contactos directos a su hoja de cálculo.",
+    "eu": "Bilboko aholkularitza-enpresa baten weba, kontaktuak zuzenean bere kalkulu-orrira doazela.",
+    "en": "The website of a Bilbao consultancy, with enquiries going straight into their spreadsheet."
+  },
+  "que": {
+    "es": "Una web de empresa con sus servicios, su blog y un formulario. Lo que llega por él se guarda y pasa solo a una hoja de Google.",
+    "eu": "Enpresa-web bat, zerbitzuekin, blogarekin eta formulario batekin. Handik iristen dena gorde egiten da, eta bere kabuz pasatzen da Google orri batera.",
+    "en": "A company website with their services, a blog and a contact form. Whatever comes in is saved and passed on to a Google sheet by itself."
+  },
+  "enlaces": [
+    {
+      "tipo": "visitar",
+      "destino": "https://glocalium.com/"
+    },
+    {
+      "tipo": "codigo",
+      "destino": "https://github.com/Garridoparrayeray/wp_custom_scripts"
+    }
+  ],
+  "fondo": "#1b1464",
+  "foto": "/img/web/web-glocalium-portada.webp",
+  "web": "/img/web/web-glocalium-portada.webp",
+  "movil": "/img/web/app-glocalium.webp",
+  "cifras": [
+    {
+      "valor": "2",
+      "texto": {
+        "es": "plugins propios en PHP",
+        "eu": "PHP plugin propio",
+        "en": "custom PHP plugins"
+      }
+    },
+    {
+      "valor": {
+        "es": "0 €",
+        "eu": "0 €",
+        "en": "€0"
+      },
+      "texto": {
+        "es": "de cuota al mes por llevar los contactos a su hoja",
+        "eu": "hileko kuota, kontaktuak orrira eramateko",
+        "en": "a month to get enquiries into their sheet"
+      }
+    }
+  ],
+  "nace": [
+    {
+      "titulo": {
+        "es": "El problema",
+        "eu": "Arazoa",
+        "en": "The problem"
+      },
+      "texto": {
+        "es": "Querían cambiar su web antigua y que los contactos llegaran a una hoja de cálculo, sin pagar herramientas cada mes.",
+        "eu": "Web zaharra aldatu nahi zuten, eta kontaktuak kalkulu-orri batera iristea, hilero tresnarik ordaindu gabe.",
+        "en": "They wanted to replace their old website and have enquiries reach a spreadsheet, without paying for tools every month."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo que hice",
+        "eu": "Egin nuena",
+        "en": "What I did"
+      },
+      "texto": {
+        "es": "La web, en WordPress, y dos plugins desde cero. Uno guarda cada mensaje del formulario y lo enseña en un panel. El otro lo manda solo a Google Sheets.",
+        "eu": "Weba, WordPressen, eta bi plugin hutsetik. Batek formularioko mezu bakoitza gorde eta panel batean erakusten du. Besteak Google Sheetsera bidaltzen du, bere kabuz.",
+        "en": "The website, in WordPress, and two plugins from scratch. One saves every form message and shows it in a panel. The other sends it to Google Sheets on its own."
+      }
+    }
+  ],
+  "mas": [
+    "/img/web/web-glocalium-servicios.webp",
+    "/img/web/web-glocalium-blog.webp"
+  ]
+}
