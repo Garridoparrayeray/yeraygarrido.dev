@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "prototipo/*": false
+      "prototipo/*": false,
+      "backup/*": false
     }
   },
   "rewrites": [
