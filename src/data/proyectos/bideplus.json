@@ -1,0 +1,177 @@
+{
+  "orden": 1,
+  "grupo": "propio",
+  "nombre": "Bide+",
+  "ano": "2026",
+  "tipo": {
+    "es": "App",
+    "eu": "Appa",
+    "en": "App"
+  },
+  "lema": {
+    "es": "Todo el transporte público de Euskal Herria en una sola app.",
+    "eu": "Euskal Herriko garraio publiko osoa app bakar batean.",
+    "en": "All the public transport in the Basque Country in one app."
+  },
+  "que": {
+    "es": "Te dice cuándo llega tu autobús, tu metro o tu tren, y cómo ir de un sitio a otro. Junta en una sola app lo que antes eran muchas.",
+    "eu": "Zure autobusa, metroa edo trena noiz iritsiko den esaten dizu, eta leku batetik bestera nola joan. Lehen hainbat app zirenak bakar batean biltzen ditu.",
+    "en": "It tells you when your bus, metro or train is coming, and how to get from one place to another. What used to be many apps is now one."
+  },
+  "enlaces": [
+    {
+      "tipo": "abrir",
+      "destino": "https://www.bideplus.eus/"
+    }
+  ],
+  "punto": "#3fb68b",
+  "fondo": "#01573c",
+  "foto": "/img/web/app-bide-casa.webp",
+  "moviles": [
+    "/img/web/app-bide-parada.webp",
+    "/img/web/app-bide-ruta.webp",
+    "/img/web/app-bide-estado.webp",
+    "/img/web/app-bide-mapa.webp"
+  ],
+  "app": {
+    "id": "bide-plus",
+    "visitors": 10501,
+    "visits": 21407
+  },
+  "portada": {
+    "foto": "/img/web/parada.webp",
+    "alt": {
+      "es": "Un cámara de televisión graba a Yeray Garrido en una parada de autobús",
+      "eu": "Telebistako kamera batek Yeray Garrido grabatzen du autobus-geltoki batean",
+      "en": "A television cameraman filming Yeray Garrido at a bus stop"
+    },
+    "movil": "/img/web/app-bide-parada.webp",
+    "cifra": 0,
+    "enlace": "abrir"
+  },
+  "directo": {
+    "parada": 1863,
+    "linea": "A3513",
+    "titulo": {
+      "es": "Ahora mismo, en la parada de Elantxobe",
+      "eu": "Une honetan, Elantxobeko geltokian",
+      "en": "Right now, at the Elantxobe stop"
+    },
+    "nada": {
+      "es": "Sin salidas del A3513 a esta hora",
+      "eu": "Ez dago A3513 irteerarik ordu honetan",
+      "en": "No A3513 departures at this hour"
+    }
+  },
+  "cifras": [
+    {
+      "valor": "32",
+      "texto": {
+        "es": "redes de transporte",
+        "eu": "garraio-sare",
+        "en": "transport networks"
+      }
+    },
+    {
+      "valor": "4",
+      "texto": {
+        "es": "idiomas",
+        "eu": "hizkuntza",
+        "en": "languages"
+      }
+    }
+  ],
+  "hace": [
+    {
+      "titulo": {
+        "es": "Cuándo llega el próximo",
+        "eu": "Hurrengoa noiz datorren",
+        "en": "When the next one is due"
+      },
+      "texto": {
+        "es": "Las próximas salidas de tu parada, con los minutos reales y si va adelantado o con retraso.",
+        "eu": "Zure geltokiko hurrengo irteerak, benetako minutuekin, eta aurreratuta edo atzeratuta datorren.",
+        "en": "Upcoming departures from your stop, with live minutes and whether it's early or late."
+      },
+      "pantalla": "/img/web/app-bide-parada.webp"
+    },
+    {
+      "titulo": {
+        "es": "Cómo llegar",
+        "eu": "Nola iritsi",
+        "en": "How to get there"
+      },
+      "texto": {
+        "es": "Dices adónde vas y te da las opciones, con la hora, los transbordos y lo que cuesta.",
+        "eu": "Nora zoazen esan, eta aukerak ematen dizkizu: ordua, aldaketak eta zenbat balio duen.",
+        "en": "Say where you're going and it gives you the options, with times, changes and the fare."
+      },
+      "pantalla": "/img/web/app-bide-ruta.webp"
+    },
+    {
+      "titulo": {
+        "es": "Las líneas en el mapa",
+        "eu": "Lineak mapan",
+        "en": "The lines on the map"
+      },
+      "texto": {
+        "es": "Enciendes las redes que quieras y ves sus líneas y sus paradas.",
+        "eu": "Nahi dituzun sareak piztu, eta haien lineak eta geltokiak ikusten dituzu.",
+        "en": "Switch on the networks you want and see their lines and stops."
+      },
+      "pantalla": "/img/web/app-bide-mapa.webp"
+    },
+    {
+      "titulo": {
+        "es": "Cómo va cada red",
+        "eu": "Nola dabilen sare bakoitza",
+        "en": "How each network is running"
+      },
+      "texto": {
+        "es": "Cuántos autobuses y trenes hay en directo y qué avisos ha dado cada operador.",
+        "eu": "Zenbat autobus eta tren dauden zuzenean, eta operadore bakoitzak zer abisu eman dituen.",
+        "en": "How many buses and trains are live and what alerts each operator has issued."
+      },
+      "pantalla": "/img/web/app-bide-estado.webp"
+    }
+  ],
+  "nace": [
+    {
+      "titulo": {
+        "es": "El problema",
+        "eu": "Arazoa",
+        "en": "The problem"
+      },
+      "texto": {
+        "es": "Una queja en casa. Con la app oficial de Bizkaibus costaba saber cuándo pasaba el siguiente autobús.",
+        "eu": "Etxeko kexa bat. Bizkaibusen app ofizialarekin zaila zen hurrengo autobusa noiz pasatzen zen jakitea.",
+        "en": "A complaint at home. With the official Bizkaibus app it was hard to know when the next bus was coming."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo que hice",
+        "eu": "Egin nuena",
+        "en": "What I did"
+      },
+      "texto": {
+        "es": "El 16 de julio de 2026 subí una primera versión con una sola pantalla. Respondía en dos segundos. Después fui sumando redes y un planificador de rutas que funciona dentro del móvil.",
+        "eu": "2026ko uztailaren 16an lehen bertsioa argitaratu nuen, pantaila bakarrarekin. Bi segundotan erantzuten zuen. Gero sareak gehitzen joan nintzen, baita mugikorrean bertan dabilen ibilbide-planifikatzailea ere.",
+        "en": "On 16 July 2026 I released a first version with a single screen. It answered in two seconds. Then I kept adding networks and a journey planner that runs on the phone itself."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Cómo sé que funciona",
+        "eu": "Nola dakidan badabilela",
+        "en": "How I know it works"
+      },
+      "texto": {
+        "es": "Lo medí: acierta con un margen de dos minutos el 64 % de las veces, frente al 39 % de la app oficial.",
+        "eu": "Neurtu egin nuen: bi minutuko tartearekin, kasuen % 64an asmatzen du; app ofizialak, % 39an.",
+        "en": "I measured it: it's right to within two minutes 64% of the time, versus 39% for the official app."
+      }
+    }
+  ],
+  "schema": "https://www.bideplus.eus/#app"
+}

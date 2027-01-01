@@ -1,102 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { IDIOMA, type Idioma } from "./rutas";
+import { IDIOMA } from "./idioma";
+import { SITIO } from "./sitio";
+import { T } from "./textos";
 
-// El calendario de reuniones. Los huecos son los de la agenda de Plusa (plusa.es → Agenda → yeraygarrido-dev).
-const AGENDA = "https://plusa.es/api/public/calendar";
-const CALENDARIO = "yeraygarrido-dev";
+// El calendario de reuniones. Los huecos son los de la agenda de Plusa (plusa.es → Agenda → el calendario que diga sitio.json).
+const AGENDA = `${SITIO.plusa.api}/calendar`;
+const CALENDARIO = SITIO.plusa.calendario;
 
 type Hueco = { id: number; start: string; end: string; duration: number };
 type Dia = { date: string; label: string; slots: Hueco[] };
 type Meta = { months: string[]; weekdays: string[]; privacy_url?: string };
 type Estado = "cargando" | "lista" | "vacia" | "error";
 
-const TEXTOS = {
-  es: {
-    titulo: "Reserva una reunión",
-    entrada: "Media hora, gratis y sin compromiso.",
-    cargando: "Mirando mi agenda…",
-    vacia: "Ahora mismo no tengo huecos libres. Escríbeme y buscamos uno.",
-    error: "No he podido abrir la agenda. Escríbeme y buscamos un hueco.",
-    anterior: "Mes anterior",
-    siguiente: "Mes siguiente",
-    manana: "Por la mañana",
-    tarde: "Por la tarde",
-    elige: "Elige un día con punto.",
-    eligeHora: "Elige una hora",
-    minutos: "min",
-    cambiar: "Cambiar",
-    medio: "Por videollamada, por teléfono o en persona en Bizkaia. Lo concretamos por correo.",
-    nombre: "Tu nombre",
-    correo: "Tu correo",
-    telefono: "Teléfono, si lo prefieres",
-    tema: "¿De qué hablamos?",
-    reservar: "Reservar",
-    reservando: "Reservando…",
-    hecho: "Reservado.",
-    hechoTexto: "Te confirmo la cita por correo.",
-    otra: "Reservar otra",
-    ocupado: "Ese hueco se acaba de ocupar. Elige otro.",
-    privacidad: "Solo uso tus datos para responderte.",
-    politica: "Privacidad",
-  },
-  eu: {
-    titulo: "Bilera bat erreserbatu",
-    entrada: "Ordu erdi, doan eta konpromisorik gabe.",
-    cargando: "Nire agenda begiratzen…",
-    vacia: "Une honetan ez daukat tarte librerik. Idatzi niri eta bilatuko dugu bat.",
-    error: "Ezin izan dut agenda ireki. Idatzi niri eta bilatuko dugu tarte bat.",
-    anterior: "Aurreko hilabetea",
-    siguiente: "Hurrengo hilabetea",
-    manana: "Goizez",
-    tarde: "Arratsaldez",
-    elige: "Aukeratu puntua duen egun bat.",
-    eligeHora: "Aukeratu ordu bat",
-    minutos: "min",
-    cambiar: "Aldatu",
-    medio: "Bideodeiz, telefonoz edo aurrez aurre Bizkaian. Postaz zehaztuko dugu.",
-    nombre: "Zure izena",
-    correo: "Zure posta elektronikoa",
-    telefono: "Telefonoa, nahiago baduzu",
-    tema: "Zertaz hitz egingo dugu?",
-    reservar: "Erreserbatu",
-    reservando: "Erreserbatzen…",
-    hecho: "Erreserbatuta.",
-    hechoTexto: "Hitzordua postaz baieztatuko dizut.",
-    otra: "Beste bat erreserbatu",
-    ocupado: "Tarte hori oraintxe bete da. Aukeratu beste bat.",
-    privacidad: "Zure datuak erantzuteko bakarrik erabiltzen ditut.",
-    politica: "Pribatutasuna",
-  },
-  en: {
-    titulo: "Book a meeting",
-    entrada: "Half an hour, free and with no strings attached.",
-    cargando: "Checking my calendar…",
-    vacia: "I have no free slots right now. Write to me and we'll find one.",
-    error: "I couldn't open the calendar. Write to me and we'll find a slot.",
-    anterior: "Previous month",
-    siguiente: "Next month",
-    manana: "Morning",
-    tarde: "Afternoon",
-    elige: "Pick a day with a dot.",
-    eligeHora: "Pick a time",
-    minutos: "min",
-    cambiar: "Change",
-    medio: "By video call, by phone or in person in Bizkaia. We'll settle it by email.",
-    nombre: "Your name",
-    correo: "Your email",
-    telefono: "Phone, if you prefer",
-    tema: "What shall we talk about?",
-    reservar: "Book it",
-    reservando: "Booking…",
-    hecho: "Booked.",
-    hechoTexto: "I'll confirm the appointment by email.",
-    otra: "Book another",
-    ocupado: "That slot has just been taken. Pick another one.",
-    privacidad: "I only use your details to reply.",
-    politica: "Privacy",
-  },
-} satisfies Record<Idioma, Record<string, string>>;
-const t = TEXTOS[IDIOMA];
+const t = T.reserva;
 
 const iso = (anio: number, mes: number, dia: number) => `${anio}-${String(mes + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
 

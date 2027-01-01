@@ -1,59 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
+import { CLAVES, IDIOMAS, PAGINAS, PROYECTOS, RAIZ, SITIO, ruta } from "./sitio.mjs";
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(RAIZ, "dist");
-const SITIO = "https://yeraygarrido.dev";
-const IDIOMAS = ["es", "eu", "en"];
-const LOCALES = { es: "es_ES", eu: "eu_ES", en: "en_GB" };
-const PAGINAS = [
-  { clave: "inicio", ruta: "", plantilla: "index.html", contenedor: "web", imagen: "inicio" },
-  { clave: "proyectos", ruta: "proyectos/", plantilla: "caso.html", contenedor: "web", imagen: "proyectos" },
-  { clave: "recorrido", ruta: "recorrido/", plantilla: "caso.html", contenedor: "web", imagen: "recorrido" },
-  { clave: "medios", ruta: "medios/", plantilla: "caso.html", contenedor: "web", imagen: "medios" },
-  { clave: "investigacion", ruta: "investigacion/", plantilla: "caso.html", contenedor: "web", imagen: "investigacion" },
-  { clave: "servicios", ruta: "servicios/", plantilla: "caso.html", contenedor: "web", imagen: "servicios" },
-  { clave: "sobre-mi", ruta: "sobre-mi/", plantilla: "caso.html", contenedor: "web", imagen: "sobre-mi" },
-  { clave: "contacto", ruta: "contacto/", plantilla: "caso.html", contenedor: "web", imagen: "contacto" },
-  { clave: "bideplus", ruta: "bideplus/", plantilla: "caso.html", contenedor: "web", imagen: "bideplus" },
-  { clave: "gasolinera-plus", ruta: "gasolinera-plus/", plantilla: "caso.html", contenedor: "web", imagen: "gasolinera-plus" },
-  { clave: "plusa", ruta: "plusa/", plantilla: "caso.html", contenedor: "web", imagen: "plusa" },
-  { clave: "ygarchive", ruta: "ygarchive/", plantilla: "caso.html", contenedor: "web", imagen: "ygarchive" },
-  { clave: "zalbi", ruta: "zalbi/", plantilla: "caso.html", contenedor: "web", imagen: "zalbi" },
-  { clave: "galdutakoak", ruta: "galdutakoak/", plantilla: "caso.html", contenedor: "web", imagen: "galdutakoak" },
-  { clave: "legal", ruta: "legal/", plantilla: "caso.html", contenedor: "web", imagen: "inicio" },
-];
+const REGIONES = Object.fromEntries(SITIO.idiomas.map(({ codigo, region }) => [codigo, region]));
+const COLECCIONES = PAGINAS.filter(({ coleccion }) => coleccion).map(({ clave }) => clave);
 
 const escapar = (texto) => String(texto).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const prefijo = (idioma) => {
-  if (idioma === "es") {
-    return "";
-  }
-  return `${idioma}/`;
-};
+const direccion = (idioma, clave) => `${SITIO.url}${ruta(clave, idioma)}`;
 
-const direccion = (idioma, ruta) => `${SITIO}/${prefijo(idioma)}${ruta}`;
-
-const SOBRE = {
-  plusa: "https://plusa.es/#organization",
-  bideplus: "https://www.bideplus.eus/#app",
-  "gasolinera-plus": "https://gasolineraplus.app/#app",
-  ygarchive: "https://archive.yeraygarrido.dev/#website",
-  galdutakoak: "https://yeraygarrido.dev/galdutakoak/#code",
-};
-const PERSONA = { "@type": "Person", "@id": `${SITIO}/#person`, name: "Yeray Garrido", url: `${SITIO}/` };
+const PERSONA = { "@type": "Person", "@id": `${SITIO.url}/#person`, name: SITIO.nombre, url: `${SITIO.url}/` };
 const LD = /(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/;
 let grafoInicio = [];
 
 const enJson = (datos) => JSON.stringify(datos).replace(/</g, "\\u003c");
 
-const grafoPagina = (idioma, pagina, datos) => {
-  const propia = direccion(idioma, pagina.ruta);
+const grafoPagina = (idioma, clave, datos) => {
+  const propia = direccion(idioma, clave);
   let tipo = "WebPage";
-  if (["proyectos", "medios", "investigacion"].includes(pagina.clave)) {
+  if (COLECCIONES.includes(clave)) {
     tipo = "CollectionPage";
   }
   const web = {
@@ -63,7 +30,7 @@ const grafoPagina = (idioma, pagina, datos) => {
     name: datos.titulo,
     description: datos.descripcion,
     inLanguage: idioma,
-    isPartOf: { "@id": `${SITIO}/#website` },
+    isPartOf: { "@id": `${SITIO.url}/#website` },
     author: { "@id": PERSONA["@id"] },
     breadcrumb: { "@id": `${propia}#breadcrumb` },
   };
@@ -71,12 +38,12 @@ const grafoPagina = (idioma, pagina, datos) => {
     "@type": "BreadcrumbList",
     "@id": `${propia}#breadcrumb`,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Yeray Garrido", item: direccion(idioma, "") },
+      { "@type": "ListItem", position: 1, name: SITIO.nombre, item: direccion(idioma, "inicio") },
       { "@type": "ListItem", position: 2, name: datos.nombre, item: propia },
     ],
   };
   const grafo = [web, migas, PERSONA];
-  const sobre = SOBRE[pagina.clave];
+  const sobre = PROYECTOS.find((proyecto) => proyecto.clave === clave)?.schema;
   if (sobre) {
     const nodo = grafoInicio.find((candidato) => candidato["@id"] === sobre);
     if (!nodo) {
@@ -88,18 +55,18 @@ const grafoPagina = (idioma, pagina, datos) => {
   return { "@context": "https://schema.org", "@graph": grafo };
 };
 
-const etiquetas = (idioma, pagina, datos) => {
-  const propia = direccion(idioma, pagina.ruta);
-  const imagen = `${SITIO}/og/${pagina.imagen}-${idioma}.jpg`;
+const etiquetas = (idioma, clave, datos) => {
+  const propia = direccion(idioma, clave);
+  const imagen = `${SITIO.url}/og/${clave}-${idioma}.jpg`;
   const lineas = [
     `<title>${escapar(datos.titulo)}</title>`,
     `<meta name="description" content="${escapar(datos.descripcion)}" />`,
     `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `<link rel="canonical" href="${propia}" />`,
-    ...IDIOMAS.map((otro) => `<link rel="alternate" hreflang="${otro}" href="${direccion(otro, pagina.ruta)}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${direccion("es", pagina.ruta)}" />`,
+    ...IDIOMAS.map((otro) => `<link rel="alternate" hreflang="${otro}" href="${direccion(otro, clave)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${direccion(IDIOMAS[0], clave)}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Yeray Garrido" />`,
+    `<meta property="og:site_name" content="${SITIO.nombre}" />`,
     `<meta property="og:url" content="${propia}" />`,
     `<meta property="og:title" content="${escapar(datos.titulo)}" />`,
     `<meta property="og:description" content="${escapar(datos.descripcion)}" />`,
@@ -107,15 +74,15 @@ const etiquetas = (idioma, pagina, datos) => {
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${escapar(datos.titulo)}" />`,
-    `<meta property="og:locale" content="${LOCALES[idioma]}" />`,
-    ...IDIOMAS.filter((otro) => otro !== idioma).map((otro) => `<meta property="og:locale:alternate" content="${LOCALES[otro]}" />`),
+    `<meta property="og:locale" content="${REGIONES[idioma]}" />`,
+    ...IDIOMAS.filter((otro) => otro !== idioma).map((otro) => `<meta property="og:locale:alternate" content="${REGIONES[otro]}" />`),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapar(datos.titulo)}" />`,
     `<meta name="twitter:description" content="${escapar(datos.descripcion)}" />`,
     `<meta name="twitter:image" content="${imagen}" />`,
   ];
-  if (pagina.clave !== "inicio") {
-    lineas.push(`<script type="application/ld+json">${enJson(grafoPagina(idioma, pagina, datos))}</script>`);
+  if (clave !== "inicio") {
+    lineas.push(`<script type="application/ld+json">${enJson(grafoPagina(idioma, clave, datos))}</script>`);
   }
   return lineas.join("\n  ");
 };
@@ -215,43 +182,50 @@ for (const nombre of Object.keys(plantillas)) {
 }
 
 // Las cifras de uso del momento van dentro de cada página: se ven al instante y sin saltos
-const APPS = ["bide-plus", "gasolinera-plus"];
-const pares = await Promise.all(
-  APPS.map(async (app) => {
-    const respuesta = await fetch(`https://plusa.es/api/public/apps/${app}/uso`, { signal: AbortSignal.timeout(8000) });
-    const { visitors, visits } = await respuesta.json();
-    if (!Number.isFinite(visitors) || !Number.isFinite(visits)) {
-      throw new Error(app);
-    }
-    return [app, { visitors, visits }];
-  }),
-).catch((error) => {
-  console.warn(`[prerender] sin cifras de Plusa (${error.message}): se usan las guardadas en src/web/uso.ts`);
-  return [];
-});
+const APPS = PROYECTOS.flatMap(({ app }) => app?.id || []);
+const pares = (
+  await Promise.all(
+    APPS.map(async (app) => {
+      try {
+        const respuesta = await fetch(`${SITIO.plusa.api}/apps/${app}/uso`, { signal: AbortSignal.timeout(8000) });
+        const { visitors, visits } = await respuesta.json();
+        if (!Number.isFinite(visitors) || !Number.isFinite(visits)) {
+          throw new Error("respuesta sin cifras");
+        }
+        return [[app, { visitors, visits }]];
+      } catch (error) {
+        console.warn(`[prerender] ${app}: ${error.message}. Se usan las cifras de src/data/proyectos`);
+        return [];
+      }
+    }),
+  )
+).flat();
 let guionUso = "";
 if (pares.length > 0) {
   globalThis.__USO__ = Object.fromEntries(pares);
   guionUso = `<script>globalThis.__USO__ = ${enJson(globalThis.__USO__)};</script>\n  `;
 }
 
+const VACIO = '<div id="web"></div>';
 let escritas = 0;
 for (const idioma of IDIOMAS) {
   globalThis.__IDIOMA__ = idioma;
   const vite = await createServer({ root: RAIZ, logLevel: "error", appType: "custom", server: { middlewareMode: true } });
   const { render, cabecera } = await vite.ssrLoadModule("/src/web/servidor.tsx");
-  for (const pagina of PAGINAS) {
-    const datos = cabecera(pagina.clave);
-    const cuerpo = render(pagina.clave);
-    const vacio = `<div id="${pagina.contenedor}"></div>`;
-    let html = plantillas[pagina.plantilla];
-    if (!html.includes(vacio)) {
-      throw new Error(`Falta ${vacio} en ${pagina.plantilla}`);
+  for (const clave of CLAVES) {
+    let html = plantillas["caso.html"];
+    if (clave === "inicio") {
+      html = plantillas["index.html"];
     }
+    if (!html.includes(VACIO)) {
+      throw new Error(`Falta ${VACIO} en la plantilla de ${clave}`);
+    }
+    const datos = cabecera(clave);
+    const cuerpo = render(clave);
     html = html.replace(/<html lang="[^"]*"/, `<html lang="${idioma}"`);
-    html = html.replace(/<!--SEO:INICIO-->[\s\S]*?<!--SEO:FIN-->/, etiquetas(idioma, pagina, datos));
-    html = html.replace(vacio, () => `${guionUso}<div id="${pagina.contenedor}">${cuerpo}</div>`);
-    const carpeta = path.join(DIST, prefijo(idioma), pagina.ruta);
+    html = html.replace(/<!--SEO:INICIO-->[\s\S]*?<!--SEO:FIN-->/, () => etiquetas(idioma, clave, datos));
+    html = html.replace(VACIO, () => `${guionUso}<div id="web">${cuerpo}</div>`);
+    const carpeta = path.join(DIST, ruta(clave, idioma));
     fs.mkdirSync(carpeta, { recursive: true });
     fs.writeFileSync(path.join(carpeta, "index.html"), html, "utf8");
     escritas += 1;

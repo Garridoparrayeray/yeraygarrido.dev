@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-import type { App } from "./proyectos";
+import { APPS, type Proyecto } from "./proyectos";
+import { SITIO } from "./sitio";
 
-export type Uso = Record<App, { visitors: number; visits: number }>;
+// Usuarios y visitas de los últimos 30 días de cada app, según el contador de Plusa
+type Cifras = { visitors: number; visits: number };
+export type Uso = Record<string, Cifras>;
 
-// Últimas cifras conocidas (1 de enero de 2027): solo se ven si no se puede preguntar a Plusa
-export const USO_BASE: Uso = {
-  "bide-plus": { visitors: 10501, visits: 21407 },
-  "gasolinera-plus": { visitors: 1920, visits: 3864 },
-};
+// Las de su archivo solo se ven si no se puede preguntar a Plusa
+const GUARDADAS: Uso = Object.fromEntries(APPS.map(({ app }) => [app!.id, { visitors: app!.visitors, visits: app!.visits }]));
 
 // Al construir la web se guardan las cifras del momento en la propia página (scripts/prerender.mjs)
-const inicial = (): Uso => (globalThis as { __USO__?: Uso }).__USO__ || USO_BASE;
+const inicial = (): Uso => ({ ...GUARDADAS, ...(globalThis as { __USO__?: Uso }).__USO__ });
 
 let peticion: Promise<Uso> | null = null;
 
@@ -22,21 +22,20 @@ const leer = (direccion: string) =>
       }
       return respuesta.json();
     })
-    .then((datos: { visitors: number; visits: number }) => {
-      if (!Number.isFinite(datos.visitors) || !Number.isFinite(datos.visits)) {
+    .then(({ visitors, visits }: Cifras) => {
+      if (!Number.isFinite(visitors) || !Number.isFinite(visits)) {
         throw new Error("sin cifras");
       }
-      return { visitors: datos.visitors, visits: datos.visits };
+      return { visitors, visits };
     });
 
 const pedir = () => {
   if (!peticion) {
-    const apps = Object.keys(USO_BASE) as App[];
     peticion = Promise.all(
-      apps.map((app) =>
+      Object.keys(GUARDADAS).map((app) =>
         // Primero la copia guardada en Vercel; si falla, Plusa directamente; y si no, lo que trae la página
         leer(`/api/uso?app=${app}`)
-          .catch(() => leer(`https://plusa.es/api/public/apps/${app}/uso`))
+          .catch(() => leer(`${SITIO.plusa.api}/apps/${app}/uso`))
           .catch(() => inicial()[app])
           .then((cifras) => [app, cifras] as const),
       ),
@@ -61,4 +60,15 @@ export const useUso = () => {
   return uso;
 };
 
-export const sumar = (uso: Uso, apps: App[], campo: "visitors" | "visits") => apps.reduce((total, app) => total + uso[app][campo], 0);
+export const sumar = (uso: Uso, campo: keyof Cifras) => Object.values(uso).reduce((total, cifras) => total + cifras[campo], 0);
+
+// Las cifras de un proyecto: las de su app, las de todas si es la casa de la familia, o ninguna
+export const usoDe = (uso: Uso, p: Proyecto): Cifras | null => {
+  if (p.familia) {
+    return { visitors: sumar(uso, "visitors"), visits: sumar(uso, "visits") };
+  }
+  if (p.app) {
+    return uso[p.app.id];
+  }
+  return null;
+};

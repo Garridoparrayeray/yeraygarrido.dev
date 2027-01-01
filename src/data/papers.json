@@ -107,6 +107,11 @@
       ],
       "bibtexType": "misc",
       "bibtexKey": "garrido_2026_24442212"
+    },
+    "enWeb": {
+      "es": "Planificar rutas en el móvil, con quince redes unidas",
+      "eu": "Ibilbideak mugikorrean planifikatzea, hamabost sare batuta",
+      "en": "Planning journeys on the phone, across fifteen networks"
     }
   },
   {
@@ -145,9 +150,21 @@
     "readingPdfUrl": "/papers/Garrido_2026_Open-data_vs_operator_real-time_bus_predictions_reading-version_v1.0.pdf",
     "readingPdfFilename": "Garrido_2026_Open-data_vs_operator_real-time_bus_predictions_reading-version_v1.0.pdf",
     "metrics": [
-      { "es": "555.744 predicciones", "en": "555,744 predictions", "eu": "555.744 aurreikuspen" },
-      { "es": "64 % vs 39 % precisión", "en": "64% vs 39% accuracy", "eu": "%64 vs %39 zehaztasuna" },
-      { "es": "57 / 59 paradas (≥3 min)", "en": "57 / 59 stops (≥3 min)", "eu": "57 / 59 geraleku (≥3 min)" }
+      {
+        "es": "555.744 predicciones",
+        "en": "555,744 predictions",
+        "eu": "555.744 aurreikuspen"
+      },
+      {
+        "es": "64 % vs 39 % precisión",
+        "en": "64% vs 39% accuracy",
+        "eu": "%64 vs %39 zehaztasuna"
+      },
+      {
+        "es": "57 / 59 paradas (≥3 min)",
+        "en": "57 / 59 stops (≥3 min)",
+        "eu": "57 / 59 geraleku (≥3 min)"
+      }
     ],
     "visual": {
       "kind": "benchmark",
@@ -191,7 +208,10 @@
         "Bideplus"
       ],
       "tags": [
-        { "label": "Bideplus (Bide+) app", "href": "https://www.bideplus.eus/" },
+        {
+          "label": "Bideplus (Bide+) app",
+          "href": "https://www.bideplus.eus/"
+        },
         "Public Transport",
         "ETA Prediction",
         "GTFS / SIRI-VM",
@@ -200,12 +220,23 @@
         "Bizkaibus / Bide+"
       ],
       "keyStats": [
-        { "label": "Key Result", "value": "64% vs 39% vs 16% (±2 min)" },
-        { "label": "Sample Size", "value": "555,744 paired predictions" }
+        {
+          "label": "Key Result",
+          "value": "64% vs 39% vs 16% (±2 min)"
+        },
+        {
+          "label": "Sample Size",
+          "value": "555,744 paired predictions"
+        }
       ],
       "repoButtonLabel": "Reference Code (GitHub)",
       "bibtexType": "misc",
       "bibtexKey": "garrido_2026_24286027"
+    },
+    "enWeb": {
+      "es": "Mi método frente a la predicción oficial, en Bizkaia",
+      "eu": "Nire metodoa eta iragarpen ofiziala, Bizkaian alderatuta",
+      "en": "My method versus the official prediction, in Bizkaia"
     }
   },
   {
@@ -242,9 +273,21 @@
     "pdfUrl": "/papers/Garrido_2026_Bus_arrival_prediction_three-layer_method_preprint_v1.1.pdf",
     "pdfFilename": "Garrido_2026_Bus_arrival_prediction_three-layer_method_preprint_v1.1.pdf",
     "metrics": [
-      { "es": "9,1M predicciones", "en": "9.1M predictions", "eu": "9,1M aurreikuspen" },
-      { "es": "92–96 % a ±2 min (<3 min)", "en": "92–96% within ±2 min (<3 min)", "eu": "%92–96 ±2 min-tan (<3 min)" },
-      { "es": "67 % vs 23–25 % horario (10–20 min)", "en": "67% vs 23–25% timetable (10–20 min)", "eu": "%67 vs %23–25 ordutegia (10–20 min)" }
+      {
+        "es": "9,1M predicciones",
+        "en": "9.1M predictions",
+        "eu": "9,1M aurreikuspen"
+      },
+      {
+        "es": "92–96 % a ±2 min (<3 min)",
+        "en": "92–96% within ±2 min (<3 min)",
+        "eu": "%92–96 ±2 min-tan (<3 min)"
+      },
+      {
+        "es": "67 % vs 23–25 % horario (10–20 min)",
+        "en": "67% vs 23–25% timetable (10–20 min)",
+        "eu": "%67 vs %23–25 ordutegia (10–20 min)"
+      }
     ],
     "visual": {
       "kind": "pipeline",
@@ -312,7 +355,10 @@
         "Bideplus"
       ],
       "tags": [
-        { "label": "Bideplus (Bide+) app", "href": "https://www.bideplus.eus/" },
+        {
+          "label": "Bideplus (Bide+) app",
+          "href": "https://www.bideplus.eus/"
+        },
         "Three-Layer ETA",
         "Explicit Abstention",
         "SIRI-VM",
@@ -321,12 +367,23 @@
         "Reproducible Science"
       ],
       "keyStats": [
-        { "label": "Within ±2 min", "value": "92–96% (<3 min) · 67% (10–20 min)" },
-        { "label": "Evaluations", "value": "9.1 million predictions" }
+        {
+          "label": "Within ±2 min",
+          "value": "92–96% (<3 min) · 67% (10–20 min)"
+        },
+        {
+          "label": "Evaluations",
+          "value": "9.1 million predictions"
+        }
       ],
       "repoButtonLabel": "Python Reference Implementation",
       "bibtexType": "misc",
       "bibtexKey": "garrido_2026_24286302"
+    },
+    "enWeb": {
+      "es": "Predecir llegadas en tres capas",
+      "eu": "Iritsierak hiru geruzatan iragartzea",
+      "en": "Predicting arrivals in three layers"
     }
   },
   {
@@ -363,9 +420,21 @@
     "pdfUrl": "/papers/Garrido_2026_Prediccion_llegadas_autobuses_memoria_v2.1.pdf",
     "pdfFilename": "Garrido_2026_Prediccion_llegadas_autobuses_memoria_v2.1.pdf",
     "metrics": [
-      { "es": "200 páginas", "en": "200 pages", "eu": "200 orrialde" },
-      { "es": "407 tests de prueba", "en": "407 test vectors", "eu": "407 proba-bektore" },
-      { "es": "Kalman + Red Neuronal", "en": "Kalman + Neural Network", "eu": "Kalman + Sare Neuronala" }
+      {
+        "es": "200 páginas",
+        "en": "200 pages",
+        "eu": "200 orrialde"
+      },
+      {
+        "es": "407 tests de prueba",
+        "en": "407 test vectors",
+        "eu": "407 proba-bektore"
+      },
+      {
+        "es": "Kalman + Red Neuronal",
+        "en": "Kalman + Neural Network",
+        "eu": "Kalman + Sare Neuronala"
+      }
     ],
     "visual": {
       "kind": "manuscript",
@@ -395,7 +464,10 @@
         "Bideplus"
       ],
       "tags": [
-        { "label": "Bideplus (Bide+) app", "href": "https://www.bideplus.eus/" },
+        {
+          "label": "Bideplus (Bide+) app",
+          "href": "https://www.bideplus.eus/"
+        },
         "Memoria Técnica (200 pp.)",
         "Filtro de Kalman",
         "Red Neuronal Residual",
@@ -404,14 +476,25 @@
         "Python Open Source"
       ],
       "keyStats": [
-        { "label": "Extensión", "value": "200 páginas · 407 vectores de prueba" },
-        { "label": "Modelado", "value": "Kalman (−4 %) · Red neuronal (−6–7 %)" }
+        {
+          "label": "Extensión",
+          "value": "200 páginas · 407 vectores de prueba"
+        },
+        {
+          "label": "Modelado",
+          "value": "Kalman (−4 %) · Red neuronal (−6–7 %)"
+        }
       ],
       "pdfButtonLabel": "Descargar Memoria PDF (200 pp.)",
       "archivePdfLabel": "Memoria PDF (200 pp.)",
       "repoButtonLabel": "Código de Referencia (GitHub)",
       "bibtexType": "techreport",
       "bibtexKey": "garrido_2026_24041572"
+    },
+    "enWeb": {
+      "es": "Predicción de llegadas con posiciones en tiempo real",
+      "eu": "Iritsieren iragarpena denbora errealeko posizioekin",
+      "en": "Predicting arrivals from live positions"
     }
   }
 ]

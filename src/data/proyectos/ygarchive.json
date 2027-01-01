@@ -1,0 +1,57 @@
+{
+  "orden": 4,
+  "grupo": "propio",
+  "nombre": "YGArchive",
+  "ano": "2026",
+  "tipo": {
+    "es": "Fotografía",
+    "eu": "Argazkilaritza",
+    "en": "Photography"
+  },
+  "lema": {
+    "es": "Mi archivo de fotografía, hecho desde cero.",
+    "eu": "Nire argazki-artxiboa, hutsetik egina.",
+    "en": "My photography archive, built from scratch."
+  },
+  "que": {
+    "es": "Mis fotos de animales, coches, motos y macro. En el ordenador se recorren como una tira de negativos; en el móvil, como un carrete.",
+    "eu": "Animalien, autoen, motoen eta makroaren nire argazkiak. Ordenagailuan negatibo-zerrenda bat bezala ikusten dira; mugikorrean, karrete bat bezala.",
+    "en": "My photos of animals, cars, motorbikes and macro. On a computer you browse them like a strip of negatives; on a phone, like a roll of film."
+  },
+  "enlaces": [
+    {
+      "tipo": "visitar",
+      "destino": "https://archive.yeraygarrido.dev/"
+    }
+  ],
+  "fondo": "#d5c6b1",
+  "foto": "/img/web/web-archivo-tira.webp",
+  "web": "/img/web/web-archivo-tira.webp",
+  "movil": "/img/web/app-archivo.webp",
+  "nace": [
+    {
+      "titulo": {
+        "es": "Por qué",
+        "eu": "Zergatik",
+        "en": "Why"
+      },
+      "texto": {
+        "es": "Empecé a hacer fotos buscando calma. Quería un sitio propio donde volver a ellas.",
+        "eu": "Lasaitasun bila hasi nintzen argazkiak egiten. Haietara itzultzeko leku propio bat nahi nuen.",
+        "en": "I started taking photos looking for calm. I wanted a place of my own to come back to them."
+      }
+    }
+  ],
+  "mas": [
+    "/img/web/mia-tigre-bosteza.webp",
+    "/img/web/mia-petirrojo.webp",
+    "/img/web/mia-macaon.webp",
+    "/img/web/mia-elefantes.webp"
+  ],
+  "masAlt": {
+    "es": "Hago fotos: animales, coches, motos y cosas muy pequeñas.",
+    "eu": "Argazkiak egiten ditut: animaliak, autoak, motoak eta gauza oso txikiak.",
+    "en": "I take photos: animals, cars, motorbikes and very small things."
+  },
+  "schema": "https://archive.yeraygarrido.dev/#website"
+}

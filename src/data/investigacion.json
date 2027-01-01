@@ -1,0 +1,29 @@
+{
+  "barras": [
+    {
+      "nombre": "Bide+",
+      "valor": 64
+    },
+    {
+      "nombre": {
+        "es": "App oficial de Bizkaibus",
+        "eu": "Bizkaibusen app ofiziala",
+        "en": "Official Bizkaibus app"
+      },
+      "valor": 39
+    },
+    {
+      "nombre": {
+        "es": "Horario publicado",
+        "eu": "Argitaratutako ordutegia",
+        "en": "Published timetable"
+      },
+      "valor": 16
+    }
+  ],
+  "nota": {
+    "es": "Llegadas acertadas con un margen de dos minutos. 555.744 predicciones comparadas durante seis días en 59 paradas de Bizkaia.",
+    "eu": "Bi minutuko tartearekin asmatutako iritsierak. 555.744 iragarpen alderatuta, sei egunez, Bizkaiko 59 geltokitan.",
+    "en": "Arrivals predicted to within two minutes. 555,744 predictions compared over six days at 59 stops in Bizkaia."
+  }
+}

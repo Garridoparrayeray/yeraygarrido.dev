@@ -1,65 +1,20 @@
-import { PUNTO } from "./piezas";
+import { proyecto } from "../proyectos";
+import { soltar } from "./carrete";
+import { CRUZAR, cruzar } from "./cruz";
+import { buscarEntrada, pintarEntrada, type Entrada } from "./entrada";
+import { $, $$, quieto, tope } from "./util";
+
+export { quieto } from "./util";
+export { telon } from "./telon";
 
 // Todo lo que se mueve al bajar: la entrada por el punto del logo, las fotos, los móviles y la línea del recorrido.
 // React pinta las páginas; aquí solo se tocan estilos y clases.
-const $ = <E extends Element = HTMLElement>(selector: string, dentro: ParentNode = document) => dentro.querySelector<E>(selector);
-const $$ = <E extends Element = HTMLElement>(selector: string, dentro: ParentNode = document) => [...dentro.querySelectorAll<E>(selector)];
-const tope = (x: number) => Math.min(Math.max(x, 0), 1);
-const suave = (x: number) => x * x * (3 - 2 * x);
-
-export const quieto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-type Entrada = { inicio: HTMLElement; escena: HTMLElement; letras: SVGElement; ventana: HTMLElement; dentro: HTMLElement; firma: HTMLElement; titular: HTMLElement };
-
-// El carrete se desliza con el dedo, con la rueda o arrastrando con el ratón. Desde ese momento ya no se mueve solo.
-const soltar = (tira: HTMLElement) => {
-  let desde = 0;
-  let base = 0;
-  let coger = false;
-  const libre = () => tira.classList.add("suelto");
-  tira.addEventListener("touchmove", libre, { passive: true });
-  tira.addEventListener("keydown", libre);
-  tira.addEventListener(
-    "wheel",
-    (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        libre();
-      }
-    },
-    { passive: true },
-  );
-  tira.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) {
-      return;
-    }
-    coger = true;
-    desde = e.clientX;
-    base = tira.scrollLeft;
-  });
-  tira.addEventListener("pointermove", (e) => {
-    if (!coger || (!tira.classList.contains("cogido") && Math.abs(e.clientX - desde) < 6)) {
-      return;
-    }
-    if (!tira.classList.contains("cogido")) {
-      libre();
-      tira.classList.add("cogido");
-      tira.setPointerCapture(e.pointerId); // desde aquí es arrastre: al soltar no cuenta como toque
-    }
-    tira.scrollLeft = base - (e.clientX - desde);
-  });
-  const dejar = () => {
-    coger = false;
-    tira.classList.remove("cogido");
-  };
-  tira.addEventListener("pointerup", dejar);
-  tira.addEventListener("pointercancel", dejar);
-};
-
 export const arrancar = () => {
   const cabecera = $("#cabecera")!;
   const marca = $("#marca")!;
   const sinMover = quieto();
-  const nacido = performance.now();
+  let libre = 0;
+  let tramos: HTMLElement[] = [];
   let entrada: Entrada | null = null;
   let paralajes: HTMLElement[] = [];
   let moviles: HTMLElement[] = [];
@@ -89,13 +44,46 @@ export const arrancar = () => {
     { rootMargin: "0px 0px -14% 0px" },
   );
 
+  // De qué proyecto se está hablando: en su página, siempre él; en la portada, el que ocupa la pantalla
+  const actual = () => {
+    const mitad = window.innerHeight * 0.45;
+    const tramo = tramos.find((t) => {
+      const b = t.getBoundingClientRect();
+      return t.tagName === "MAIN" || (b.top < mitad && b.bottom > mitad);
+    });
+    return tramo?.dataset.punto || "";
+  };
+  // La cabecera de la portada empieza sin fondo ni logo; los coge justo cuando la foto va a pasar por debajo del menú
+  const poner = (fondo: boolean) => {
+    marca.classList.toggle("on", fondo);
+    cabecera.classList.toggle("barra", fondo);
+  };
+  const vestir = (de: string) => {
+    const p = proyecto(de);
+    marca.dataset.de = de;
+    marca.dataset.familia = String(Boolean(p?.familia));
+    marca.style.setProperty("--punto", p?.punto || "var(--arena)");
+  };
+  // Al llegar a una página, el punto saluda: el grande de la portada o el de la cabecera
+  const saludar = (pausa: number) => {
+    if (sinMover) {
+      return;
+    }
+    if (entrada && window.scrollY < 3) {
+      cruzar(entrada.escena, pausa);
+      libre = performance.now() + pausa + CRUZAR;
+      return;
+    }
+    libre = 0;
+    cruzar(marca, pausa);
+  };
+
   // Se llama cada vez que cambia la página
   const preparar = () => {
-    const inicio = $("#inicio");
-    entrada = null;
-    if (inicio) {
-      entrada = { inicio, escena: $(".escena")!, letras: $<SVGElement>("#letras")!, ventana: $(".ventana")!, dentro: $(".dentro")!, firma: $(".firma")!, titular: $(".titular")! };
-    }
+    entrada = buscarEntrada();
+    libre = Infinity;
+    tramos = $$("[data-punto]");
+    vestir(actual());
     paralajes = $$(".marco:not(.fija) > img");
     moviles = $$(".caja .movil, .lamina .movil");
     oscuros = $$("[data-claro], .pieweb");
@@ -111,54 +99,6 @@ export const arrancar = () => {
     $$(".marco, .sube").forEach((e) => vigia.observe(e));
     Y = window.scrollY;
     sucio = true;
-  };
-
-  const pintarEntrada = (e: Entrada, p: number) => {
-    const w = window.innerWidth;
-    const h = e.escena.clientHeight;
-    const movil = w <= 860;
-    let parte = 0.5;
-    let centro = 0.5;
-    if (movil) {
-      parte = 0.8;
-      centro = 0.46;
-    }
-    const ancho = Math.min(w * parte, h * 0.95);
-    const escala = ancho / 2015;
-    const x0 = (w - ancho) / 2 + PUNTO.x * escala;
-    const y0 = h * centro + (750 * escala) / 2 + PUNTO.y * escala;
-    const r0 = PUNTO.r * escala;
-    const q = suave(tope((p - 0.06) / 0.54));
-    const R = Math.hypot(w, h) * 0.52;
-    const r = r0 * Math.exp(Math.log(R / r0) * q);
-    const c = 1 - (1 - q) ** 2.2;
-    const vaiven = 1 - q;
-    const x = x0 + (w / 2 - x0) * c + sx * 10 * vaiven;
-    const y = y0 + (h / 2 - y0) * c + sy * 8 * vaiven;
-    const s = (escala * r) / r0;
-    const abierta = q > 0.995;
-    e.letras.setAttribute("transform", `translate(${(x - sx * 10 * vaiven).toFixed(2)},${(y - sy * 8 * vaiven).toFixed(2)}) scale(${s.toFixed(5)}) translate(${-PUNTO.x},${-PUNTO.y})`);
-    e.letras.style.display = "";
-    e.ventana.style.clipPath = `circle(${r.toFixed(2)}px at ${x.toFixed(2)}px ${y.toFixed(2)}px)`;
-    if (abierta) {
-      e.letras.style.display = "none";
-      e.ventana.style.clipPath = "none";
-    }
-    // Por el punto se ve primero la cara; al abrirse aparece la cámara que lo graba
-    let tx = -Math.max(0, Math.min(w * 0.3, w / 2 - r));
-    let ty = -Math.max(0, Math.min(h * 0.16, h / 2 - r));
-    if (movil) {
-      tx = 0;
-      ty = Math.max(0, Math.min(h * 0.14, h / 2 - r));
-      e.ventana.style.setProperty("--velo", (0.8 * tope((p - 0.54) / 0.12)).toFixed(3));
-    }
-    e.dentro.style.opacity = tope((r / r0 - 1.15) / 2.6).toFixed(3);
-    e.dentro.style.transform = `translate(${(tx + sx * -12).toFixed(1)}px,${(ty + sy * -8).toFixed(1)}px) scale(${(1.1 - 0.07 * tope((p - 0.1) / 0.9)).toFixed(4)})`;
-    e.firma.style.opacity = (1 - tope((p - 0.03) / 0.1)).toFixed(3);
-    const llega = p > 0.56;
-    e.titular.classList.toggle("ver", llega);
-    marca.classList.toggle("on", llega);
-    cabecera.classList.toggle("barra", llega);
   };
 
   const pintar = (t: number) => {
@@ -178,24 +118,22 @@ export const arrancar = () => {
     sy += (my - sy) * (1 - Math.exp(-dt * 4));
     const h = window.innerHeight;
     if (entrada) {
-      const largo = entrada.inicio.offsetHeight - h;
+      const largo = entrada.inicio.offsetHeight - entrada.escena.clientHeight;
       if (sinMover) {
-        cabecera.classList.toggle("barra", real > h * 0.4);
-        marca.classList.toggle("on", real > h * 0.4);
+        poner(real > h * 0.4);
         entrada.titular.classList.add("ver");
       } else if (real < largo + h * 1.5) {
-        // El punto cae con CSS nada más abrir; cuando termina, o si se baja antes, lo lleva el desplazamiento
-        if (real > 2 || t - nacido > 1500) {
+        // Primero el punto saluda; cuando termina, o si se baja antes, lo lleva el desplazamiento
+        if (real > 2 || t > libre) {
           entrada.escena.classList.add("viva");
-          pintarEntrada(entrada, tope(Y / largo));
+          poner(pintarEntrada(entrada, tope(Y / largo), sx, sy, cabecera.offsetHeight));
         } else {
           sucio = true;
         }
       } else {
         // Se ha llegado de golpe más abajo (al volver atrás, por ejemplo): la cabecera ya va con su logo y su fondo
         entrada.escena.classList.add("viva");
-        cabecera.classList.add("barra");
-        marca.classList.add("on");
+        poner(true);
       }
     }
     if (!sinMover) {
@@ -253,6 +191,13 @@ export const arrancar = () => {
       const lleno = Math.min(Math.max(h * 0.62 - b.top, 0), hasta);
       $(".hecho", via)!.style.transform = `scaleY(${(lleno / b.height).toFixed(4)})`;
     }
+    const de = actual();
+    if (de !== marca.dataset.de) {
+      vestir(de);
+      if (!sinMover) {
+        cruzar(marca);
+      }
+    }
     cabecera.classList.toggle(
       "claro",
       oscuros.some((o) => {
@@ -307,25 +252,5 @@ export const arrancar = () => {
     document.removeEventListener("pointerover", alEntrar);
     document.removeEventListener("pointermove", alSeguir);
   };
-  return { preparar, parar, esconderFoto: () => asoma.classList.remove("on") };
-};
-
-// El punto del logo hace de telón: crece desde donde se ha pulsado, tapa, y vuelve a su sitio
-export const telon = async (x: number, y: number, cambiar: () => void) => {
-  const tela = $(".telon")!;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const R = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
-  tela.style.visibility = "visible";
-  const tapa = tela.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 460, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
-  await tapa.finished;
-  cambiar();
-  const c = $("#marca circle")!.getBoundingClientRect();
-  const px = c.left + c.width / 2;
-  const py = c.top + c.height / 2;
-  const vuelve = tela.animate([{ clipPath: `circle(${Math.hypot(w - px, h - py)}px at ${px}px ${py}px)` }, { clipPath: `circle(${c.width / 2}px at ${px}px ${py}px)` }], { duration: 720, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
-  await vuelve.finished;
-  tela.style.visibility = "hidden";
-  tapa.cancel();
-  vuelve.cancel();
+  return { preparar, saludar, parar, esconderFoto: () => asoma.classList.remove("on") };
 };

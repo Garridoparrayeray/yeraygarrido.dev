@@ -1,0 +1,95 @@
+{
+  "orden": 5,
+  "grupo": "cliente",
+  "nombre": "Zalbi",
+  "ano": "2026",
+  "tipo": {
+    "es": "Web para cliente",
+    "eu": "Bezero baten weba",
+    "en": "Client website"
+  },
+  "lema": {
+    "es": "Mi primer cliente: hinchables y eventos infantiles en Sopela.",
+    "eu": "Nire lehen bezeroa: puzgarriak eta haurrentzako ekitaldiak Sopelan.",
+    "en": "My first client: bouncy castles and children's events in Sopela."
+  },
+  "que": {
+    "es": "Una web con su catálogo de hinchables, categorías y eventos, que llevan ellos mismos.",
+    "eu": "Puzgarrien katalogoa, kategoriak eta ekitaldiak dituen weba, haiek berek eramaten dutena.",
+    "en": "A website with their catalogue of bouncy castles, categories and events, which they run themselves."
+  },
+  "enlaces": [
+    {
+      "tipo": "visitar",
+      "destino": "https://zalbi.eu/"
+    }
+  ],
+  "fondo": "#00a0e4",
+  "foto": "/img/web/web-zalbi-catalogo.webp",
+  "web": "/img/web/web-zalbi-catalogo.webp",
+  "movil": "/img/web/app-zalbi.webp",
+  "cifras": [
+    {
+      "valor": {
+        "es": "1,5 s",
+        "eu": "1,5 s",
+        "en": "1.5 s"
+      },
+      "texto": {
+        "es": "o menos en cargar",
+        "eu": "edo gutxiago kargatzeko",
+        "en": "or less to load"
+      }
+    },
+    {
+      "valor": "2",
+      "texto": {
+        "es": "idiomas: castellano y euskera",
+        "eu": "hizkuntza: gaztelania eta euskara",
+        "en": "languages: Spanish and Basque"
+      }
+    }
+  ],
+  "nace": [
+    {
+      "titulo": {
+        "es": "El problema",
+        "eu": "Arazoa",
+        "en": "The problem"
+      },
+      "texto": {
+        "es": "Para enseñar sus servicios dependían de WhatsApp.",
+        "eu": "Beren zerbitzuak erakusteko WhatsAppen mende zeuden.",
+        "en": "They depended on WhatsApp to show their services."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo que hice",
+        "eu": "Egin nuena",
+        "en": "What I did"
+      },
+      "texto": {
+        "es": "La web entera, con un diseño propio en WordPress. Crean y cambian lo que quieren sin llamarme. Salió en marzo de 2026.",
+        "eu": "Web osoa, WordPressen diseinu propioarekin. Nahi dutena sortu eta aldatzen dute, niri deitu gabe. 2026ko martxoan argitaratu zen.",
+        "en": "The whole website, with a custom WordPress design. They create and change whatever they want without calling me. It launched in March 2026."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo que dicen",
+        "eu": "Diotena",
+        "en": "What they say"
+      },
+      "texto": {
+        "es": "«Esto me facilita mucho el trabajo para que los clientes vean mis servicios y no depender de WhatsApp».",
+        "eu": "«Honek asko errazten dit lana, bezeroek nire zerbitzuak ikus ditzaten eta WhatsAppen mende ez egoteko».",
+        "en": "“It makes my work so much easier: clients can see my services and I don't have to depend on WhatsApp.”"
+      }
+    }
+  ],
+  "mas": [
+    "/img/web/web-zalbi-productos.webp",
+    "/img/web/web-zalbi-eventos.webp"
+  ]
+}

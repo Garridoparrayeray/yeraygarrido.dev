@@ -1,0 +1,41 @@
+{
+  "titular": {
+    "es": [
+      "De una queja en casa",
+      "a la tele."
+    ],
+    "eu": [
+      "Etxeko kexa batetik",
+      "telebistara."
+    ],
+    "en": [
+      "From a complaint at home",
+      "to TV."
+    ]
+  },
+  "foto": "/img/web/grabacion-1.webp",
+  "fotoMovil": "/img/web/grabacion-1-alta.webp",
+  "alt": {
+    "es": "Yeray Garrido habla ante una cámara de televisión junto a una gasolinera",
+    "eu": "Yeray Garrido telebista-kamera baten aurrean hizketan, gasolindegi baten ondoan",
+    "en": "Yeray Garrido speaking to a television camera next to a petrol station"
+  },
+  "trabajado": [
+    {
+      "texto": "Zalbi",
+      "pagina": "zalbi"
+    },
+    {
+      "texto": {
+        "es": "Ayuntamiento de Bermeo",
+        "eu": "Bermeoko Udala",
+        "en": "Bermeo Town Hall"
+      },
+      "pagina": "galdutakoak"
+    },
+    {
+      "texto": "Horión",
+      "pagina": "sobre-mi"
+    }
+  ]
+}

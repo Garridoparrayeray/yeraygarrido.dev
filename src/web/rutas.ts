@@ -1,39 +1,21 @@
-export type Idioma = "es" | "eu" | "en";
+import paginas from "../data/paginas.json";
+import { IDIOMA, raiz, type Idioma, type Texto } from "./idioma";
+import { PROYECTOS } from "./proyectos";
 
-export const IDIOMAS: Idioma[] = ["es", "eu", "en"];
-export const NOMBRES_IDIOMA: Record<Idioma, string> = { es: "Castellano", eu: "Euskara", en: "English" };
+// Las páginas que no son de un proyecto (src/data/paginas.json). Cada una tiene su componente en paginas/index.ts.
+export type Pagina = { clave: string; nombre: Texto; resumen?: Texto; foto?: string; menu?: boolean };
+export const PAGINAS: Pagina[] = paginas;
+export const SECCIONES = PAGINAS.filter((pagina) => pagina.resumen);
+export const pagina = (clave: string) => PAGINAS.find((p) => p.clave === clave)!;
 
-const leerIdioma = (): Idioma => {
-  if (typeof window === "undefined") {
-    return (globalThis as { __IDIOMA__?: Idioma }).__IDIOMA__ || "es";
-  }
-  const prefijo = window.location.pathname.split("/")[1];
-  return IDIOMAS.find((codigo) => codigo === prefijo) || "es";
-};
+export const CLAVES = [...PAGINAS, ...PROYECTOS].map(({ clave }) => clave);
 
-export const IDIOMA = leerIdioma();
-
-export const PROYECTOS = ["bideplus", "gasolinera-plus", "plusa", "ygarchive", "zalbi", "galdutakoak"] as const;
-export type ClaveProyecto = (typeof PROYECTOS)[number];
-
-export const SECCIONES = ["proyectos", "recorrido", "medios", "investigacion", "servicios", "sobre-mi"] as const;
-export type ClaveSeccion = (typeof SECCIONES)[number];
-
-export type Clave = "inicio" | "contacto" | "legal" | ClaveSeccion | ClaveProyecto;
-export const CLAVES: Clave[] = ["inicio", ...SECCIONES, "contacto", "legal", ...PROYECTOS];
-
-export const ruta = (clave: Clave, idioma: Idioma = IDIOMA) => {
-  let base = "/";
-  if (idioma !== "es") {
-    base = `/${idioma}/`;
-  }
+export const ruta = (clave: string, idioma: Idioma = IDIOMA) => {
   if (clave === "inicio") {
-    return base;
+    return raiz(idioma);
   }
-  return `${base}${clave}/`;
+  return `${raiz(idioma)}${clave}/`;
 };
 
 // La página que corresponde a una dirección, o null si no es de esta web (papers, PDF, otros dominios…)
-export const claveDe = (direccion: string): Clave | null => CLAVES.find((clave) => ruta(clave) === direccion || ruta(clave) === `${direccion}/`) || null;
-
-export const esProyecto = (clave: string): clave is ClaveProyecto => (PROYECTOS as readonly string[]).includes(clave);
+export const claveDe = (direccion: string) => CLAVES.find((clave) => ruta(clave) === direccion || ruta(clave) === `${direccion}/`) || null;

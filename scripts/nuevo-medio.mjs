@@ -6,10 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline/promises";
-import { fileURLToPath } from "node:url";
+import { DATOS, IDIOMAS, RAIZ, SITIO } from "./sitio.mjs";
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const JSON_RUTA = path.join(RAIZ, "src", "data", "medios.json");
+const JSON_RUTA = path.join(DATOS, "medios.json");
 const FOTOS = path.join(RAIZ, "public", "img", "medios");
 const TIPOS = { 1: "tv", 2: "prensa", 3: "podcast", 4: "charla", 5: "redes" };
 
@@ -48,29 +47,26 @@ try {
   let fecha;
   while (!fecha) fecha = leerFecha(await preguntar("Fecha (20/12/2026 o 2026-12-20): ", { obligatorio: true }));
 
-  const tituloEs = await preguntar("Título en castellano: ", { obligatorio: true });
-  const tituloEu = await preguntar("  Título en euskera (Enter = igual): ");
-  const tituloEn = await preguntar("  Título en inglés (Enter = igual): ");
-  const resumenEs = await preguntar("Resumen en castellano (1-2 frases, Enter para omitir): ");
-  const resumenEu = resumenEs ? await preguntar("  Resumen en euskera (Enter = igual): ") : "";
-  const resumenEn = resumenEs ? await preguntar("  Resumen en inglés (Enter = igual): ") : "";
+  const titulo = {};
+  for (const { codigo, nombre } of SITIO.idiomas) {
+    const principal = codigo === IDIOMAS[0];
+    titulo[codigo] = await preguntar(`Título en ${nombre.toLowerCase()}${principal ? "" : " (Enter = igual)"}: `, { obligatorio: principal });
+    titulo[codigo] ||= titulo[IDIOMAS[0]];
+  }
   const titular = await preguntar("Titular tal como salió publicado, sale en grande (Enter para omitir): ");
   const lengua = titular ? await preguntar("  ¿En qué idioma está? es, eu, fr… (Enter si es castellano): ") : "";
   const resalta = titular ? await preguntar("  Trozo del titular para subrayar, copiado igual (Enter para omitir): ") : "";
-  const producto = await preguntar("¿Habla de un producto? gasolinera-plus, bide-plus… (Enter para omitir): ");
   const enlace = await preguntar("Enlace al artículo o vídeo (Enter para omitir): ");
   const destacado = (await preguntar("¿Destacarla como la principal aunque haya algo más reciente? (s/N): ")).toLowerCase() === "s";
   const foto = await preguntar("Ruta de la foto en tu ordenador (Enter para omitir): ");
   const credito = foto ? await preguntar("Crédito de la foto (p. ej. Foto: Nombre / Medio, Enter para omitir): ") : "";
 
   const entrada = { tipo, medio, fecha };
-  entrada.titulo = { es: tituloEs, eu: tituloEu || tituloEs, en: tituloEn || tituloEs };
-  if (resumenEs) entrada.resumen = { es: resumenEs, eu: resumenEu || resumenEs, en: resumenEn || resumenEs };
+  entrada.titulo = titulo;
   if (titular) entrada.titular = titular;
   if (titular) entrada.lengua = lengua || "es";
   if (resalta) entrada.resalta = resalta;
   if (enlace) entrada.enlace = enlace;
-  if (producto) entrada.producto = producto;
   if (destacado) entrada.destacado = true;
 
   if (foto) {
@@ -86,7 +82,7 @@ try {
 
   lista.unshift(entrada);
   fs.writeFileSync(JSON_RUTA, JSON.stringify(lista, null, 2) + "\n");
-  console.log(`\nListo: "${tituloEs}" añadida. Se ordena sola por fecha.`);
+  console.log(`\nListo: "${titulo[IDIOMAS[0]]}" añadida. Se ordena sola por fecha.`);
   console.log("Para publicarla: git add -A && git commit -m \"Nueva aparición en medios\" && git push\n");
 } catch (error) {
   console.error(`\nNo se ha guardado nada: ${error.message}`);

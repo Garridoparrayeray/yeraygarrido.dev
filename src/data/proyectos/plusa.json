@@ -1,0 +1,109 @@
+{
+  "orden": 3,
+  "grupo": "propio",
+  "nombre": "Plusa",
+  "ano": "2026",
+  "tipo": {
+    "es": "Marca y lanzador",
+    "eu": "Marka eta abiarazlea",
+    "en": "Brand and launcher"
+  },
+  "lema": {
+    "es": "La casa de mis apps: una marca, un lanzador y un panel para cuidar de todas.",
+    "eu": "Nire appen etxea: marka bat, abiarazle bat eta denak zaintzeko panel bat.",
+    "en": "The home of my apps: one brand, one launcher and one panel to look after them all."
+  },
+  "que": {
+    "es": "Reúne en un solo icono las apps que usas y los atajos que más miras. Por detrás tiene un panel privado desde el que las llevo todas.",
+    "eu": "Erabiltzen dituzun appak eta gehien begiratzen dituzun lasterbideak ikono bakar batean biltzen ditu. Atzean panel pribatu bat du, handik eramaten ditut denak.",
+    "en": "It gathers the apps you use and the shortcuts you check most behind a single icon. Behind the scenes, a private panel lets me run them all."
+  },
+  "enlaces": [
+    {
+      "tipo": "visitar",
+      "destino": "https://plusa.es/"
+    }
+  ],
+  "foto": "/img/web/app-plusa-inicio.webp",
+  "familia": true,
+  "hace": [
+    {
+      "titulo": {
+        "es": "Solo lo que usas",
+        "eu": "Erabiltzen duzuna bakarrik",
+        "en": "Only what you use"
+      },
+      "texto": {
+        "es": "Marcas las apps que quieres llevar y el logo enciende sus piezas.",
+        "eu": "Eraman nahi dituzun appak markatzen dituzu, eta logoak haien piezak pizten ditu.",
+        "en": "Pick the apps you want to carry and the logo lights up their pieces."
+      },
+      "pantalla": "/img/web/app-plusa-elegir.webp"
+    },
+    {
+      "titulo": {
+        "es": "Directo a tu pantalla",
+        "eu": "Zuzenean zure pantailara",
+        "en": "Straight to your screen"
+      },
+      "texto": {
+        "es": "Guardas atajos a lo que más miras: tu parada, tus avisos o el mapa de precios.",
+        "eu": "Gehien begiratzen duzunerako lasterbideak gordetzen dituzu: zure geltokia, zure abisuak edo prezioen mapa.",
+        "en": "Save shortcuts to what you check most: your stop, your alerts or the price map."
+      },
+      "pantalla": "/img/web/app-plusa-atajos.webp"
+    },
+    {
+      "titulo": {
+        "es": "Un solo icono",
+        "eu": "Ikono bakarra",
+        "en": "A single icon"
+      },
+      "texto": {
+        "es": "Tu inicio, en cuadrícula o en lista, con lo tuyo y nada más.",
+        "eu": "Zure hasiera, saretan edo zerrendan, zurearekin eta besterik ez.",
+        "en": "Your home screen, as a grid or a list, with your things and nothing else."
+      },
+      "pantalla": "/img/web/app-plusa-inicio.webp"
+    }
+  ],
+  "nace": [
+    {
+      "titulo": {
+        "es": "El problema",
+        "eu": "Arazoa",
+        "en": "The problem"
+      },
+      "texto": {
+        "es": "Bide+ y Gasolinera+ ya estaban en marcha, cada una por su lado.",
+        "eu": "Bide+ eta Gasolinera+ martxan zeuden jada, bakoitza bere aldetik.",
+        "en": "Bide+ and Gasolinera+ were already running, each on its own."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo que hice",
+        "eu": "Egin nuena",
+        "en": "What I did"
+      },
+      "texto": {
+        "es": "Una sola marca, las mismas reglas para todas y un único sitio para cuidarlas.",
+        "eu": "Marka bakarra, arau berak denentzat eta denak zaintzeko leku bakarra.",
+        "en": "One brand, the same rules for all of them and a single place to look after them."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo siguiente",
+        "eu": "Hurrengoa",
+        "en": "What's next"
+      },
+      "texto": {
+        "es": "Próximamente, Gastro+ y Gastro+ Business, mis proyectos para DEMA Enpresari Bizkaia. Una, para encontrar bares y restaurantes accesibles, sin gluten o con horas tranquilas. La otra, para los locales.",
+        "eu": "Laster, Gastro+ eta Gastro+ Business, DEMA Enpresari Bizkaiarako nire proiektuak. Bata, taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak aurkitzeko. Bestea, lokalentzat.",
+        "en": "Coming soon, Gastro+ and Gastro+ Business, my projects for DEMA Enpresari Bizkaia. One finds bars and restaurants that are accessible, gluten-free or have quiet hours. The other is for the venues."
+      }
+    }
+  ],
+  "schema": "https://plusa.es/#organization"
+}

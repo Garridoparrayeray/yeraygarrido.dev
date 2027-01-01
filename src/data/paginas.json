@@ -1,0 +1,118 @@
+[
+  {
+    "clave": "inicio",
+    "nombre": {
+      "es": "Inicio",
+      "eu": "Hasiera",
+      "en": "Home"
+    }
+  },
+  {
+    "clave": "proyectos",
+    "nombre": {
+      "es": "Proyectos",
+      "eu": "Proiektuak",
+      "en": "Projects"
+    },
+    "resumen": {
+      "es": "Lo publicado, lo de clientes y lo que está en marcha",
+      "eu": "Argitaratutakoak, bezeroenak eta martxan daudenak",
+      "en": "What's live, client work and what's under way"
+    },
+    "foto": "/img/web/app-bide-casa.webp",
+    "menu": true,
+    "coleccion": true
+  },
+  {
+    "clave": "recorrido",
+    "nombre": {
+      "es": "Recorrido",
+      "eu": "Ibilbidea",
+      "en": "Journey"
+    },
+    "resumen": {
+      "es": "De dónde vengo y qué viene ahora",
+      "eu": "Nondik natorren eta zer datorren orain",
+      "en": "Where I come from and what's next"
+    },
+    "foto": "/img/trayecto/bizkaibus-primera.webp",
+    "menu": true
+  },
+  {
+    "clave": "medios",
+    "nombre": {
+      "es": "Medios",
+      "eu": "Hedabideak",
+      "en": "Media"
+    },
+    "resumen": {
+      "es": "Lo que cuentan en la tele, la prensa y las redes",
+      "eu": "Telebistan, prentsan eta sareetan kontatzen dutena",
+      "en": "What they say on TV, in the press and online"
+    },
+    "foto": "/img/web/sudouest.webp",
+    "menu": true,
+    "coleccion": true
+  },
+  {
+    "clave": "investigacion",
+    "nombre": {
+      "es": "Investigación",
+      "eu": "Ikerketa",
+      "en": "Research"
+    },
+    "resumen": {
+      "es": "Mis trabajos, en abierto",
+      "eu": "Nire lanak, denon eskura",
+      "en": "My papers, open to everyone"
+    },
+    "foto": "/img/trayecto/paper-pareada.webp",
+    "coleccion": true
+  },
+  {
+    "clave": "servicios",
+    "nombre": {
+      "es": "Qué hago",
+      "eu": "Zer egiten dudan",
+      "en": "What I do"
+    },
+    "resumen": {
+      "es": "Webs, apps, programas de empresa y juegos",
+      "eu": "Webak, appak, enpresa-programak eta jokoak",
+      "en": "Websites, apps, business software and games"
+    },
+    "foto": "/img/web/web-zalbi-catalogo.webp"
+  },
+  {
+    "clave": "sobre-mi",
+    "nombre": {
+      "es": "Sobre mí",
+      "eu": "Niri buruz",
+      "en": "About me"
+    },
+    "resumen": {
+      "es": "Quién soy, mis estudios y mi CV",
+      "eu": "Nor naizen, nire ikasketak eta nire CVa",
+      "en": "Who I am, my studies and my CV"
+    },
+    "foto": "/img/web/retrato.webp",
+    "menu": true
+  },
+  {
+    "clave": "contacto",
+    "nombre": {
+      "es": "Contacto",
+      "eu": "Kontaktua",
+      "en": "Contact"
+    },
+    "menu": true
+  },
+  {
+    "clave": "legal",
+    "nombre": {
+      "es": "Aviso legal y privacidad",
+      "eu": "Lege-oharra eta pribatutasuna",
+      "en": "Legal notice and privacy"
+    }
+  }
+]

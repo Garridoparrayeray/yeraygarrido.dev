@@ -1,0 +1,79 @@
+{
+  "orden": 6,
+  "grupo": "cliente",
+  "nombre": "Galdutakoak",
+  "ano": "2026",
+  "tipo": {
+    "es": "Programa a medida",
+    "eu": "Neurrirako programa",
+    "en": "Custom software"
+  },
+  "lema": {
+    "es": "Los objetos perdidos del Ayuntamiento de Bermeo, de papel a pantalla.",
+    "eu": "Bermeoko Udaleko galdutako objektuak, paperetik pantailara.",
+    "en": "Bermeo Town Hall's lost property, from paper to screen."
+  },
+  "que": {
+    "es": "Lleva cada objeto desde que alguien lo entrega hasta que se devuelve, con su documento firmado, en euskera y castellano.",
+    "eu": "Objektu bakoitzari jarraitzen dio, norbaitek entregatzen duenetik itzuli arte, sinatutako dokumentuarekin, euskaraz eta gaztelaniaz.",
+    "en": "It follows each object from the moment someone hands it in until it's returned, with a signed document, in Basque and Spanish."
+  },
+  "enlaces": [
+    {
+      "tipo": "codigo",
+      "destino": "https://github.com/Garridoparrayeray/Talde14_Erronka_CIFPZornotzaLHII"
+    }
+  ],
+  "punto": "#355bff",
+  "fondo": "#2747b8",
+  "foto": "/img/web/web-bermeo-panel.webp",
+  "web": "/img/web/web-bermeo-panel.webp",
+  "cifras": [
+    {
+      "valor": "23",
+      "texto": {
+        "es": "pantallas para el personal",
+        "eu": "pantaila langileentzat",
+        "en": "screens for staff"
+      }
+    },
+    {
+      "valor": "9",
+      "texto": {
+        "es": "módulos",
+        "eu": "modulu",
+        "en": "modules"
+      }
+    }
+  ],
+  "nace": [
+    {
+      "titulo": {
+        "es": "El problema",
+        "eu": "Arazoa",
+        "en": "The problem"
+      },
+      "texto": {
+        "es": "El servicio necesitaba pasar a digital. Fue un reto de clase en el CIFP Zornotza con un cliente de verdad.",
+        "eu": "Zerbitzuak digitalera pasatu beharra zuen. CIFP Zornotzako klaseko erronka bat izan zen, benetako bezero batekin.",
+        "en": "The service needed to go digital. It was a class challenge at CIFP Zornotza with a real client."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo que hice",
+        "eu": "Egin nuena",
+        "en": "What I did"
+      },
+      "texto": {
+        "es": "Lo hicimos entre dos. Eder Martin, el portal para la ciudadanía. Yo, la aplicación del personal y la puesta en marcha.",
+        "eu": "Bion artean egin genuen. Eder Martinek, herritarrentzako ataria. Nik, langileen aplikazioa eta dena martxan jartzea.",
+        "en": "There were two of us. Eder Martin built the public portal. I built the staff application and got everything up and running."
+      }
+    }
+  ],
+  "mas": [
+    "/img/web/web-bermeo-portal.webp"
+  ],
+  "schema": "https://yeraygarrido.dev/galdutakoak/#code"
+}
