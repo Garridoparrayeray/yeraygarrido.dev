@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { medida } from "./medida";
 import { conMiles, loc } from "./idioma";
 import type { Proyecto } from "./proyectos";
 import { PAGINAS, pagina, ruta } from "./rutas";
@@ -20,7 +21,8 @@ export function Foto({ src, alt = "", clase, ansiosa = false, ver = false }: { s
   if (ver) {
     abre = { "data-ver": "", role: "button", tabIndex: 0 };
   }
-  return <img src={src} alt={alt} className={clase} loading={carga} fetchPriority={prisa} decoding="async" draggable={false} {...abre} />;
+  const [ancho, alto] = medida(src);
+  return <img src={src} alt={alt} width={ancho} height={alto} className={clase} loading={carga} fetchPriority={prisa} decoding="async" draggable={false} {...abre} />;
 }
 
 export function Enlace({ href, children, clase = "enl" }: { href: string; children: ReactNode; clase?: string }) {

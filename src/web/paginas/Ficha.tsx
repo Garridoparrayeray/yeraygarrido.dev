@@ -2,6 +2,7 @@ import { Cuando } from "../Cuando";
 import { Directo } from "../Directo";
 import { conMiles, loc } from "../idioma";
 import { Nombre, Rotor, Rueda } from "../logo";
+import { forma } from "../medida";
 import { APARICIONES } from "../medios";
 import { Acciones, Carril, Foto, Movil } from "../piezas";
 import { FAMILIA, siguiente, type Proyecto } from "../proyectos";
@@ -68,7 +69,7 @@ export function Ficha({ p }: { p: Proyecto }) {
         <div className="tramo">
           <h2>{T.ficha.cuentan}</h2>
           <div className="apar">{cuentan.map((item) => (
-            <a key={item.id} href={ruta("medios")}>
+            <a key={item.id} href={ruta("medios")} style={forma(item.imagen)}>
               {item.imagen && <div className="marco fija"><Foto src={item.imagen} /></div>}
               <strong>{item.medio}</strong>
               <span>{item.titulo}</span>
@@ -77,7 +78,7 @@ export function Ficha({ p }: { p: Proyecto }) {
           ))}</div>
         </div>
       )}
-      {p.mas && <div className="mas" data-grupo="">{p.mas.map((src) => <div key={src} className="marco fija"><Foto src={src} alt={loc(p.masAlt) || alt} ver /></div>)}</div>}
+      {p.mas && <div className="mas" data-grupo="">{p.mas.map((src) => <div key={src} className="marco fija" style={forma(src)}><Foto src={src} alt={loc(p.masAlt) || alt} ver /></div>)}</div>}
       {p.donde && <div className="nota"><h2>{T.ficha.prueba}</h2><div><p className="entra">{loc(p.donde)}</p><Acciones p={p} /></div></div>}
       <a className="otro" href={ruta(otro.clave)}><span>{T.ficha.siguiente}</span><strong><Nombre de={otro.nombre} /></strong></a>
     </main>

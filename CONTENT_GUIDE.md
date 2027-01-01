@@ -16,7 +16,7 @@ Todo el contenido está en `src/data/`. El código de `src/web/` solo lo pinta: 
 | **Destacarlo en la portada** | Le pongo `portada` en su archivo (foto, móvil y qué cifra). Sin `portada`, no sale |
 | **Añadir una aparición en medios** | `npm run medio` (ver «Medios», al final) |
 | **El recorrido y lo que viene** | `src/data/recorrido.json`. `"estado": "marcha"` es lo que estoy haciendo; cuando salga, quito el estado y pongo `cuando`. Solo puede haber un `"estado": "hoy"` |
-| **Las fotos mías** | `src/data/fotos.json`: `imagen`, `forma` (`ancha`, `alta` o `cuadrada`) y `pie`. Con `"portada": true` van al carrete de la portada |
+| **Las fotos mías** | `src/data/fotos.json`: `imagen` y `pie`. Cada foto sale entera, con su propia forma. Con `"portada": true` van al carrete de la portada |
 | **Las apps del logo de Plusa** | `src/data/familia.json`: una por sitio. Con `pagina` coge el nombre y el color de su proyecto; sin ella sale «Próximamente» |
 | **Para qué me escriben** | `src/data/contacto.json`. Con `"muestra": "calendario"` sale la agenda y con `"correo"` solo se pide el correo. Se enlaza así: `/contacto/#prensa` |
 | **Lo que ofrezco** | `src/data/servicios.json` |

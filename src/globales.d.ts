@@ -8,3 +8,9 @@ declare module "*&lista" {
   const lista: unknown;
   export default lista;
 }
+
+// El ancho y el alto de cada foto de src/data (scripts/medidas.mjs)
+declare module "virtual:medidas" {
+  const medidas: Record<string, [number, number]>;
+  export default medidas;
+}

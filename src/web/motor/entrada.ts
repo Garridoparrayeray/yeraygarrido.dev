@@ -60,7 +60,7 @@ export const pintarEntrada = (e: Entrada, p: number, sx: number, sy: number, cab
     e.ventana.style.setProperty("--velo", (0.8 * tope((p - 0.54) / 0.12)).toFixed(3));
   }
   e.dentro.style.opacity = tope((r / r0 - 1.15) / 2.6).toFixed(3);
-  e.dentro.style.transform = `translate(${(tx + sx * -12).toFixed(1)}px,${(ty + sy * -8).toFixed(1)}px) scale(${(1.1 - 0.07 * tope((p - 0.1) / 0.9)).toFixed(4)})`;
+  e.dentro.style.transform = `translate(${(tx + sx * -12 * vaiven).toFixed(1)}px,${(ty + sy * -8 * vaiven).toFixed(1)}px) scale(${(1.1 - 0.096 * tope((p - 0.1) / 0.5)).toFixed(4)})`;
   e.firma.style.opacity = (1 - tope((p - 0.03) / 0.1)).toFixed(3);
   e.titular.classList.toggle("ver", p > 0.5);
   if (!movil) {
