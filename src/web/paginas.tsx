@@ -9,6 +9,7 @@ import { FICHAS, PLAY, ficha } from "./proyectos";
 import { LEGAL } from "./legal";
 import { Carta, Cuenta, Directas, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, foto, textoEnlace } from "./piezas";
 import { Reserva } from "./Reserva";
+import { Nombre, Rotor, Rueda } from "./Rueda";
 import { sumar, useUso } from "./uso";
 
 type Texto = string | Partial<Record<Idioma, string>>;
@@ -26,11 +27,11 @@ const PAPELES = ["memoria-bide-eta", "three-layer-method", "paired-evaluation", 
 const ACIERTOS = [64, 39, 16];
 // En el índice de la portada, la foto que asoma junto al ratón
 const ASOMAN: Record<ClaveSeccion, string> = {
-  proyectos: foto("plusa-1"),
+  proyectos: foto("app-bide-casa"),
   recorrido: "/img/trayecto/bizkaibus-primera.webp",
   medios: foto("sudouest"),
   investigacion: "/img/trayecto/paper-pareada.webp",
-  servicios: foto("zalbi-1"),
+  servicios: foto("web-zalbi-catalogo"),
   "sobre-mi": foto("retrato"),
 };
 const PRENSA = APARICIONES.filter((item) => item.tipo !== "redes");
@@ -148,22 +149,27 @@ export function Inicio() {
 
       <section className="pro">
         <div>
-          <h2>Bide+</h2>
+          <h2><Nombre de="Bide+" /></h2>
           <p className="entra">{ficha("bideplus").lema}</p>
           <div className="dato"><p><b>{conMiles(uso["bide-plus"].visitors)}</b><span>{T.ficha.usuarios}</span></p><p><b>32</b><span>{T.inicio.redes}</span></p></div>
           <Enlaces><Enlace href={ruta("bideplus")}>{T.inicio.funciona}</Enlace><Enlace href="https://www.bideplus.eus/">{T.ficha.abrir} Bide+</Enlace></Enlaces>
         </div>
-        <div className="caja"><div className="marco"><Foto src={foto("parada")} alt={T.inicio.fotoParada} /></div><Movil nombre="bide-2" clase="esq izq" alt={`${T.ficha.pantalla} Bide+`} /></div>
+        <div className="caja"><div className="marco"><Foto src={foto("parada")} alt={T.inicio.fotoParada} ver /></div><Movil nombre="app-bide-parada" clase="esq izq" alt={`${T.ficha.pantalla} Bide+`} /></div>
       </section>
 
       <section className="pro inv">
         <div>
-          <h2>Gasolinera+</h2>
+          <h2><Nombre de="Gasolinera+" /></h2>
           <p className="entra">{ficha("gasolinera-plus").lema}</p>
           <div className="dato"><p><b>{conMiles(uso["gasolinera-plus"].visitors)}</b><span>{T.ficha.usuarios}</span></p><p><b>4</b><span>{T.inicio.paises}</span></p></div>
           <Enlaces><Enlace href={ruta("gasolinera-plus")}>{T.inicio.funciona}</Enlace><Enlace href={PLAY}>Google Play</Enlace></Enlaces>
         </div>
-        <div className="caja"><div className="marco"><Foto src={foto("grabacion-2")} alt={T.inicio.fotoGas} /></div><Movil nombre="gas-1" clase="esq" alt={`${T.ficha.pantalla} Gasolinera+`} /></div>
+        <div className="caja"><div className="marco"><Foto src={foto("grabacion-2")} alt={T.inicio.fotoGas} ver /></div><Movil nombre="app-gas-lista" clase="esq" alt={`${T.ficha.pantalla} Gasolinera+`} /></div>
+      </section>
+
+      <section className="casa-plusa" data-claro="">
+        <div><h2>Plusa</h2><p className="entra">{T.plusa.texto}</p><Enlaces><Enlace href={ruta("plusa")}>{T.plusa.ver}</Enlace></Enlaces></div>
+        <Rueda />
       </section>
 
       <section className="tira">
@@ -180,7 +186,7 @@ export function Inicio() {
 
       <section className="rollo">
         <div><h2>{T.sobre.fotosTitulo}</h2><Enlace href={ruta("ygarchive")}>{T.sobre.verFotos}</Enlace></div>
-        <ul tabIndex={0} aria-label={T.sobre.fotosTitulo}>{FOTOS.filter((f) => f.portada).map((f) => <li key={f.imagen} className={f.forma}><Foto src={f.imagen} alt={loc(f.pie)} /></li>)}</ul>
+        <ul data-grupo="" aria-label={T.sobre.fotosTitulo}>{FOTOS.filter((f) => f.portada).map((f) => <li key={f.imagen} className={f.forma}><Foto src={f.imagen} alt={loc(f.pie)} ver /></li>)}</ul>
       </section>
 
       <section className="oscura" data-claro="">
@@ -209,7 +215,7 @@ function Filas({ claves }: { claves: ClaveProyecto[] }) {
         if (p.uso) {
           dato = `${conMiles(sumar(uso, p.uso, "visitors"))} ${T.proyectos.alMes}`;
         }
-        return <li key={clave}><a href={ruta(clave)} data-foto={foto(p.foto)}><strong>{p.nombre}</strong><span>{p.tipo}</span><span>{dato}</span></a></li>;
+        return <li key={clave}><a href={ruta(clave)} data-foto={foto(p.foto)}><strong><Nombre de={p.nombre} /></strong><span>{p.tipo}</span><span>{dato}</span></a></li>;
       })}
     </ul>
   );
@@ -265,11 +271,12 @@ export function Ficha({ clave }: { clave: ClaveProyecto }) {
   return (
     <main className="pag">
       <div className="cabe">
-        <div><h1 className={clase}>{p.nombre}</h1><p className="entra">{p.lema}</p></div>
+        <div><h1 className={clase}><Nombre de={p.nombre} /></h1><p className="entra">{p.lema}</p></div>
         <Enlaces>{p.enlaces.map((enlace) => <Enlace key={enlace.destino} href={enlace.destino}>{textoEnlace(enlace, p.nombre)}</Enlace>)}</Enlaces>
       </div>
-      {p.moviles && <div className="lamina" style={{ background: p.fondo }}>{p.moviles.map((nombre) => <Movil key={nombre} nombre={nombre} />)}</div>}
-      {p.web && <div className="lamina ancha" style={{ background: p.fondo }}><div className="web"><Foto src={foto(p.web)} alt={`${T.ficha.pantalla} ${p.nombre}`} ansiosa /></div></div>}
+      {clave === "plusa" && <div className="lamina familia"><Rueda /></div>}
+      {p.moviles && <div className="lamina" data-grupo="" style={{ background: p.fondo }}><Rotor encendida={p.pieza} color={p.luz} clase="detras" />{p.moviles.map((nombre, i) => <Movil key={nombre} nombre={nombre} clase={`m${i + 1}`} alt={`${T.ficha.pantalla} ${p.nombre}`} ver />)}</div>}
+      {p.web && <div className="lamina ancha" data-grupo="" style={{ background: p.fondo }}><div className="web"><Foto src={foto(p.web)} alt={`${T.ficha.pantalla} ${p.nombre}`} ansiosa ver /></div>{p.movil && <Movil nombre={p.movil} clase="junto-a" alt={`${T.ficha.pantalla} ${p.nombre}`} ver />}</div>}
       {(p.uso || p.cifras.length > 0) && (
         <div className="cifras">
           {p.uso && <p><b>{conMiles(sumar(uso, p.uso, "visitors"))}</b><span>{usuarios}</span></p>}
@@ -284,16 +291,16 @@ export function Ficha({ clave }: { clave: ClaveProyecto }) {
         <div className="tramo">
           <h2>{T.ficha.hace}</h2>
           <div className="hace-app">
-            <ol>{p.hace.map(([titulo, texto], i) => (
-              <li key={titulo}><h3>{titulo}</h3><p>{texto}</p><div className="solo-movil"><Movil nombre={p.pantallas![i]} alt={titulo} /></div></li>
+            <ol data-grupo="">{p.hace.map(([titulo, texto], i) => (
+              <li key={titulo}><h3>{titulo}</h3><p>{texto}</p><div className="solo-movil"><Movil nombre={p.pantallas![i]} alt={titulo} ver /></div></li>
             ))}</ol>
             <div className="fijo" aria-hidden="true"><div className="movil grande">{p.pantallas.map((nombre, i) => <img key={nombre} src={foto(nombre)} alt="" className={i === 0 ? "on" : ""} loading="lazy" decoding="async" />)}</div></div>
           </div>
         </div>
       )}
       <div className="tramo"><h2>{T.ficha.nace}</h2><ul className="pasos sin">{p.nace.map(([titulo, texto]) => <li key={titulo}><h3>{titulo}</h3><p>{texto}</p></li>)}</ul></div>
-      {p.mas && <div className="mas">{p.mas.map((nombre) => <div key={nombre} className="marco fija"><Foto src={foto(nombre)} alt={altMas} /></div>)}</div>}
-      <a className="otro" href={ruta(p.siguiente)}><span>{T.ficha.siguiente}</span><strong>{FICHAS[p.siguiente].nombre}</strong></a>
+      {p.mas && <div className="mas" data-grupo="">{p.mas.map((nombre) => <div key={nombre} className="marco fija"><Foto src={foto(nombre)} alt={altMas} ver /></div>)}</div>}
+      <a className="otro" href={ruta(p.siguiente)}><span>{T.ficha.siguiente}</span><strong><Nombre de={FICHAS[p.siguiente].nombre} /></strong></a>
     </main>
   );
 }
@@ -309,13 +316,13 @@ export function Recorrido() {
           <p className="entra">{T.recorrido.entrada}</p>
           <div className="testigo" aria-hidden="true">{HITOS.map((hito, i) => hito.foto && <img key={i} src={hito.foto} data-hito={i} alt="" fetchPriority="low" decoding="async" />)}</div>
         </div>
-        <ol className="linea-t">
+        <ol className="linea-t" data-grupo="">
           <li className="hecho" aria-hidden="true" />
           {HITOS.map((hito, i) => (
             <li key={i} className={claseHito(hito)}>
               <b>{cuandoHito(hito)}</b><strong>{tituloHito(hito)}</strong>
               <p>{loc(hito.texto)} {hito.pagina && <a className="enl chico" href={ruta(hito.pagina as Clave)}>{T.recorrido.mas}</a>}</p>
-              {hito.foto && <figure className="suya"><Foto src={hito.foto} alt={tituloHito(hito)} />{hito.credito && <figcaption>{hito.credito}</figcaption>}</figure>}
+              {hito.foto && <figure className="suya"><Foto src={hito.foto} alt={tituloHito(hito)} ver />{hito.credito && <figcaption>{hito.credito}</figcaption>}</figure>}
             </li>
           ))}
         </ol>
@@ -366,7 +373,7 @@ export function Medios() {
                 {item.traduccion && <p className="fino">{item.traduccion[IDIOMA]}</p>}
                 {item.enlace && <Enlaces><Enlace href={item.enlace}>{T.medios.leer(item.medio)}</Enlace></Enlaces>}
               </div>
-              {item.imagen && <figure><div className="marco fija"><Foto src={item.imagen} alt={item.titulo[IDIOMA]} /></div>{item.credito && <figcaption>{item.credito[IDIOMA]}</figcaption>}</figure>}
+              {item.imagen && <figure><div className="marco fija"><Foto src={item.imagen} alt={item.titulo[IDIOMA]} ver /></div>{item.credito && <figcaption>{item.credito[IDIOMA]}</figcaption>}</figure>}
             </article>
           ))}
         </div>
@@ -432,17 +439,17 @@ export function SobreMi() {
           {T.sobre.parrafos.map((texto) => <p key={texto} className="entra">{texto}</p>)}
           <Enlaces><Enlace href={CV}>{T.sobre.cv}</Enlace><Enlace href={ruta("recorrido")}>{T.sobre.verRecorrido}</Enlace></Enlaces>
         </div>
-        <div className="marco"><Foto src={foto("retrato")} alt={T.sobre.foto} ansiosa /></div>
+        <div className="marco"><Foto src={foto("retrato")} alt={T.sobre.foto} ansiosa ver /></div>
       </div>
       <div className="tramo formacion">
-        <figure><div className="marco"><Foto src={foto("urduliz")} alt={T.sobre.fotoUrduliz} /></div><figcaption>{T.sobre.pieUrduliz}</figcaption></figure>
+        <figure><div className="marco"><Foto src={foto("urduliz")} alt={T.sobre.fotoUrduliz} ver /></div><figcaption>{T.sobre.pieUrduliz}</figcaption></figure>
         <div><h2>{T.sobre.estudios}</h2><ul className="pasos sin">{T.sobre.lista.map(([ano, texto]) => <li key={ano}><h3>{ano}</h3><p>{texto}</p></li>)}</ul></div>
       </div>
       <div className="tramo">
         <div className="junto"><div><h2>{T.sobre.fotosTitulo}</h2><p className="entra">{T.sobre.fotos}</p></div><Enlace href={ruta("ygarchive")}>{T.sobre.verFotos}</Enlace></div>
-        <div className="fotos">{FOTOS.filter((f) => !f.portada).map((f) => (
+        <div className="fotos" data-grupo="">{FOTOS.filter((f) => !f.portada).map((f) => (
           <figure key={f.imagen} className={f.forma}>
-            <div className="marco fija"><Foto src={f.imagen} alt={loc(f.pie)} /></div>
+            <div className="marco fija"><Foto src={f.imagen} alt={loc(f.pie)} ver /></div>
             <figcaption>{loc(f.pie)}{f.credito && <small>{f.credito}</small>}</figcaption>
           </figure>
         ))}</div>

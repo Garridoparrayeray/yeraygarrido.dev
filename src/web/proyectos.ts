@@ -1,3 +1,4 @@
+import type { Pieza } from "./Rueda";
 import { IDIOMA, type ClaveProyecto, type Idioma } from "./rutas";
 
 // Lo que se enseña en la página de cada proyecto. Las cifras de uso llegan en directo (uso.ts).
@@ -18,8 +19,11 @@ export type Proyecto = {
   ano: string;
   foto: string;
   fondo?: string;
+  pieza?: Pieza; // la pieza del logo de Plusa que se enciende en su página
+  luz?: string;
   moviles?: string[];
   web?: string;
+  movil?: string;
   pantallas?: string[];
   mas?: string[];
   uso?: App[];
@@ -34,10 +38,11 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
   bideplus: {
     nombre: "Bide+",
     ano: "2026",
-    foto: "bide-2",
+    foto: "app-bide-casa",
     fondo: "#01573c",
-    moviles: ["bide-3", "bide-2", "bide-4"],
-    pantallas: ["bide-2", "bide-3", "bide-4", "bide-5"],
+    pieza: "movilidad",
+    moviles: ["app-bide-ruta", "app-bide-parada", "app-bide-estado"],
+    pantallas: ["app-bide-parada", "app-bide-ruta", "app-bide-mapa", "app-bide-estado"],
     uso: ["bide-plus"],
     enlaces: [{ tipo: "abrir", destino: "https://www.bideplus.eus/" }],
     siguiente: "gasolinera-plus",
@@ -49,9 +54,9 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         cifras: [["32", "redes de transporte"], ["4", "idiomas"]],
         hace: [
           ["Cuándo llega el próximo", "Las próximas salidas de tu parada, con los minutos reales y si va adelantado o con retraso."],
-          ["Tu viaje, parada a parada", "Dónde está tu vehículo ahora mismo, qué paradas ha pasado y cuánto falta hasta la tuya."],
-          ["La línea en el mapa", "El trazado completo, sus paradas, los horarios oficiales y los transbordos."],
-          ["Avisos de tus favoritos", "Las incidencias de tus líneas y paradas, en una sola pantalla."],
+          ["Cómo llegar", "Dices adónde vas y te da las opciones, con la hora, los transbordos y lo que cuesta."],
+          ["Las líneas en el mapa", "Enciendes las redes que quieras y ves sus líneas y sus paradas."],
+          ["Cómo va cada red", "Cuántos autobuses y trenes hay en directo y qué avisos ha dado cada operador."],
         ],
         nace: [
           ["El problema", "Una queja en casa. Con la app oficial de Bizkaibus costaba saber cuándo pasaba el siguiente autobús."],
@@ -66,9 +71,9 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         cifras: [["32", "garraio-sare"], ["4", "hizkuntza"]],
         hace: [
           ["Hurrengoa noiz datorren", "Zure geltokiko hurrengo irteerak, benetako minutuekin, eta aurreratuta edo atzeratuta datorren."],
-          ["Zure bidaia, geltokiz geltoki", "Non dagoen zure ibilgailua orain bertan, zein geltoki pasatu dituen eta zenbat falta den zurera iristeko."],
-          ["Linea mapan", "Ibilbide osoa, geltokiak, ordutegi ofizialak eta loturak."],
-          ["Zure gogokoen abisuak", "Zure linea eta geltokietako gorabeherak, pantaila bakarrean."],
+          ["Nola iritsi", "Nora zoazen esan, eta aukerak ematen dizkizu: ordua, aldaketak eta zenbat balio duen."],
+          ["Lineak mapan", "Nahi dituzun sareak piztu, eta haien lineak eta geltokiak ikusten dituzu."],
+          ["Nola dabilen sare bakoitza", "Zenbat autobus eta tren dauden zuzenean, eta operadore bakoitzak zer abisu eman dituen."],
         ],
         nace: [
           ["Arazoa", "Etxeko kexa bat. Bizkaibusen app ofizialarekin zaila zen hurrengo autobusa noiz pasatzen zen jakitea."],
@@ -83,9 +88,9 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         cifras: [["32", "transport networks"], ["4", "languages"]],
         hace: [
           ["When the next one is due", "Upcoming departures from your stop, with live minutes and whether it's early or late."],
-          ["Your trip, stop by stop", "Where your vehicle is right now, which stops it has passed and how long until yours."],
-          ["The line on the map", "The full route, its stops, official timetables and connections."],
-          ["Alerts for your favourites", "Service updates for your lines and stops, on a single screen."],
+          ["How to get there", "Say where you're going and it gives you the options, with times, changes and the fare."],
+          ["The lines on the map", "Switch on the networks you want and see their lines and stops."],
+          ["How each network is running", "How many buses and trains are live and what alerts each operator has issued."],
         ],
         nace: [
           ["The problem", "A complaint at home. With the official Bizkaibus app it was hard to know when the next bus was coming."],
@@ -100,8 +105,10 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
     ano: "2026",
     foto: "grabacion-2",
     fondo: "#ff7a1a",
-    moviles: ["gas-2", "gas-1", "gas-3"],
-    pantallas: ["gas-1", "gas-2", "gas-3", "gas-4"],
+    pieza: "energia",
+    luz: "#0a0a0c",
+    moviles: ["app-gas-ruta", "app-gas-lista", "app-gas-coche"],
+    pantallas: ["app-gas-lista", "app-gas-ruta", "app-gas-coche", "app-gas-precios"],
     uso: ["gasolinera-plus"],
     enlaces: [{ tipo: "abrir", destino: "https://gasolineraplus.app/" }, { tipo: "play", destino: PLAY }],
     siguiente: "plusa",
@@ -115,7 +122,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
           ["Las más baratas, cerca", "Lista y mapa en la misma pantalla, por carburante, distancia y horario."],
           ["Dónde parar en tu ruta", "Pones origen y destino, eliges si evitar peajes y ves las más baratas del camino."],
           ["Lo que gasta tu coche", "Apuntas los repostajes y te da el consumo real, el coste por kilómetro y el gasto del mes."],
-          ["Graba tu viaje", "Distancia y consumo de cada trayecto, sin crear una cuenta."],
+          ["Cómo va el precio", "El histórico de cada carburante y la media de cada provincia."],
         ],
         nace: [
           ["El problema", "Buscar gasolina barata solía ser abrir una app lenta, con anuncios o con precios viejos."],
@@ -132,7 +139,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
           ["Merkeenak, hurbil", "Zerrenda eta mapa pantaila berean, erregaiaren, distantziaren eta ordutegiaren arabera."],
           ["Non gelditu bidean", "Jatorria eta helmuga sartu, ordainsariak saihestu nahi dituzun aukeratu eta bideko merkeenak ikusten dituzu."],
           ["Zure autoak gastatzen duena", "Hornikuntzak idatzi eta benetako kontsumoa, kilometroko kostua eta hileko gastua ematen dizkizu."],
-          ["Grabatu zure bidaia", "Joan-etorri bakoitzaren distantzia eta kontsumoa, konturik sortu gabe."],
+          ["Prezioa nola doan", "Erregai bakoitzaren historikoa eta probintzia bakoitzeko batez bestekoa."],
         ],
         nace: [
           ["Arazoa", "Gasolina merkea bilatzeko, app motel bat ireki behar izaten zen, iragarkiekin edo prezio zaharrekin."],
@@ -149,7 +156,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
           ["The cheapest, nearby", "List and map on the same screen, by fuel, distance and opening hours."],
           ["Where to stop on your route", "Enter start and destination, choose whether to avoid tolls and see the cheapest along the way."],
           ["What your car uses", "Log your fill-ups and get real consumption, cost per kilometre and monthly spend."],
-          ["Record your trip", "Distance and consumption for each drive, with no account."],
+          ["How prices are moving", "The history of each fuel and the average for each province."],
         ],
         nace: [
           ["The problem", "Finding cheap petrol used to mean opening a slow app, full of ads or with old prices."],
@@ -162,10 +169,8 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
   plusa: {
     nombre: "Plusa",
     ano: "2026",
-    foto: "plusa-1",
-    fondo: "var(--bloque)",
-    moviles: ["plusa-2", "plusa-1", "plusa-3"],
-    pantallas: ["plusa-2", "plusa-3", "plusa-1"],
+    foto: "app-plusa-inicio",
+    pantallas: ["app-plusa-elegir", "app-plusa-atajos", "app-plusa-inicio"],
     uso: ["bide-plus", "gasolinera-plus"],
     enlaces: [{ tipo: "visitar", destino: "https://plusa.es/" }],
     siguiente: "ygarchive",
@@ -223,9 +228,10 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
   ygarchive: {
     nombre: "YGArchive",
     ano: "2026",
-    foto: "archivo-3",
-    fondo: "var(--bloque)",
-    web: "archivo-3",
+    foto: "web-archivo-tira",
+    fondo: "#d5c6b1",
+    web: "web-archivo-tira",
+    movil: "app-archivo",
     mas: ["mia-tigre-bosteza", "mia-elefantes"],
     enlaces: [{ tipo: "visitar", destino: "https://archive.yeraygarrido.dev/" }],
     siguiente: "zalbi",
@@ -256,10 +262,11 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
   zalbi: {
     nombre: "Zalbi",
     ano: "2026",
-    foto: "zalbi-1",
-    fondo: "#d5c6b1",
-    web: "zalbi-1",
-    mas: ["zalbi-2", "zalbi-3"],
+    foto: "web-zalbi-catalogo",
+    fondo: "#00a0e4",
+    web: "web-zalbi-catalogo",
+    movil: "app-zalbi",
+    mas: ["web-zalbi-productos", "web-zalbi-eventos"],
     enlaces: [{ tipo: "visitar", destino: "https://zalbi.eu/" }],
     siguiente: "galdutakoak",
     textos: {
@@ -301,10 +308,10 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
   galdutakoak: {
     nombre: "Galdutakoak",
     ano: "2026",
-    foto: "bermeo-1",
-    fondo: "#d5c6b1",
-    web: "bermeo-1",
-    mas: ["bermeo-2"],
+    foto: "web-bermeo-panel",
+    fondo: "#2747b8",
+    web: "web-bermeo-panel",
+    mas: ["web-bermeo-portal"],
     enlaces: [{ tipo: "codigo", destino: "https://github.com/Garridoparrayeray/Talde14_Erronka_CIFPZornotzaLHII" }],
     siguiente: "bideplus",
     textos: {

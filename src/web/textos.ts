@@ -37,6 +37,8 @@ const es = {
     escribirme: "Escribirme",
   },
   proyectos: { mios: "Mis productos", otros: "Para otros", marcha: "En marcha", mas: "Otras cosas que he hecho", alMes: "al mes", pronto: "Pronto", codigo: "Código" },
+  visor: { titulo: "Foto ampliada", anterior: "Foto anterior", siguiente: "Foto siguiente" },
+  plusa: { texto: "La casa de mis apps. Cada pieza del logo es una de ellas.", girar: "Girar el logo de Plusa", ver: "Conocer Plusa" },
   ficha: {
     usuarios: "usuarios al mes",
     visitas: "visitas al mes",
@@ -173,6 +175,8 @@ const eu: Textos = {
     escribirme: "Idatzi niri",
   },
   proyectos: { mios: "Nire produktuak", otros: "Besteentzat", marcha: "Martxan", mas: "Egin ditudan beste gauza batzuk", alMes: "hilean", pronto: "Laster", codigo: "Kodea" },
+  visor: { titulo: "Argazkia handituta", anterior: "Aurreko argazkia", siguiente: "Hurrengo argazkia" },
+  plusa: { texto: "Nire appen etxea. Logoaren pieza bakoitza haietako bat da.", girar: "Plusaren logoa biratu", ver: "Plusa ezagutu" },
   ficha: {
     usuarios: "erabiltzaile hilean",
     visitas: "bisita hilean",
@@ -307,6 +311,8 @@ const en: Textos = {
     escribirme: "Write to me",
   },
   proyectos: { mios: "My products", otros: "For others", marcha: "Under way", mas: "Other things I have made", alMes: "a month", pronto: "Soon", codigo: "Code" },
+  visor: { titulo: "Enlarged photo", anterior: "Previous photo", siguiente: "Next photo" },
+  plusa: { texto: "The home of my apps. Each piece of the logo is one of them.", girar: "Spin the Plusa logo", ver: "Meet Plusa" },
   ficha: {
     usuarios: "users a month",
     visitas: "visits a month",
