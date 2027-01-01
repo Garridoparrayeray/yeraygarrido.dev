@@ -46,7 +46,7 @@ function staticSubdirIndexPlugin(): Plugin {
 }
 
 function casosTrayectoPlugin(): Plugin {
-  const rutaCaso = /^\/(?:(?:eu|en)\/)?(?:plusa|bideplus|gasolinera-plus|galdutakoak|ygarchive|proyectos|medios|legal)\/?$/;
+  const rutaCaso = /^\/(?:(?:eu|en)\/)?(?:bideplus|gasolinera-plus|plusa|ygarchive|zalbi|galdutakoak|proyectos|recorrido|medios|investigacion|servicios|sobre-mi|contacto|legal)\/?$/;
   const rutaInicio = /^\/(?:eu|en)\/?$/;
   return {
     name: 'casos-trayecto',
@@ -96,6 +96,11 @@ export default defineConfig(() => {
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
       proxy: {
+        '/api/uso': {
+          target: 'https://plusa.es',
+          changeOrigin: true,
+          rewrite: (ruta: string) => ruta.replace(/^\/api\/uso\?app=([a-z-]+).*$/, '/api/public/apps/$1/uso'),
+        },
         '/bide-api': {
           target: 'https://www.bideplus.eus',
           changeOrigin: true,

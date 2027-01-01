@@ -1,0 +1,19 @@
+[
+  {
+    "imagen": "/img/web/grabacion-2-ancha.webp",
+    "forma": "ancha",
+    "pie": { "es": "Enseñando Gasolinera+ para la tele", "eu": "Gasolinera+ erakusten, telebistarako", "en": "Showing Gasolinera+ for television" }
+  },
+  {
+    "imagen": "/img/web/urduliz.webp",
+    "forma": "alta",
+    "pie": { "es": "En el campus de 42 Urduliz", "eu": "42 Urdulizeko campusean", "en": "At the 42 Urduliz campus" },
+    "credito": "Fundación Telefónica"
+  },
+  {
+    "imagen": "/img/medios/2026-12-21-cifp-zornotza-bermeo.webp",
+    "forma": "ancha",
+    "pie": { "es": "Presentando el programa de Bermeo", "eu": "Bermeoko programa aurkezten", "en": "Presenting the Bermeo software" },
+    "credito": "CIFP Zornotza LHII"
+  }
+]

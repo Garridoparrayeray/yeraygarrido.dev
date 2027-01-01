@@ -1,0 +1,247 @@
+import { PUNTO } from "./piezas";
+
+// Todo lo que se mueve al bajar: la entrada por el punto del logo, las fotos, los móviles y la línea del recorrido.
+// React pinta las páginas; aquí solo se tocan estilos y clases.
+const $ = <E extends Element = HTMLElement>(selector: string, dentro: ParentNode = document) => dentro.querySelector<E>(selector);
+const $$ = <E extends Element = HTMLElement>(selector: string, dentro: ParentNode = document) => [...dentro.querySelectorAll<E>(selector)];
+const tope = (x: number) => Math.min(Math.max(x, 0), 1);
+const suave = (x: number) => x * x * (3 - 2 * x);
+
+export const quieto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type Entrada = { inicio: HTMLElement; escena: HTMLElement; letras: SVGElement; ventana: HTMLElement; dentro: HTMLElement; firma: HTMLElement; titular: HTMLElement };
+
+export const arrancar = () => {
+  const cabecera = $("#cabecera")!;
+  const marca = $("#marca")!;
+  const sinMover = quieto();
+  const nacido = performance.now();
+  let entrada: Entrada | null = null;
+  let paralajes: HTMLElement[] = [];
+  let moviles: HTMLElement[] = [];
+  let oscuros: HTMLElement[] = [];
+  let listas: { pasos: HTMLElement[]; pantallas: HTMLElement[] }[] = [];
+  let via: HTMLElement | null = null;
+  let Y = window.scrollY;
+  let antes = 0;
+  let sucio = true;
+  let mx = 0;
+  let my = 0;
+  let sx = 0;
+  let sy = 0;
+  let marco = 0;
+
+  const vigia = new IntersectionObserver(
+    (lista) =>
+      lista.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("ver");
+          vigia.unobserve(e.target);
+        }
+      }),
+    { rootMargin: "0px 0px -14% 0px" },
+  );
+
+  // Se llama cada vez que cambia la página
+  const preparar = () => {
+    const inicio = $("#inicio");
+    entrada = null;
+    if (inicio) {
+      entrada = { inicio, escena: $(".escena")!, letras: $<SVGElement>("#letras")!, ventana: $(".ventana")!, dentro: $(".dentro")!, firma: $(".firma")!, titular: $(".titular")! };
+    }
+    paralajes = $$(".marco:not(.fija) > img");
+    moviles = $$(".caja .movil, .lamina .movil");
+    oscuros = $$("[data-claro], .pieweb");
+    listas = $$(".hace-app").map((h) => ({ pasos: $$("li", h), pantallas: $$(".grande img", h) }));
+    via = $(".linea-t");
+    $$(".marco, .sube").forEach((e) => vigia.observe(e));
+    Y = window.scrollY;
+    sucio = true;
+  };
+
+  const pintarEntrada = (e: Entrada, p: number) => {
+    const w = window.innerWidth;
+    const h = e.escena.clientHeight;
+    const movil = w <= 860;
+    let parte = 0.5;
+    let centro = 0.5;
+    if (movil) {
+      parte = 0.8;
+      centro = 0.46;
+    }
+    const ancho = Math.min(w * parte, h * 0.95);
+    const escala = ancho / 2015;
+    const x0 = (w - ancho) / 2 + PUNTO.x * escala;
+    const y0 = h * centro + (750 * escala) / 2 + PUNTO.y * escala;
+    const r0 = PUNTO.r * escala;
+    const q = suave(tope((p - 0.06) / 0.54));
+    const R = Math.hypot(w, h) * 0.52;
+    const r = r0 * Math.exp(Math.log(R / r0) * q);
+    const c = 1 - (1 - q) ** 2.2;
+    const vaiven = 1 - q;
+    const x = x0 + (w / 2 - x0) * c + sx * 10 * vaiven;
+    const y = y0 + (h / 2 - y0) * c + sy * 8 * vaiven;
+    const s = (escala * r) / r0;
+    const abierta = q > 0.995;
+    e.letras.setAttribute("transform", `translate(${(x - sx * 10 * vaiven).toFixed(2)},${(y - sy * 8 * vaiven).toFixed(2)}) scale(${s.toFixed(5)}) translate(${-PUNTO.x},${-PUNTO.y})`);
+    e.letras.style.display = "";
+    e.ventana.style.clipPath = `circle(${r.toFixed(2)}px at ${x.toFixed(2)}px ${y.toFixed(2)}px)`;
+    if (abierta) {
+      e.letras.style.display = "none";
+      e.ventana.style.clipPath = "none";
+    }
+    // Por el punto se ve primero la cara; al abrirse aparece la cámara que lo graba
+    let tx = -Math.max(0, Math.min(w * 0.3, w / 2 - r));
+    let ty = -Math.max(0, Math.min(h * 0.16, h / 2 - r));
+    if (movil) {
+      tx = 0;
+      ty = Math.max(0, Math.min(h * 0.14, h / 2 - r));
+      e.ventana.style.setProperty("--velo", (0.34 * tope((p - 0.54) / 0.12)).toFixed(3));
+    }
+    e.dentro.style.opacity = tope((r / r0 - 1.15) / 2.6).toFixed(3);
+    e.dentro.style.transform = `translate(${(tx + sx * -12).toFixed(1)}px,${(ty + sy * -8).toFixed(1)}px) scale(${(1.1 - 0.07 * tope((p - 0.1) / 0.9)).toFixed(4)})`;
+    e.firma.style.opacity = (1 - tope((p - 0.03) / 0.1)).toFixed(3);
+    const llega = p > 0.56;
+    e.titular.classList.toggle("ver", llega);
+    marca.classList.toggle("on", llega);
+    cabecera.classList.toggle("barra", llega);
+  };
+
+  const pintar = (t: number) => {
+    marco = requestAnimationFrame(pintar);
+    const dt = Math.min((t - antes) / 1000, 0.05);
+    antes = t;
+    const real = window.scrollY;
+    if (!sucio && Math.abs(Y - real) < 0.3 && Math.abs(mx - sx) + Math.abs(my - sy) < 0.002) {
+      return;
+    }
+    sucio = false;
+    Y += (real - Y) * (1 - Math.exp(-dt * 9));
+    if (sinMover || Math.abs(Y - real) < 0.3) {
+      Y = real;
+    }
+    sx += (mx - sx) * (1 - Math.exp(-dt * 4));
+    sy += (my - sy) * (1 - Math.exp(-dt * 4));
+    const h = window.innerHeight;
+    if (entrada) {
+      const largo = entrada.inicio.offsetHeight - h;
+      if (sinMover) {
+        cabecera.classList.toggle("barra", real > h * 0.4);
+        marca.classList.toggle("on", real > h * 0.4);
+        entrada.titular.classList.add("ver");
+      } else if (real < largo + h * 1.5) {
+        // El punto cae con CSS nada más abrir; cuando termina, o si se baja antes, lo lleva el desplazamiento
+        if (real > 2 || t - nacido > 1500) {
+          entrada.escena.classList.add("viva");
+          pintarEntrada(entrada, tope(Y / largo));
+        } else {
+          sucio = true;
+        }
+      }
+    }
+    if (!sinMover) {
+      paralajes.forEach((img) => {
+        const b = img.parentElement!.getBoundingClientRect();
+        if (b.bottom > -80 && b.top < h + 80) {
+          img.style.transform = `translateY(${(-15.2 * tope((h - b.top) / (h + b.height))).toFixed(2)}%)`;
+        }
+      });
+      moviles.forEach((m) => {
+        const b = m.parentElement!.getBoundingClientRect();
+        if (b.bottom > -80 && b.top < h + 80) {
+          m.style.transform = `translateY(${((0.5 - tope((h - b.top) / (h + b.height))) * -70).toFixed(1)}px) rotate(${(sx * 2.4).toFixed(2)}deg)`;
+        }
+      });
+    }
+    listas.forEach(({ pasos, pantallas }) => {
+      let actual = 0;
+      pasos.forEach((paso, i) => {
+        if (paso.getBoundingClientRect().top < h * 0.55) {
+          actual = i;
+        }
+      });
+      pasos.forEach((paso, i) => paso.classList.toggle("on", i === actual));
+      pantallas.forEach((pantalla, i) => pantalla.classList.toggle("on", i === actual));
+    });
+    if (via) {
+      const b = via.getBoundingClientRect();
+      const hasta = $(".hoy", via)!.getBoundingClientRect().top - b.top + 24;
+      const lleno = Math.min(Math.max(h * 0.62 - b.top, 0), hasta);
+      $(".hecho", via)!.style.transform = `scaleY(${(lleno / b.height).toFixed(4)})`;
+    }
+    cabecera.classList.toggle(
+      "claro",
+      oscuros.some((o) => {
+        const b = o.getBoundingClientRect();
+        return b.top < 46 && b.bottom > 46;
+      }),
+    );
+  };
+
+  const alMover = (e: PointerEvent) => {
+    if (e.pointerType === "touch") {
+      return;
+    }
+    mx = e.clientX / window.innerWidth - 0.5;
+    my = e.clientY / window.innerHeight - 0.5;
+  };
+  const alMedir = () => {
+    sucio = true;
+  };
+  // En las listas de proyectos, la foto asoma junto al ratón
+  const asoma = $(".asoma")!;
+  const alEntrar = (e: PointerEvent) => {
+    const enlace = (e.target as Element).closest<HTMLElement>("[data-foto]");
+    asoma.classList.toggle("on", Boolean(enlace) && e.pointerType === "mouse");
+    if (enlace) {
+      const img = $<HTMLImageElement>("img", asoma)!;
+      if (img.getAttribute("src") !== enlace.dataset.foto) {
+        img.src = enlace.dataset.foto || "";
+      }
+    }
+  };
+  const alSeguir = (e: PointerEvent) => {
+    asoma.style.transform = `translate(${Math.min(e.clientX + 30, window.innerWidth * 0.74)}px,${Math.min(Math.max(e.clientY - window.innerHeight * 0.2, 90), window.innerHeight * 0.5)}px)`;
+  };
+  const talla = new ResizeObserver(alMedir);
+  talla.observe(document.body);
+  window.addEventListener("pointermove", alMover);
+  window.addEventListener("resize", alMedir);
+  document.addEventListener("pointerover", alEntrar);
+  document.addEventListener("pointermove", alSeguir);
+  marco = requestAnimationFrame((t) => {
+    antes = t;
+    pintar(t);
+  });
+
+  const parar = () => {
+    cancelAnimationFrame(marco);
+    vigia.disconnect();
+    talla.disconnect();
+    window.removeEventListener("pointermove", alMover);
+    window.removeEventListener("resize", alMedir);
+    document.removeEventListener("pointerover", alEntrar);
+    document.removeEventListener("pointermove", alSeguir);
+  };
+  return { preparar, parar, esconderFoto: () => asoma.classList.remove("on") };
+};
+
+// El punto del logo hace de telón: crece desde donde se ha pulsado, tapa, y vuelve a su sitio
+export const telon = async (x: number, y: number, cambiar: () => void) => {
+  const tela = $(".telon")!;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const R = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+  tela.style.visibility = "visible";
+  const tapa = tela.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 460, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
+  await tapa.finished;
+  cambiar();
+  const c = $("#marca circle")!.getBoundingClientRect();
+  const px = c.left + c.width / 2;
+  const py = c.top + c.height / 2;
+  const vuelve = tela.animate([{ clipPath: `circle(${Math.hypot(w - px, h - py)}px at ${px}px ${py}px)` }, { clipPath: `circle(${c.width / 2}px at ${px}px ${py}px)` }], { duration: 720, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
+  await vuelve.finished;
+  tela.style.visibility = "hidden";
+  tapa.cancel();
+  vuelve.cancel();
+};

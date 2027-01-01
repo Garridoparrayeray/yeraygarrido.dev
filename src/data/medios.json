@@ -1,5 +1,17 @@
 [
   {
+    "tipo": "tv",
+    "medio": "ETB1 y ETB2",
+    "fecha": "2027-01-02",
+    "titulo": {
+      "es": "La historia de Bide+ y Gasolinera+, en la tele",
+      "eu": "Bide+ eta Gasolinera+ appen istorioa, telebistan",
+      "en": "The story of Bide+ and Gasolinera+, on television"
+    },
+    "imagen": "/img/web/grabacion-1.webp",
+    "destacado": true
+  },
+  {
     "tipo": "prensa",
     "medio": "Sud Ouest",
     "fecha": "2026-12-20",
@@ -14,10 +26,9 @@
       "en": "French daily Sud Ouest ran a piece on Gasolinera+, the free, ad-free app that compares fuel prices across four countries. In French, subscribers only."
     },
     "enlace": "https://www.sudouest.fr/pyrenees-atlantiques/hendaye/prix-des-carburants-en-france-ce-basque-propose-une-application-transfrontaliere-gratuite-et-sans-publicite-pour-trouver-les-stations-les-moins-cheres-31785310.php",
-    "imagen": "/img/trayecto/sudouest-gasolinera.webp",
+    "imagen": "/img/web/sudouest.webp",
     "credito": "Foto: Pierre Mailharin / Sud Ouest",
-    "producto": "gasolinera-plus",
-    "destacado": true
+    "producto": "gasolinera-plus"
   },
   {
     "tipo": "redes",

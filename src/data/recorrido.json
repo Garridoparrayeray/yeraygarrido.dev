@@ -1,0 +1,74 @@
+[
+  {
+    "cuando": "2021",
+    "titulo": { "es": "Empiezo a programar", "eu": "Programatzen hasten naiz", "en": "I start to code" },
+    "texto": { "es": "Certificado de desarrollo web en la Fundación EDE.", "eu": "Web garapeneko ziurtagiria Fundación EDEn.", "en": "Web development certificate at Fundación EDE." }
+  },
+  {
+    "cuando": "2022",
+    "titulo": "42 Urduliz",
+    "texto": { "es": "Programación en C, entre iguales y sin profesores.", "eu": "C programazioa, berdinen artean eta irakaslerik gabe.", "en": "Programming in C, among peers and with no teachers." }
+  },
+  {
+    "cuando": "2024",
+    "titulo": "CIFP Zornotza",
+    "texto": { "es": "Grado superior de Desarrollo de Aplicaciones Web.", "eu": "Web Aplikazioen Garapeneko goi-mailako zikloa.", "en": "Higher degree in Web Application Development." }
+  },
+  {
+    "cuando": "2025",
+    "titulo": { "es": "Me hago autónomo", "eu": "Autonomo egiten naiz", "en": "I become self-employed" },
+    "texto": { "es": "En diciembre llega Zalbi, mi primer cliente.", "eu": "Abenduan Zalbi iristen da, nire lehen bezeroa.", "en": "In December comes Zalbi, my first client." },
+    "pagina": "zalbi"
+  },
+  {
+    "cuando": { "es": "Mayo de 2026", "eu": "2026ko maiatza", "en": "May 2026" },
+    "titulo": { "es": "Un ayuntamiento", "eu": "Udal bat", "en": "A town hall" },
+    "texto": { "es": "El programa de objetos perdidos de Bermeo.", "eu": "Bermeoko galdutako objektuen programa.", "en": "Bermeo's lost property software." },
+    "pagina": "galdutakoak"
+  },
+  {
+    "cuando": { "es": "Junio de 2026", "eu": "2026ko ekaina", "en": "June 2026" },
+    "titulo": "Horión",
+    "texto": { "es": "Empiezo a hacer módulos de ERP para empresas.", "eu": "Enpresentzako ERP moduluak egiten hasten naiz.", "en": "I start building ERP modules for companies." }
+  },
+  {
+    "cuando": { "es": "16 de julio de 2026", "eu": "2026ko uztailaren 16a", "en": "16 July 2026" },
+    "titulo": { "es": "Una queja en casa", "eu": "Etxeko kexa bat", "en": "A complaint at home" },
+    "texto": { "es": "Subo la primera versión de lo que hoy es Bide+.", "eu": "Gaur Bide+ denaren lehen bertsioa argitaratzen dut.", "en": "I release the first version of what is now Bide+." },
+    "pagina": "bideplus"
+  },
+  {
+    "cuando": { "es": "Noviembre de 2026", "eu": "2026ko azaroa", "en": "November 2026" },
+    "titulo": { "es": "Lo mido y lo publico", "eu": "Neurtu eta argitaratu", "en": "I measure it and publish it" },
+    "texto": { "es": "Cuatro trabajos en abierto sobre transporte público.", "eu": "Garraio publikoari buruzko lau lan, denon eskura.", "en": "Four open-access papers on public transport." },
+    "pagina": "investigacion"
+  },
+  {
+    "cuando": { "es": "Diciembre de 2026", "eu": "2026ko abendua", "en": "December 2026" },
+    "titulo": "Gasolinera+",
+    "texto": { "es": "Llega a Google Play y sale en Sud Ouest.", "eu": "Google Playra iristen da, eta Sud Ouest egunkarian agertzen da.", "en": "It reaches Google Play and makes it into Sud Ouest." },
+    "pagina": "gasolinera-plus"
+  },
+  {
+    "estado": "hoy",
+    "cuando": { "es": "Enero de 2027", "eu": "2027ko urtarrila", "en": "January 2027" },
+    "titulo": "",
+    "texto": { "es": "La historia llega a ETB1 y ETB2.", "eu": "Istorioa ETB1era eta ETB2ra iristen da.", "en": "The story reaches ETB1 and ETB2." },
+    "pagina": "medios"
+  },
+  {
+    "estado": "marcha",
+    "titulo": "Pelotazo",
+    "texto": { "es": "Mi primer juego.", "eu": "Nire lehen jokoa.", "en": "My first game." }
+  },
+  {
+    "estado": "marcha",
+    "titulo": "noteplus",
+    "texto": { "es": "Planificador, tareas y diario.", "eu": "Plangintza, zereginak eta egunerokoa.", "en": "Planner, tasks and journal." }
+  },
+  {
+    "estado": "marcha",
+    "titulo": { "es": "Gastro+ y Gastro+ Business", "eu": "Gastro+ eta Gastro+ Business", "en": "Gastro+ and Gastro+ Business" },
+    "texto": { "es": "Dos apps para la hostelería.", "eu": "Ostalaritzarako bi app.", "en": "Two apps for bars and restaurants." }
+  }
+]

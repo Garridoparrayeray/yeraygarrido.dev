@@ -18,21 +18,15 @@
   <link rel="me" href="https://orcid.org/0009-0008-0459-0294" />
   <link rel="me" href="https://github.com/Garridoparrayeray" />
   <link rel="me" href="https://www.linkedin.com/in/yeray-garrido" />
-  <meta name="theme-color" content="#0A0A0C" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
   <link rel="icon" type="image/png" sizes="192x192" href="/img/android-chrome-192x192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
   <link rel="manifest" href="/img/site.webmanifest" />
+  <script>(function () { var t = ""; try { t = localStorage.getItem("tema") || ""; } catch (e) { t = ""; } if (!t && matchMedia("(prefers-color-scheme: dark)").matches) { t = "oscuro"; } document.documentElement.dataset.tema = t || "claro"; if (t === "oscuro") { document.querySelector('meta[name="theme-color"]').content = "#0a0a0c"; } })();</script>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-var.woff2" crossorigin />
-  <link rel="preload" as="fetch" href="https://plusa.es/api/public/apps/bide-plus/uso" crossorigin="anonymous" />
-  <link rel="preload" as="fetch" href="https://plusa.es/api/public/apps/gasolinera-plus/uso" crossorigin="anonymous" />
-  <style>
-    html { background-color: #0A0A0C; }
-    @view-transition { navigation: auto; }
-    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -334,7 +328,7 @@
   </script>
 </head>
 <body>
-  <div id="trayecto"></div>
-  <script type="module" src="/src/prototipo/main.tsx"></script>
+  <div id="web"></div>
+  <script type="module" src="/src/web/main.tsx"></script>
 </body>
 </html>
