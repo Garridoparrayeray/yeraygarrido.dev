@@ -136,16 +136,11 @@ export const Nota = ({ titulo, texto, children }: { titulo: string; texto: strin
 );
 
 export function Pie() {
+  const enlaces = [...SITIO.redes.map((red) => [red.nombre, red.enlace]), [T.sobre.cv, CV], ...SITIO.apoyo.map((sitio) => [loc(sitio.nombre), sitio.enlace])];
   return (
     <footer className="pieweb">
       <ul>{PAGINAS.filter(({ clave }) => clave !== "legal").map(({ clave, nombre }) => <li key={clave}><a href={ruta(clave)}>{loc(nombre)}</a></li>)}</ul>
-      <div>
-        <ul>
-          {SITIO.redes.map((red) => <li key={red.nombre}><Enlace clase="" href={red.enlace}>{red.nombre}</Enlace></li>)}
-          <li><Enlace clase="" href={CV}>{T.sobre.cv}</Enlace></li>
-        </ul>
-        <ul className="apoyo">{SITIO.apoyo.map((sitio) => <li key={sitio.enlace}><Enlace clase="" href={sitio.enlace}>{loc(sitio.nombre)}</Enlace></li>)}</ul>
-      </div>
+      <ul className="redes" style={{ gridTemplateRows: `repeat(${Math.ceil(enlaces.length / 2)}, auto)` }}>{enlaces.map(([nombre, destino]) => <li key={destino}><Enlace clase="" href={destino}>{nombre}</Enlace></li>)}</ul>
       <p><span>© {__ANO__} {SITIO.nombre}</span><a href={ruta("legal")}>{loc(pagina("legal").nombre)}</a></p>
     </footer>
   );
