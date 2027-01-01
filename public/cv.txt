@@ -4,7 +4,6 @@
 ================================================================================
 
 [ CONTACTO ]
-Teléfono: +34 622 945 185
 Email:    garridoparrayeraytx@gmail.com
 Web:      https://yeraygarrido.dev
 ORCID:    https://orcid.org/0009-0008-0459-0294
