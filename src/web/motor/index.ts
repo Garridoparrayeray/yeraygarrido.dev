@@ -126,7 +126,7 @@ export const arrancar = () => {
         // Primero el punto saluda; cuando termina, o si se baja antes, lo lleva el desplazamiento
         if (real > 2 || t > libre) {
           entrada.escena.classList.add("viva");
-          poner(pintarEntrada(entrada, tope(Y / largo), sx, sy, cabecera.offsetHeight));
+          poner(pintarEntrada(entrada, tope(Y / largo), sx, sy));
         } else {
           sucio = true;
         }

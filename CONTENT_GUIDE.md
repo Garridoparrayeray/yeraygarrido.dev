@@ -21,7 +21,7 @@ Todo el contenido está en `src/data/`. El código de `src/web/` solo lo pinta: 
 | **Para qué me escriben** | `src/data/contacto.json`. Con `"muestra": "calendario"` sale la agenda y con `"correo"` solo se pide el correo. Se enlaza así: `/contacto/#prensa` |
 | **Lo que ofrezco** | `src/data/servicios.json` |
 | **Sobre mí, estudios y trabajo** | `src/data/sobre.json` |
-| **El titular y la foto de entrada** | `src/data/portada.json` |
+| **El titular y la foto de entrada** | `src/data/portada.json`. `cara` y `caraMovil` dicen dónde está la cara en cada foto (ancho y alto, de 0 a 1): es lo primero que se ve por el punto del logo |
 | **Las barras de Investigación** | `src/data/investigacion.json`. Los trabajos salen de `papers.json`, con su título corto en `enWeb` |
 | **El menú y los nombres de las páginas** | `src/data/paginas.json`. Con `"menu": true` va arriba |
 | **Correo, redes, apoyo, idiomas** | `src/data/sitio.json` |

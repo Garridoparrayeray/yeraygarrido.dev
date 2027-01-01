@@ -52,8 +52,7 @@ nav > a[aria-current] { background-size: 100% 1.5px; }
 .caja .marco > img { object-position: 50% 8%; }
 .movil { position: absolute; left: 50%; top: 50%; height: 80%; aspect-ratio: 390 / 852; background: #0c0c0e; border-radius: 15.5% / 7.1%; outline: 1px solid #ffffff2e; outline-offset: -1px; translate: -50% -50%; will-change: transform; }
 .movil img { position: absolute; left: 2.6%; top: 1.2%; width: 94.8%; height: 97.6%; object-fit: cover; object-position: top; border-radius: 13.2% / 6%; }
-.movil.esq { left: auto; right: 5%; top: auto; bottom: -7%; height: 66%; translate: none; }
-.movil.esq.izq { right: auto; left: 5%; }
+.movil.esq { left: 5%; top: auto; bottom: -7%; height: 66%; translate: none; }
 
 /* Abiertas a pantalla completa */
 [data-ver] { cursor: zoom-in; }
@@ -103,11 +102,11 @@ nav > a[aria-current] { background-size: 100% 1.5px; }
 /* ---------- Entrada: el logo, y por su punto se entra en la foto ---------- */
 #inicio { height: 300vh; }
 /* La escena mide lo que la pantalla sin la barra del navegador; «--fuera» es lo que esa barra tapa por abajo mientras se ve */
-.escena { --fuera: calc(100vh - 100svh); --centro: 53svh; position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--papel); }
+.escena { --fuera: calc(100vh - 100svh); --pantalla: 0svh; position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--papel); }
 .logo-fijo { position: absolute; left: 50%; top: 50%; width: min(50vw, 95svh); translate: -50% -50%; overflow: visible; fill: var(--tinta); }
 .logo-fijo .bola { fill: var(--arena); }
 .logo-vivo { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; fill: var(--tinta); }
-.ventana { position: absolute; inset: var(--arriba, 0) 0 0; overflow: hidden; background: var(--arena); clip-path: circle(0); }
+.ventana { position: absolute; inset: var(--tope) var(--lado) auto auto; width: var(--ancho); height: var(--alto); overflow: hidden; background: var(--arena); clip-path: circle(0); }
 .dentro { position: absolute; inset: 0; opacity: 0; will-change: transform; }
 .dentro img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .viva .logo-fijo { visibility: hidden; }
@@ -119,9 +118,8 @@ nav > a[aria-current] { background-size: 100% 1.5px; }
 .titular { position: absolute; left: var(--m); font-weight: 800; line-height: .96; letter-spacing: var(--junta); }
 /* En el ordenador la foto se ve entera, en un marco a la derecha, y el titular se apoya en su base */
 @media (min-width: 861px) {
-  .escena { --ancho: min(57vw, 72svh * var(--f)); --alto: calc(var(--ancho) / var(--f)); }
-  .ventana { inset: calc(var(--centro) - var(--alto) / 2) var(--m) auto auto; width: var(--ancho); height: var(--alto); }
-  .titular { width: calc(100vw - var(--m) * 2 - var(--ancho) - 2vw); bottom: calc(100% - var(--centro) - var(--alto) / 2); font-size: min(5vw, 11svh); }
+  .escena { --ancho: min(57vw, 72svh * var(--f)); --alto: calc(var(--ancho) / var(--f)); --tope: calc(var(--pantalla) + 53svh - var(--alto) / 2); --lado: var(--m); }
+  .titular { width: calc(100vw - var(--m) * 2 - var(--ancho) - 2vw); bottom: calc(100% - var(--tope) - var(--alto)); font-size: min(5vw, 11svh); }
 }
 .linea { display: block; overflow: hidden; padding: 0 .06em .1em 0; margin-bottom: -.1em; }
 .linea > span { display: block; transform: translateY(112%); transition: transform 1.1s var(--sale); }
@@ -306,7 +304,7 @@ a .signo, .pro .signo { transition: rotate .8s var(--sale); }
 
 .emision { position: relative; height: 84vh; margin: 7vh calc(var(--m) * -1) 0; overflow: hidden; color: var(--hueso); }
 .emision .marco { height: 100%; }
-.emision .marco > img { object-position: 60% 50%; }
+.emision .marco > img { object-position: 50% 34%; }
 .emision::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, var(--noche)); opacity: .82; pointer-events: none; }
 .emision > div:last-child { position: absolute; z-index: 1; left: var(--m); right: var(--m); bottom: 5vh; font-weight: 550; font-size: clamp(19px, 1.7vw, 28px); letter-spacing: -.02em; }
 .emision h2 { margin: 6px 0 14px -.045em; font-size: clamp(54px, 10.4vw, 178px); line-height: .9; letter-spacing: var(--junta); }
@@ -450,11 +448,11 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
 
   #inicio { height: 300vh; }
   .logo-fijo { top: 46%; width: min(80vw, 95svh); }
-  .dentro img { object-position: 90% 50%; }
+  /* La foto, a todo el ancho bajo la cabecera, y el titular debajo */
+  .escena { --letra: min(12.6vw, 7svh); --ancho: 100vw; --alto: min(100vw / var(--fm), 100svh - 104px - var(--letra) * 3); --tope: calc(var(--pantalla) + 62px); --lado: 0px; }
+  .dentro img { object-position: 50% 30%; }
   .firma { flex-direction: column; gap: 2px; font-size: 19px; }
-  /* En el móvil el título va sobre la foto: solo se oscurece la franja de abajo, nunca la cara */
-  .ventana::after { content: ""; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, var(--noche)); opacity: var(--velo, var(--quieta, 0)); }
-  .titular { bottom: calc(6svh + var(--fuera)); right: 20px; color: var(--hueso); font-size: min(13.4vw, 7.6svh); }
+  .titular { top: calc(var(--tope) + var(--alto) + 22px); right: 20px; font-size: var(--letra); }
   .total { padding: 84px 20px 92px; }
   .confian { margin-top: 22px; }
   .con { gap: 0 26px; margin-top: 40px; }
@@ -465,10 +463,9 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .pro { gap: 30px; padding: 0 20px 92px; }
   #inicio + .pro { padding-top: 84px; }
   .filas li > * { gap: 2px 14px; }
-  .pro .caja, .pro.inv .caja { order: -1; height: 112vw; min-height: 0; }
+  .pro .caja, .pro.inv .caja { order: -1; height: 92vw; min-height: 0; }
   .pro .caja { margin-bottom: 7vw; }
-  .movil.esq { right: 4%; bottom: -6%; height: 60%; }
-  .movil.esq.izq { left: 4%; }
+  .movil.esq { left: 4%; bottom: -6%; height: 60%; }
   .dato { gap: 28px; }
   .tira { padding-bottom: 92px; }
   .tira > div { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 34px; }
@@ -545,8 +542,7 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .linea-t { --hueco: 44px; }
   .linea-t li:not(.hecho) { padding-bottom: 36px; }
   .linea-t li.hoy:not(.hecho)::before { width: 36px; height: 36px; }
-  .emision { height: 128vw; margin: 40px -20px 0; }
-  .emision .marco > img { object-position: 88% 50%; }
+  .emision { height: 108vw; margin: 40px -20px 0; }
   .emision h2 { font-size: min(15.4vw, 72px); }
   .recorte { grid-template-columns: minmax(0, 1fr); }
   .apar { gap: 44px; }
@@ -570,7 +566,7 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; }
   #inicio { height: auto; }
-  .escena { --arriba: 50%; --centro: 150svh; --quieta: .8; position: relative; height: 200svh; }
+  .escena { --pantalla: 100svh; position: relative; height: 200svh; }
   .logo-fijo { top: 25%; }
   .firma { bottom: 105svh; }
   .ventana { clip-path: none; }
@@ -582,7 +578,7 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
 }
 @media (scripting: none) {
   #inicio { height: auto; }
-  .escena { --arriba: 50%; --centro: 150svh; --quieta: .8; position: relative; height: 200svh; }
+  .escena { --pantalla: 100svh; position: relative; height: 200svh; }
   .logo-fijo { top: 25%; }
   .firma { bottom: 105svh; }
   .ventana { clip-path: none; }

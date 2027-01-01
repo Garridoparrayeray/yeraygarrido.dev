@@ -24,10 +24,8 @@ function Destacado({ p, uso, espejo }: { p: Proyecto; uso: Uso; espejo: boolean 
   const cifras = usoDe(uso, p);
   const dato = p.cifras?.[cifra];
   let clase = "pro";
-  let lado = "esq izq";
   if (espejo) {
     clase = "pro inv";
-    lado = "esq";
   }
   return (
     <section className={clase} data-punto={p.clave}>
@@ -41,7 +39,7 @@ function Destacado({ p, uso, espejo }: { p: Proyecto; uso: Uso; espejo: boolean 
         </div>
         <Acciones p={p}><Enlace href={ruta(p.clave)}>{T.inicio.funciona}</Enlace></Acciones>
       </div>
-      <div className="caja"><div className="marco"><Foto src={foto} alt={loc(alt)} ver /></div><Movil src={movil} clase={lado} alt={`${T.ficha.pantalla} ${p.nombre}`} /></div>
+      <div className="caja"><div className="marco"><Foto src={foto} alt={loc(alt)} ver /></div><Movil src={movil} clase="esq" alt={`${T.ficha.pantalla} ${p.nombre}`} /></div>
     </section>
   );
 }
@@ -67,11 +65,11 @@ export function Inicio() {
   return (
     <main id="casa">
       <section id="inicio">
-        <div className="escena" style={forma(portada.foto)}>
+        <div className="escena" style={{ ...forma(portada.foto), ...forma(portada.fotoMovil, "--fm") }}>
           <svg className="logo-fijo" viewBox="0 -750 2015 750" role="img" aria-label="YG."><path d={LETRAS} /><Punto /></svg>
           <svg className="logo-vivo" aria-hidden="true"><path id="letras" d={LETRAS} /></svg>
           <div className="ventana">
-            <div className="dentro">
+            <div className="dentro" data-cara={portada.cara.join()} data-cara-movil={portada.caraMovil.join()}>
               <picture>
                 <source media="(max-width:860px)" srcSet={portada.fotoMovil} />
                 <img src={portada.foto} alt={loc(portada.alt)} fetchPriority="low" decoding="async" />
