@@ -7,7 +7,7 @@ import { IDIOMA, PROYECTOS, SECCIONES, ruta, type Clave, type ClaveProyecto, typ
 import { T, conMiles } from "./textos";
 import { FICHAS, PLAY, ficha } from "./proyectos";
 import { LEGAL } from "./legal";
-import { Carta, Cuenta, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, foto, textoEnlace } from "./piezas";
+import { Carta, Cuenta, Directas, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, foto, textoEnlace } from "./piezas";
 import { Reserva } from "./Reserva";
 import { sumar, useUso } from "./uso";
 
@@ -163,9 +163,9 @@ export function Inicio() {
           <div>
             <h2>{T.inicio.tuyo}</h2>
             <p className="entra">{T.inicio.tuyoTexto}</p>
-            <Enlaces><Enlace href={ruta("servicios")}>{T.inicio.verServicios}</Enlace><Enlace href={ruta("contacto")}>{T.inicio.escribirme}</Enlace></Enlaces>
+            <Enlaces><Enlace href={ruta("servicios")}>{T.inicio.verServicios}</Enlace></Enlaces>
           </div>
-          <Reserva nivel="h3" />
+          <div className="escribe"><Carta /><Directas /></div>
         </div>
       </section>
     </main>
@@ -361,7 +361,7 @@ export function Servicios() {
       <ul className="hace tramo">{T.servicios.lista.map(([titulo, texto, enlace], i) => (
         <li key={titulo}><h2>{titulo}</h2><div><p>{texto}</p><Enlaces><Enlace href={ruta(SERVICIOS[i])}>{enlace}</Enlace></Enlaces></div></li>
       ))}</ul>
-      <Nota titulo={T.servicios.hablamos} texto={T.servicios.hablamosTexto}><Enlace href={`${ruta("contacto")}#llamada`}>{T.servicios.reservar}</Enlace><Enlace href={ruta("contacto")}>{T.inicio.escribirme}</Enlace></Nota>
+      <Nota titulo={T.servicios.hablamos} texto={T.servicios.hablamosTexto}><Enlace href={ruta("contacto")}>{T.inicio.escribirme}</Enlace><Enlace href={`${ruta("contacto")}#llamada`}>{T.servicios.reservar}</Enlace></Nota>
     </main>
   );
 }
@@ -394,42 +394,40 @@ export function SobreMi() {
   );
 }
 
-// Dos caminos claros: escribir o reservar. «#llamada», «#prensa» y «#aviso» abren la página ya en su sitio.
+// Lo primero es escribir. La llamada queda debajo, para quien la prefiera.
+// «#llamada», «#prensa» y «#aviso» abren la página ya en su sitio.
 export function Contacto() {
-  const [modo, setModo] = useState<"carta" | "llamada">("carta");
+  const [abierto, setAbierto] = useState(false);
   const [elegida, setElegida] = useState(0);
   useLayout(() => {
-    const ancla = window.location.hash;
-    if (ancla === "#llamada") {
-      setModo("llamada");
-    }
-    if (ancla === "#prensa") {
-      setElegida(4);
-    }
-    if (ancla === "#aviso") {
-      setElegida(5);
-    }
+    const mirar = () => {
+      const ancla = window.location.hash;
+      if (ancla === "#llamada") {
+        setAbierto(true);
+      }
+      if (ancla === "#prensa") {
+        setElegida(T.contacto.opciones.length - 2);
+      }
+      if (ancla === "#aviso") {
+        setElegida(T.contacto.opciones.length - 1);
+      }
+    };
+    mirar();
+    window.addEventListener("hashchange", mirar);
+    return () => window.removeEventListener("hashchange", mirar);
   }, []);
-  const alTeclear = (e: React.KeyboardEvent) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") {
-      return;
-    }
-    let otro: "carta" | "llamada" = "llamada";
-    if (modo === "llamada") {
-      otro = "carta";
-    }
-    setModo(otro);
-    document.getElementById(`via-${otro}`)?.focus();
-  };
   return (
     <main className="pag contacto">
       <h1>{T.contacto.titulo}</h1>
-      <div className="vias" role="tablist" aria-label={T.contacto.titulo} onKeyDown={alTeclear}>
-        <button type="button" role="tab" id="via-carta" aria-controls="panel-carta" aria-selected={modo === "carta"} tabIndex={modo === "carta" ? 0 : -1} onClick={() => setModo("carta")}>{T.inicio.escribirme}</button>
-        <button type="button" role="tab" id="via-llamada" aria-controls="panel-llamada" aria-selected={modo === "llamada"} tabIndex={modo === "llamada" ? 0 : -1} onClick={() => setModo("llamada")}>{T.servicios.reservar}</button>
-      </div>
-      <div role="tabpanel" id="panel-carta" aria-labelledby="via-carta" hidden={modo !== "carta"}><Carta key={elegida} elegida={elegida} /></div>
-      <div role="tabpanel" id="panel-llamada" aria-labelledby="via-llamada" hidden={modo !== "llamada"}><Reserva /></div>
+      <div className="escribe"><Carta key={elegida} elegida={elegida} /><Directas /></div>
+      <section className="hablarlo" id="llamada">
+        <h2>{T.contacto.hablarlo}</h2>
+        <div>
+          <p className="entra">{T.contacto.hablarloTexto}</p>
+          {!abierto && <Enlaces><button type="button" className="enl" onClick={() => setAbierto(true)}>{T.contacto.calendario}</button></Enlaces>}
+        </div>
+      </section>
+      {abierto && <Reserva />}
     </main>
   );
 }

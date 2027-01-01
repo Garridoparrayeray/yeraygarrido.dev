@@ -205,6 +205,15 @@ export function Carta({ elegida = 0 }: { elegida?: number }) {
   );
 }
 
+// Las otras formas de dar conmigo, junto al formulario
+export const Directas = () => (
+  <ul className="directas">
+    <li><a href={`mailto:${CORREO}`}><span>{T.contacto.porCorreo}</span><strong>{CORREO}</strong></a></li>
+    <li><a href="https://www.linkedin.com/in/yeray-garrido" target="_blank" rel="noopener"><span>LinkedIn</span><strong>yeray-garrido</strong></a></li>
+    <li><a href={`${ruta("contacto")}#llamada`}><span>{T.contacto.hablarlo}</span><strong>{T.servicios.reservar}</strong></a></li>
+  </ul>
+);
+
 const PAGINAS: [Clave, string][] = [["inicio", T.menu.inicio], ...SECCIONES.map((clave): [Clave, string] => [clave, T.secciones[clave][0]]), ["contacto", T.menu.contacto]];
 
 export function Pie() {

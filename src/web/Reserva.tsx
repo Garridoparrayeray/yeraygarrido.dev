@@ -100,7 +100,7 @@ const t = TEXTOS[IDIOMA];
 
 const iso = (anio: number, mes: number, dia: number) => `${anio}-${String(mes + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
 
-export function Reserva({ nivel = "h2" }: { nivel?: "h2" | "h3" }) {
+export function Reserva() {
   const [estado, setEstado] = useState<Estado>("cargando");
   const [dias, setDias] = useState<Dia[]>([]);
   const [meta, setMeta] = useState<Meta | null>(null);
@@ -200,7 +200,6 @@ export function Reserva({ nivel = "h2" }: { nivel?: "h2" | "h3" }) {
       });
   };
 
-  const Titulo = nivel;
   const aviso = (texto: string) => <p className="re-aviso">{texto}</p>;
   let cuerpo = aviso(t.cargando);
   if (estado === "vacia") {
@@ -288,7 +287,7 @@ export function Reserva({ nivel = "h2" }: { nivel?: "h2" | "h3" }) {
   return (
     <div className="reserva" ref={caja}>
       <div className="re-cab">
-        <Titulo>{t.titulo}</Titulo>
+        <h2>{t.titulo}</h2>
         <p>{t.entrada}</p>
       </div>
       {cuerpo}

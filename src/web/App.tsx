@@ -130,6 +130,10 @@ export default function App({ inicial }: { inicial: Clave }) {
         const datos = cabecera(destino);
         document.title = datos.titulo;
         window.scrollTo({ top: altura, behavior: "instant" });
+        const ancla = document.getElementById(window.location.hash.slice(1));
+        if (ancla && altura === 0) {
+          ancla.scrollIntoView();
+        }
         if (motor.current) {
           motor.current.esconderFoto();
           motor.current.preparar();
@@ -158,7 +162,8 @@ export default function App({ inicial }: { inicial: Clave }) {
         return;
       }
       const destino = claveDe(enlace.pathname);
-      if (!destino) {
+      // Un ancla de la propia página la resuelve el navegador
+      if (!destino || (destino === actual && enlace.hash)) {
         return;
       }
       e.preventDefault();
