@@ -12,8 +12,8 @@ La web vive en `src/web/`. Lo que cambias tú está en archivos de datos, sin to
 
 | Qué | Dónde |
 |---|---|
-| **Fotos de «Sobre mí»** | `src/data/fotos.json`. Copia la foto a `public/img/web/` y añade un bloque con `imagen`, `forma` (`ancha`, `alta` o `cuadrada`), `pie` y, si no es tuya, `credito`. Se colocan solas, haya tres o veinte. |
-| **Recorrido y lo que viene** | `src/data/recorrido.json`. `"estado": "marcha"` es lo que estás haciendo; cuando salga, quita el estado y pon `cuando`. Solo puede haber un `"estado": "hoy"`. |
+| **Fotos de «Sobre mí»** | `src/data/fotos.json`. Copia la foto a `public/img/web/` y añade un bloque con `imagen`, `forma` (`ancha`, `alta` o `cuadrada`), `pie` y, si no es tuya, `credito`. Con `"portada": true` sale en el carrete de la portada en vez de en «Sobre mí». Se colocan solas, haya tres o veinte. |
+| **Recorrido y lo que viene** | `src/data/recorrido.json`. `"estado": "marcha"` es lo que estás haciendo; cuando salga, quita el estado y pon `cuando`. Solo puede haber un `"estado": "hoy"`. Con `foto` (y `credito`), esa imagen acompaña a ese momento. |
 | **Medios** | `npm run medio` (ver «Medios», al final). |
 | **Páginas de proyecto** | `src/web/proyectos.ts` |
 | **Resto de textos, en los tres idiomas** | `src/web/textos.ts` |

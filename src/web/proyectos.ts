@@ -20,7 +20,6 @@ export type Proyecto = {
   fondo?: string;
   moviles?: string[];
   web?: string;
-  llena?: string;
   pantallas?: string[];
   mas?: string[];
   uso?: App[];
@@ -100,7 +99,8 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
     nombre: "Gasolinera+",
     ano: "2026",
     foto: "grabacion-2",
-    llena: "grabacion-2-ancha",
+    fondo: "#ff7a1a",
+    moviles: ["gas-2", "gas-1", "gas-3"],
     pantallas: ["gas-1", "gas-2", "gas-3", "gas-4"],
     uso: ["gasolinera-plus"],
     enlaces: [{ tipo: "abrir", destino: "https://gasolineraplus.app/" }, { tipo: "play", destino: PLAY }],
@@ -226,7 +226,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
     foto: "archivo-3",
     fondo: "var(--bloque)",
     web: "archivo-3",
-    mas: ["archivo-1", "archivo-2"],
+    mas: ["mia-tigre-bosteza", "mia-elefantes"],
     enlaces: [{ tipo: "visitar", destino: "https://archive.yeraygarrido.dev/" }],
     siguiente: "zalbi",
     textos: {

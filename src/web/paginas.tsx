@@ -3,7 +3,7 @@ import otros from "../data/otherProjects.json";
 import hitos from "../data/recorrido.json";
 import fotos from "../data/fotos.json";
 import { APARICIONES, formatearFecha } from "./medios";
-import { IDIOMA, PROYECTOS, SECCIONES, ruta, type Clave, type ClaveProyecto, type Idioma } from "./rutas";
+import { IDIOMA, PROYECTOS, SECCIONES, ruta, type Clave, type ClaveProyecto, type ClaveSeccion, type Idioma } from "./rutas";
 import { T, conMiles } from "./textos";
 import { FICHAS, PLAY, ficha } from "./proyectos";
 import { LEGAL } from "./legal";
@@ -24,10 +24,20 @@ const CV = `/CV_YerayGarrido_${IDIOMA}.pdf`;
 const SERVICIOS: Clave[] = ["zalbi", "gasolinera-plus", "galdutakoak", "recorrido"];
 const PAPELES = ["memoria-bide-eta", "three-layer-method", "paired-evaluation", "journey-planning-on-device"];
 const ACIERTOS = [64, 39, 16];
+// En el índice de la portada, la foto que asoma junto al ratón
+const ASOMAN: Record<ClaveSeccion, string> = {
+  proyectos: foto("plusa-1"),
+  recorrido: "/img/trayecto/bizkaibus-primera.webp",
+  medios: foto("sudouest"),
+  investigacion: "/img/trayecto/paper-pareada.webp",
+  servicios: foto("zalbi-1"),
+  "sobre-mi": foto("retrato"),
+};
 const PRENSA = APARICIONES.filter((item) => item.tipo !== "redes");
 
-type FotoMia = { imagen: string; forma: string; pie: Texto; credito?: string };
-type Hito = { estado?: string; cuando?: Texto; titulo: Texto; texto: Texto; pagina?: string };
+type FotoMia = { imagen: string; forma: string; pie: Texto; credito?: string; portada?: boolean };
+const FOTOS = fotos as FotoMia[];
+type Hito = { estado?: string; cuando?: Texto; titulo: Texto; texto: Texto; pagina?: string; foto?: string; credito?: string };
 const HITOS = hitos as Hito[];
 const claseHito = (hito: Hito) => {
   if (hito.estado === "hoy") {
@@ -118,7 +128,7 @@ export function Inicio() {
           <div className="dato"><p><b>{conMiles(uso["bide-plus"].visitors)}</b><span>{T.ficha.usuarios}</span></p><p><b>32</b><span>{T.inicio.redes}</span></p></div>
           <Enlaces><Enlace href={ruta("bideplus")}>{T.inicio.funciona}</Enlace><Enlace href="https://www.bideplus.eus/">{T.ficha.abrir} Bide+</Enlace></Enlaces>
         </div>
-        <div className="caja"><div className="marco verde" /><Movil nombre="bide-2" alt={`${T.ficha.pantalla} Bide+`} /></div>
+        <div className="caja"><div className="marco"><Foto src={foto("parada")} alt={T.inicio.fotoParada} /></div><Movil nombre="bide-2" clase="esq izq" alt={`${T.ficha.pantalla} Bide+`} /></div>
       </section>
 
       <section className="pro inv">
@@ -140,7 +150,12 @@ export function Inicio() {
 
       <section className="demas">
         <h2>{T.inicio.demas}</h2>
-        <ul className="gran dosc">{SECCIONES.map((clave) => <li key={clave}><a href={ruta(clave)}><strong>{T.secciones[clave][0]}</strong><span>{T.secciones[clave][1]}</span></a></li>)}</ul>
+        <ul className="gran dosc">{SECCIONES.map((clave) => <li key={clave}><a href={ruta(clave)} data-foto={ASOMAN[clave]}><strong>{T.secciones[clave][0]}</strong><span>{T.secciones[clave][1]}</span></a></li>)}</ul>
+      </section>
+
+      <section className="rollo">
+        <div><h2>{T.sobre.fotosTitulo}</h2><Enlace href={ruta("ygarchive")}>{T.sobre.verFotos}</Enlace></div>
+        <ul>{FOTOS.filter((f) => f.portada).map((f) => <li key={f.imagen} className={f.forma}><Foto src={f.imagen} alt={loc(f.pie)} /></li>)}</ul>
       </section>
 
       <section className="oscura" data-claro="">
@@ -214,6 +229,10 @@ export function Ficha({ clave }: { clave: ClaveProyecto }) {
   if (p.nombre.length > 9) {
     clase = "largo";
   }
+  let altMas = `${T.ficha.pantalla} ${p.nombre}`;
+  if (clave === "ygarchive") {
+    altMas = T.sobre.fotos;
+  }
   let usuarios = T.ficha.usuarios;
   if (p.uso && p.uso.length > 1) {
     usuarios = T.ficha.sumando;
@@ -224,7 +243,6 @@ export function Ficha({ clave }: { clave: ClaveProyecto }) {
         <div><h1 className={clase}>{p.nombre}</h1><p className="entra">{p.lema}</p></div>
         <Enlaces>{p.enlaces.map((enlace) => <Enlace key={enlace.destino} href={enlace.destino}>{textoEnlace(enlace, p.nombre)}</Enlace>)}</Enlaces>
       </div>
-      {p.llena && <div className="lamina"><Foto src={foto(p.llena)} clase="llena" alt={T.inicio.fotoGas} ansiosa /></div>}
       {p.moviles && <div className="lamina" style={{ background: p.fondo }}>{p.moviles.map((nombre) => <Movil key={nombre} nombre={nombre} />)}</div>}
       {p.web && <div className="lamina ancha" style={{ background: p.fondo }}><div className="web"><Foto src={foto(p.web)} alt={`${T.ficha.pantalla} ${p.nombre}`} ansiosa /></div></div>}
       {(p.uso || p.cifras.length > 0) && (
@@ -249,7 +267,7 @@ export function Ficha({ clave }: { clave: ClaveProyecto }) {
         </div>
       )}
       <div className="tramo"><h2>{T.ficha.nace}</h2><ul className="pasos sin">{p.nace.map(([titulo, texto]) => <li key={titulo}><h3>{titulo}</h3><p>{texto}</p></li>)}</ul></div>
-      {p.mas && <div className="mas">{p.mas.map((nombre) => <div key={nombre} className="marco fija"><Foto src={foto(nombre)} alt={`${T.ficha.pantalla} ${p.nombre}`} /></div>)}</div>}
+      {p.mas && <div className="mas">{p.mas.map((nombre) => <div key={nombre} className="marco fija"><Foto src={foto(nombre)} alt={altMas} /></div>)}</div>}
       <a className="otro" href={ruta(p.siguiente)}><span>{T.ficha.siguiente}</span><strong>{FICHAS[p.siguiente].nombre}</strong></a>
     </main>
   );
@@ -261,13 +279,18 @@ export function Recorrido() {
   return (
     <main className="pag">
       <div className="camino">
-        <div><h1 className="largo">{T.secciones.recorrido[0]}</h1><p className="entra">{T.recorrido.entrada}</p></div>
+        <div>
+          <h1 className="largo">{T.secciones.recorrido[0]}</h1>
+          <p className="entra">{T.recorrido.entrada}</p>
+          <div className="testigo" aria-hidden="true">{HITOS.map((hito, i) => hito.foto && <img key={i} src={hito.foto} data-hito={i} alt="" fetchPriority="low" decoding="async" />)}</div>
+        </div>
         <ol className="linea-t">
           <li className="hecho" aria-hidden="true" />
           {HITOS.map((hito, i) => (
             <li key={i} className={claseHito(hito)}>
               <b>{cuandoHito(hito)}</b><strong>{tituloHito(hito)}</strong>
               <p>{loc(hito.texto)} {hito.pagina && <a className="enl chico" href={ruta(hito.pagina as Clave)}>{T.recorrido.mas}</a>}</p>
+              {hito.foto && <figure className="suya"><Foto src={hito.foto} alt={tituloHito(hito)} />{hito.credito && <figcaption>{hito.credito}</figcaption>}</figure>}
             </li>
           ))}
         </ol>
@@ -354,17 +377,19 @@ export function SobreMi() {
         </div>
         <div className="marco"><Foto src={foto("retrato")} alt={T.sobre.foto} ansiosa /></div>
       </div>
-      <div className="tramo"><h2>{T.sobre.estudios}</h2><ul className="pasos sin">{T.sobre.lista.map(([ano, texto]) => <li key={ano}><h3>{ano}</h3><p>{texto}</p></li>)}</ul></div>
+      <div className="tramo formacion">
+        <figure><div className="marco"><Foto src={foto("urduliz")} alt={T.sobre.fotoUrduliz} /></div><figcaption>{T.sobre.pieUrduliz}</figcaption></figure>
+        <div><h2>{T.sobre.estudios}</h2><ul className="pasos sin">{T.sobre.lista.map(([ano, texto]) => <li key={ano}><h3>{ano}</h3><p>{texto}</p></li>)}</ul></div>
+      </div>
       <div className="tramo">
-        <h2>{T.sobre.galeria}</h2>
-        <div className="fotos">{(fotos as FotoMia[]).map((f) => (
+        <div className="junto"><div><h2>{T.sobre.fotosTitulo}</h2><p className="entra">{T.sobre.fotos}</p></div><Enlace href={ruta("ygarchive")}>{T.sobre.verFotos}</Enlace></div>
+        <div className="fotos">{FOTOS.filter((f) => !f.portada).map((f) => (
           <figure key={f.imagen} className={f.forma}>
             <div className="marco fija"><Foto src={f.imagen} alt={loc(f.pie)} /></div>
             <figcaption>{loc(f.pie)}{f.credito && <small>{f.credito}</small>}</figcaption>
           </figure>
         ))}</div>
       </div>
-      <Nota titulo={T.sobre.fotosTitulo} texto={T.sobre.fotos}><Enlace href={ruta("ygarchive")}>{T.sobre.verFotos}</Enlace></Nota>
     </main>
   );
 }

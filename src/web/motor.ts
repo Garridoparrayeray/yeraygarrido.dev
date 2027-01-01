@@ -22,6 +22,8 @@ export const arrancar = () => {
   let oscuros: HTMLElement[] = [];
   let listas: { pasos: HTMLElement[]; pantallas: HTMLElement[] }[] = [];
   let via: HTMLElement | null = null;
+  let testigos: { img: HTMLElement; hito: HTMLElement }[] = [];
+  let rollo: HTMLElement | null = null;
   let Y = window.scrollY;
   let antes = 0;
   let sucio = true;
@@ -54,6 +56,9 @@ export const arrancar = () => {
     oscuros = $$("[data-claro], .pieweb");
     listas = $$(".hace-app").map((h) => ({ pasos: $$("li", h), pantallas: $$(".grande img", h) }));
     via = $(".linea-t");
+    const hitos = $$(".linea-t > li:not(.hecho)");
+    testigos = $$(".testigo img").map((img) => ({ img, hito: hitos[Number(img.dataset.hito)] }));
+    rollo = $(".rollo ul");
     $$(".marco, .sube").forEach((e) => vigia.observe(e));
     Y = window.scrollY;
     sucio = true;
@@ -137,6 +142,11 @@ export const arrancar = () => {
         } else {
           sucio = true;
         }
+      } else {
+        // Se ha llegado de golpe más abajo (al volver atrás, por ejemplo): la cabecera ya va con su logo y su fondo
+        entrada.escena.classList.add("viva");
+        cabecera.classList.add("barra");
+        marca.classList.add("on");
       }
     }
     if (!sinMover) {
@@ -163,6 +173,22 @@ export const arrancar = () => {
       pasos.forEach((paso, i) => paso.classList.toggle("on", i === actual));
       pantallas.forEach((pantalla, i) => pantalla.classList.toggle("on", i === actual));
     });
+    // En el recorrido, la foto de cada momento acompaña a la línea
+    let quien = -1;
+    testigos.forEach(({ hito }, i) => {
+      if (hito.getBoundingClientRect().top < h * 0.6) {
+        quien = i;
+      }
+    });
+    testigos.forEach(({ img }, i) => img.classList.toggle("on", i === quien));
+    // El carrete de fotos pasa de lado mientras se baja
+    if (rollo && !sinMover) {
+      const b = rollo.parentElement!.getBoundingClientRect();
+      if (b.bottom > -80 && b.top < h + 80) {
+        const sobra = Math.max(0, rollo.scrollWidth - window.innerWidth);
+        rollo.style.transform = `translateX(${(-sobra * tope((h - b.top) / (h + b.height))).toFixed(1)}px)`;
+      }
+    }
     if (via) {
       const b = via.getBoundingClientRect();
       const hasta = $(".hoy", via)!.getBoundingClientRect().top - b.top + 24;
