@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
+import { medidas } from './scripts/medidas.mjs';
 import { CLAVES, IDIOMAS, SITIO, ruta } from './scripts/sitio.mjs';
 
 /**
@@ -83,12 +84,30 @@ function camposPlugin(): Plugin {
   };
 }
 
+// «virtual:medidas»: el ancho y el alto de cada foto que se nombra en src/data
+function medidasPlugin(): Plugin {
+  const MODULO = '\0virtual:medidas';
+  return {
+    name: 'medidas',
+    resolveId: (fuente) => (fuente === 'virtual:medidas' ? MODULO : null),
+    load(id) {
+      if (id !== MODULO) {
+        return null;
+      }
+      const { datos, tabla } = medidas(__dirname);
+      datos.forEach((archivo) => this.addWatchFile(archivo));
+      return `export default ${JSON.stringify(tabla)}`;
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       staticSubdirIndexPlugin(),
       paginasPlugin(),
       camposPlugin(),
+      medidasPlugin(),
       react(),
     ],
     define: {

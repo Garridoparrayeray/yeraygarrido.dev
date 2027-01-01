@@ -5,6 +5,7 @@ import { Carta, Directas } from "../Carta";
 import { Cuando } from "../Cuando";
 import { conMiles, loc, unir, type Texto } from "../idioma";
 import { LETRAS, Nombre, Punto, Rueda } from "../logo";
+import { forma } from "../medida";
 import { ESCRITO, TELE } from "../medios";
 import { Acciones, Cuenta, Enlace, Enlaces, Foto, Movil } from "../piezas";
 import { APPS, DESTACADOS, PROYECTOS, type Proyecto } from "../proyectos";
@@ -66,7 +67,7 @@ export function Inicio() {
   return (
     <main id="casa">
       <section id="inicio">
-        <div className="escena">
+        <div className="escena" style={forma(portada.foto)}>
           <svg className="logo-fijo" viewBox="0 -750 2015 750" role="img" aria-label="YG."><path d={LETRAS} /><Punto /></svg>
           <svg className="logo-vivo" aria-hidden="true"><path id="letras" d={LETRAS} /></svg>
           <div className="ventana">
@@ -101,7 +102,7 @@ export function Inicio() {
       <section className="contando">
         <div className="junto"><h2>{T.inicio.contando}</h2><Enlace href={ruta("medios")}>{T.inicio.verMedios}</Enlace></div>
         <div className="apar">{[...TELE, ...ESCRITO].slice(0, 2).map((item) => (
-          <a key={item.id} href={ruta("medios")}>
+          <a key={item.id} href={ruta("medios")} style={forma(item.imagen)}>
             {item.imagen && <div className="marco fija"><Foto src={item.imagen} /></div>}
             <strong>{item.medio}</strong>
             <span>{item.titulo}</span>
@@ -124,7 +125,7 @@ export function Inicio() {
 
       <section className="rollo">
         <div><h2>{T.sobre.fotosTitulo}</h2><VerFotos /></div>
-        <ul data-grupo="" aria-label={T.sobre.fotosTitulo}>{FOTOS.filter((f) => f.portada).map((f) => <li key={f.imagen} className={f.forma}><Foto src={f.imagen} alt={loc(f.pie)} ver /></li>)}</ul>
+        <ul data-grupo="" aria-label={T.sobre.fotosTitulo}>{FOTOS.filter((f) => f.portada).map((f) => <li key={f.imagen} style={forma(f.imagen)}><Foto src={f.imagen} alt={loc(f.pie)} ver /></li>)}</ul>
       </section>
 
       <section className="oscura" data-claro="">

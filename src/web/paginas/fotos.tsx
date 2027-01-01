@@ -7,7 +7,7 @@ import { ruta } from "../rutas";
 import { T } from "../textos";
 
 // Las fotos mías (src/data/fotos.json). Con «portada» van al carrete de la portada; las demás, a «Sobre mí».
-export const FOTOS = fotos as { imagen: string; forma: string; pie: Texto; credito?: string; portada?: boolean }[];
+export const FOTOS = fotos as { imagen: string; pie: Texto; credito?: string; portada?: boolean }[];
 
 // El enlace al proyecto donde están todas
 export function VerFotos() {

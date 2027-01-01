@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { enlaceContacto } from "../Carta";
 import { Cuando } from "../Cuando";
 import { loc } from "../idioma";
+import { forma } from "../medida";
 import { ESCRITO, REDES, TELE, formatearFecha, type Aparicion } from "../medios";
 import { Enlace, Enlaces, Foto, Nota } from "../piezas";
 import { APPS } from "../proyectos";
@@ -48,7 +49,7 @@ export function Medios() {
                 {item.traduccion && <p className="entra">{item.traduccion}</p>}
                 {item.enlace && <Enlaces><Enlace href={item.enlace}>{T.medios.leer(item.medio)}</Enlace></Enlaces>}
               </div>
-              {item.imagen && <figure><div className="marco fija"><Foto src={item.imagen} alt={item.titulo} ver /></div>{item.credito && <figcaption>{item.credito}</figcaption>}</figure>}
+              {item.imagen && <figure><div className="marco fija" style={forma(item.imagen)}><Foto src={item.imagen} alt={item.titulo} ver /></div>{item.credito && <figcaption>{item.credito}</figcaption>}</figure>}
             </article>
           ))}
         </div>
@@ -57,7 +58,7 @@ export function Medios() {
         <div className="tramo">
           <h2>{T.medios.redes}</h2>
           <div className="apar">{REDES.map((item) => (
-            <a key={item.id} href={item.enlace} target="_blank" rel="noopener">
+            <a key={item.id} href={item.enlace} target="_blank" rel="noopener" style={forma(item.imagen)}>
               {item.imagen && <div className="marco fija"><Foto src={item.imagen} /></div>}
               <strong>{item.titulo}</strong>
               <span>{formatearFecha(item.fecha)}</span>

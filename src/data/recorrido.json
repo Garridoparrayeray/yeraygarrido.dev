@@ -183,7 +183,7 @@
       "eu": "DEMA Enpresari Bizkaiarako proiektua. Taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak.",
       "en": "A project for DEMA Enpresari Bizkaia. Bars and restaurants that are accessible, gluten-free or have quiet hours."
     },
-    "foto": "/img/web/gastro.webp"
+    "foto": "/img/web/logo-gastro.webp"
   },
   {
     "estado": "marcha",
@@ -193,7 +193,7 @@
       "eu": "Hau ere DEMA Enpresari Bizkaiarako. Taberna eta jatetxeentzako aldea.",
       "en": "Also for DEMA Enpresari Bizkaia. The side for bars and restaurants."
     },
-    "foto": "/img/web/gastro-business.webp",
+    "foto": "/img/web/logo-gastro-business.webp",
     "cuando": {
       "es": "Próximamente",
       "eu": "Laster",

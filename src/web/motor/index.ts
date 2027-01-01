@@ -170,10 +170,15 @@ export const arrancar = () => {
       pasos.forEach((paso, i) => paso.classList.toggle("on", i === actual));
       pantallas.forEach((pantalla, i) => pantalla.classList.toggle("on", i === actual));
     });
-    // En el recorrido, la foto de cada momento acompaña a la línea
-    let quien = -1;
+    // En el recorrido, la foto de cada momento acompaña a la línea, que empieza en el primero aunque en la pantalla quepan varios
+    let linea = h * 0.6;
+    if (via) {
+      const inicio = via.getBoundingClientRect().top + window.scrollY + 24;
+      linea = inicio + (linea - inicio) * tope(Y / (h * 0.5));
+    }
+    let quien = 0;
     testigos.forEach(({ hito }, i) => {
-      if (hito.getBoundingClientRect().top < h * 0.6) {
+      if (hito.getBoundingClientRect().top < linea) {
         quien = i;
       }
     });
@@ -188,7 +193,7 @@ export const arrancar = () => {
     if (via) {
       const b = via.getBoundingClientRect();
       const hasta = $(".hoy", via)!.getBoundingClientRect().top - b.top + 24;
-      const lleno = Math.min(Math.max(h * 0.62 - b.top, 0), hasta);
+      const lleno = Math.min(Math.max(linea - b.top, 0), hasta);
       $(".hecho", via)!.style.transform = `scaleY(${(lleno / b.height).toFixed(4)})`;
     }
     const de = actual();
