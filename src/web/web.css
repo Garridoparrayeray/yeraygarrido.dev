@@ -146,9 +146,12 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 .rollo { overflow: hidden; padding-bottom: 17vh; }
 .rollo > div, .junto { display: flex; justify-content: space-between; align-items: end; gap: 10px 40px; margin-bottom: 5vh; }
 .rollo > div { padding: 0 var(--m); }
-.rollo ul { display: flex; gap: clamp(10px, 1.2vw, 22px); width: max-content; padding: 0 var(--m); will-change: transform; }
-.rollo li { --f: 1; flex: none; height: clamp(230px, 50vh, 560px); aspect-ratio: var(--f); }
-.rollo li img { height: 100%; object-fit: cover; }
+.rollo ul { display: flex; gap: clamp(10px, 1.2vw, 22px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0 var(--m); scroll-padding: 0 var(--m); cursor: grab; }
+.rollo ul::-webkit-scrollbar { display: none; }
+.rollo ul.suelto { scroll-snap-type: x proximity; }
+.rollo ul.cogido { cursor: grabbing; scroll-snap-type: none; }
+.rollo li { --f: 1; flex: none; scroll-snap-align: start; height: clamp(230px, 50vh, 560px); aspect-ratio: var(--f); }
+.rollo li img { height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
 .junto .entra { margin-top: 14px; }
 
 .oscura { --tinta: var(--hueso); --papel: var(--noche); background: var(--bloque); color: var(--hueso); padding: 17vh var(--m) 12vh; }
