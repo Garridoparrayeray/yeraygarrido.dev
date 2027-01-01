@@ -49,7 +49,7 @@
     {
       "nombre": {
         "es": "Invítame a un café",
-        "eu": "Gonbidatu nazazu kafe batera",
+        "eu": "Gonbidatu kafe batera",
         "en": "Buy me a coffee"
       },
       "enlace": "https://buy.stripe.com/28E3cv7ou1F04S0ekI9IQ00?client_reference_id=portfolio"
