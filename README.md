@@ -11,7 +11,7 @@
 
 ## Overview
 
-Personal portfolio and custom frontend architecture. Built with React, Tailwind CSS, and GSAP animations. **This is not a template.** It is a custom-built Single Page Application (SPA) designed to showcase frontend engineering best practices, technical SEO, and WPO (Web Performance Optimization).
+Personal portfolio and custom frontend architecture. Built with React, plain CSS and scroll-driven animations with no libraries. **This is not a template.** It is a custom-built, prerendered website designed to showcase frontend engineering best practices, technical SEO, and WPO (Web Performance Optimization).
 
 ## Performance (Core Web Vitals)
 
@@ -67,7 +67,7 @@ npm run dev
 
 The underlying codebase and architecture are licensed under the **MIT License**.
 
-However, the content of this repository (texts, images, logos, and personal CV data) is **Copyright © 2026 Yeray Garrido**. You are free to use the React/Vite/GSAP architecture for your own projects, but you must change the styling, colors, typography, and personal data to reflect your own brand.
+However, the content of this repository (texts, images, logos, and personal CV data) is **Copyright © 2026 Yeray Garrido**. You are free to use the React/Vite architecture for your own projects, but you must change the styling, colors, typography, and personal data to reflect your own brand.
 
 ---
 
@@ -75,7 +75,7 @@ However, the content of this repository (texts, images, logos, and personal CV d
 
 ## Descripción
 
-Portafolio personal y arquitectura frontend. Construido con React, Tailwind CSS y animaciones GSAP. **Esto no es una plantilla.** Es una aplicación de página única (SPA) desarrollada a medida y diseñada para mostrar las mejores prácticas de ingeniería frontend, SEO técnico y WPO (Optimización del Rendimiento Web).
+Portafolio personal y arquitectura frontend. Construido con React, CSS sin más y animaciones propias, sin librerías. **Esto no es una plantilla.** Es una web hecha a medida, con cada página ya escrita, y diseñada para mostrar las mejores prácticas de ingeniería frontend, SEO técnico y WPO (Optimización del Rendimiento Web).
 
 ## Rendimiento de la página (WPO)
 
@@ -131,4 +131,4 @@ npm run dev
 
 El código base y la arquitectura están bajo la **Licencia MIT**.
 
-Sin embargo, el contenido de este repositorio (textos, imágenes, logotipos y datos de mi CV personal) tienen **Copyright © 2026 Yeray Garrido**. Eres libre de utilizar la arquitectura subyacente de React/Vite/GSAP para tus propios proyectos, pero debes cambiar el estilo, los colores, la tipografía y los datos personales para reflejar tu propia marca.
+Sin embargo, el contenido de este repositorio (textos, imágenes, logotipos y datos de mi CV personal) tienen **Copyright © 2026 Yeray Garrido**. Eres libre de utilizar la arquitectura subyacente de React/Vite para tus propios proyectos, pero debes cambiar el estilo, los colores, la tipografía y los datos personales para reflejar tu propia marca.
