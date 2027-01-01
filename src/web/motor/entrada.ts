@@ -2,7 +2,7 @@ import { PUNTO } from "../logo/punto";
 import { $, suave, tope } from "./util";
 
 // La entrada de la portada: se baja, la pantalla se mete por el punto del logo y de él sale la foto.
-// En el móvil llena la pantalla; en el ordenador se queda en su marco, al lado del titular (su sitio lo pone el CSS).
+// La foto se queda entera en su marco, al lado del titular o encima de él en el móvil (su sitio lo pone el CSS).
 export type Entrada = { inicio: HTMLElement; escena: HTMLElement; letras: SVGElement; ventana: HTMLElement; dentro: HTMLElement; firma: HTMLElement; titular: HTMLElement };
 
 export const buscarEntrada = (): Entrada | null => {
@@ -13,9 +13,13 @@ export const buscarEntrada = (): Entrada | null => {
   return { inicio, escena: $(".escena")!, letras: $<SVGElement>("#letras")!, ventana: $(".ventana")!, dentro: $(".dentro")!, firma: $(".firma")!, titular: $(".titular")! };
 };
 
+// Cuánto se corre la foto para que la cara quede en el círculo, sin que por él asome un borde
+const centrar = (centro: number, r: number, largo: number, cara: number) =>
+  Math.max(Math.min(0, centro + r - largo), Math.min(Math.max(0, centro - r), centro - cara * largo));
+
 // Lo que se ve cuando se ha recorrido «p» (de 0 a 1) de la entrada. «sx» y «sy» son el ratón, entre -0,5 y 0,5.
 // Devuelve si la cabecera ya tiene que ir con su logo y su fondo.
-export const pintarEntrada = (e: Entrada, p: number, sx: number, sy: number, cabecera: number) => {
+export const pintarEntrada = (e: Entrada, p: number, sx: number, sy: number) => {
   const w = window.innerWidth;
   const h = e.escena.clientHeight;
   const movil = w <= 860;
@@ -52,19 +56,16 @@ export const pintarEntrada = (e: Entrada, p: number, sx: number, sy: number, cab
     e.ventana.style.clipPath = "none";
   }
   // Por el punto se ve primero la cara; al abrirse aparece la cámara que lo graba
-  let tx = -Math.max(0, Math.min(marco.w * 0.18, marco.w - cx - r));
-  let ty = 0;
+  let cara = e.dentro.dataset.cara!;
   if (movil) {
-    tx = 0;
-    ty = Math.max(0, Math.min(h * 0.14, h / 2 - r));
-    e.ventana.style.setProperty("--velo", (0.8 * tope((p - 0.54) / 0.12)).toFixed(3));
+    cara = e.dentro.dataset.caraMovil!;
   }
+  const [caraX, caraY] = cara.split(",").map(Number);
+  const tx = centrar(cx, r, marco.w, caraX);
+  const ty = centrar(cy, r, marco.h, caraY);
   e.dentro.style.opacity = tope((r / r0 - 1.15) / 2.6).toFixed(3);
   e.dentro.style.transform = `translate(${(tx + sx * -12 * vaiven).toFixed(1)}px,${(ty + sy * -8 * vaiven).toFixed(1)}px) scale(${(1.1 - 0.096 * tope((p - 0.1) / 0.5)).toFixed(4)})`;
   e.firma.style.opacity = (1 - tope((p - 0.03) / 0.1)).toFixed(3);
   e.titular.classList.toggle("ver", p > 0.5);
-  if (!movil) {
-    return q > 0.9;
-  }
-  return y - r < cabecera;
+  return q > 0.9;
 };

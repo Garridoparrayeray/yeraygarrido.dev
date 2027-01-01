@@ -14,7 +14,9 @@
     ]
   },
   "foto": "/img/web/grabacion-1-entera.webp",
-  "fotoMovil": "/img/web/grabacion-1-alta.webp",
+  "fotoMovil": "/img/web/grabacion-1-camara.webp",
+  "cara": [0.79, 0.62],
+  "caraMovil": [0.8, 0.36],
   "alt": {
     "es": "Yeray Garrido habla ante una cámara de televisión junto a una gasolinera",
     "eu": "Yeray Garrido telebista-kamera baten aurrean hizketan, gasolindegi baten ondoan",

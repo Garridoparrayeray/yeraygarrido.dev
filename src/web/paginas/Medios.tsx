@@ -26,7 +26,7 @@ export function Medios() {
       <h1>{loc(pagina("medios").nombre)}</h1>
       {TELE.map((item) => (
         <section key={item.id} className="emision">
-          {item.imagen && <div className="marco"><Foto src={item.imagen} alt={item.titulo} ansiosa /></div>}
+          {item.imagen && <div className="marco"><Foto src={item.imagenGrande || item.imagen} alt={item.titulo} ansiosa /></div>}
           <div>
             <p><i aria-hidden="true" /><Cuando item={item} /></p>
             <h2>{item.medio}</h2>
