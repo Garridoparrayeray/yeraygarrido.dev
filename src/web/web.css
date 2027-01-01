@@ -526,6 +526,8 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .apar { gap: 44px; }
   .barras li { grid-template-columns: minmax(0, 1fr); }
   .fotos .alta, .fotos .cuadrada { flex-basis: 40%; }
+  .fotos figure { flex-grow: 1; }
+  .fotos .alta .marco { aspect-ratio: 1; }
   .barras i { height: 64px; font-size: 27px; padding-right: 9px; }
   .yo .marco { order: -1; aspect-ratio: 1; }
   .escribe, .hablarlo { grid-template-columns: minmax(0, 1fr); }

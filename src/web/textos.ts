@@ -112,7 +112,7 @@ const es = {
       ["2026", "Horión. Módulos de ERP a medida: un cliente de correo, software de gimnasios y gestión industrial."],
     ],
     fotosTitulo: "Cuando no programo",
-    fotos: "Hago fotos de fauna, naturaleza y calle.",
+    fotos: "Hago fotos: animales, coches, motos y cosas muy pequeñas.",
     verFotos: "Ver YGArchive",
   },
   contacto: {
@@ -250,7 +250,7 @@ const eu: Textos = {
       ["2026", "Horión. Neurrirako ERP moduluak: posta-bezero bat, gimnasioetako softwarea eta industria-kudeaketa."],
     ],
     fotosTitulo: "Programatzen ez dudanean",
-    fotos: "Faunaren, naturaren eta kalearen argazkiak egiten ditut.",
+    fotos: "Argazkiak egiten ditut: animaliak, autoak, motoak eta gauza oso txikiak.",
     verFotos: "YGArchive ikusi",
   },
   contacto: {
@@ -386,7 +386,7 @@ const en: Textos = {
       ["2026", "Horión. Custom ERP modules: an email client, gym software and industrial management."],
     ],
     fotosTitulo: "When I'm not coding",
-    fotos: "I photograph wildlife, nature and streets.",
+    fotos: "I take photos: animals, cars, motorbikes and very small things.",
     verFotos: "See YGArchive",
   },
   contacto: {

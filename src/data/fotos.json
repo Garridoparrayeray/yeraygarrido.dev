@@ -1,14 +1,16 @@
 [
   {"imagen": "/img/web/mia-martin-pescador.webp", "forma": "alta", "pie": {"es": "Martín pescador", "eu": "Martin arrantzalea", "en": "Kingfisher"}, "portada": true},
-  {"imagen": "/img/web/mia-tigre.webp", "forma": "ancha", "pie": {"es": "Tigre", "eu": "Tigrea", "en": "Tiger"}, "portada": true},
-  {"imagen": "/img/web/mia-macaon.webp", "forma": "cuadrada", "pie": {"es": "Mariposa", "eu": "Tximeleta", "en": "Butterfly"}, "portada": true},
-  {"imagen": "/img/web/mia-leon-marino.webp", "forma": "ancha", "pie": {"es": "León marino", "eu": "Itsas lehoia", "en": "Sea lion"}, "portada": true},
-  {"imagen": "/img/web/mia-petirrojo.webp", "forma": "ancha", "pie": {"es": "Petirrojo", "eu": "Txantxangorria", "en": "Robin"}, "portada": true},
-  {"imagen": "/img/web/mia-cardo.webp", "forma": "cuadrada", "pie": {"es": "Mariposa en un cardo", "eu": "Tximeleta kardu batean", "en": "Butterfly on a thistle"}, "portada": true},
-  {"imagen": "/img/web/mia-ganso.webp", "forma": "ancha", "pie": {"es": "Ganso", "eu": "Antzara", "en": "Goose"}},
-  {"imagen": "/img/web/mia-herrerillo.webp", "forma": "cuadrada", "pie": {"es": "Herrerillo", "eu": "Amilotx urdina", "en": "Blue tit"}},
-  {"imagen": "/img/web/mia-cormoran.webp", "forma": "alta", "pie": {"es": "Cormorán", "eu": "Ubarroia", "en": "Cormorant"}},
-  {"imagen": "/img/web/mia-garaje.webp", "forma": "ancha", "pie": {"es": "Un coche, de noche", "eu": "Auto bat, gauez", "en": "A car at night"}},
-  {"imagen": "/img/web/mia-gotas.webp", "forma": "ancha", "pie": {"es": "Gotas en una hoja", "eu": "Tantak hosto batean", "en": "Drops on a leaf"}},
-  {"imagen": "/img/web/mia-garceta.webp", "forma": "ancha", "pie": {"es": "Garceta", "eu": "Lertxuntxoa", "en": "Little egret"}}
+  {"imagen": "/img/web/mia-garaje.webp", "forma": "ancha", "pie": {"es": "Un coche, de noche", "eu": "Auto bat, gauez", "en": "A car at night"}, "portada": true},
+  {"imagen": "/img/web/mia-aleteo.webp", "forma": "alta", "pie": {"es": "Alas azules", "eu": "Hego urdinak", "en": "Blue wings"}, "portada": true},
+  {"imagen": "/img/web/mia-jirafa.webp", "forma": "ancha", "pie": {"es": "Jirafa", "eu": "Jirafa", "en": "Giraffe"}, "portada": true},
+  {"imagen": "/img/web/mia-moto.webp", "forma": "alta", "pie": {"es": "Una moto, desde arriba", "eu": "Moto bat, goitik", "en": "A motorbike from above"}, "portada": true},
+  {"imagen": "/img/web/mia-gotas.webp", "forma": "ancha", "pie": {"es": "Gotas en una hoja", "eu": "Tantak hosto batean", "en": "Drops on a leaf"}, "portada": true},
+  {"imagen": "/img/web/mia-perro.webp", "forma": "ancha", "pie": {"es": "Al sol", "eu": "Eguzkitan", "en": "In the sun"}, "portada": true},
+  {"imagen": "/img/web/mia-picos.webp", "forma": "alta", "pie": {"es": "Montañas con nieve", "eu": "Mendi elurtuak", "en": "Snowy mountains"}, "portada": true},
+  {"imagen": "/img/web/mia-pato.webp", "forma": "ancha", "pie": {"es": "Ánade real", "eu": "Basahatea", "en": "Mallard"}},
+  {"imagen": "/img/web/mia-faro.webp", "forma": "alta", "pie": {"es": "Un faro en el bosque", "eu": "Argi bat basoan", "en": "A headlight in the woods"}},
+  {"imagen": "/img/web/mia-perrita.webp", "forma": "ancha", "pie": {"es": "Atenta", "eu": "Adi", "en": "Paying attention"}},
+  {"imagen": "/img/web/mia-seta.webp", "forma": "ancha", "pie": {"es": "Las láminas de una seta", "eu": "Perretxiko baten xaflak", "en": "The gills of a mushroom"}},
+  {"imagen": "/img/web/mia-garceta.webp", "forma": "ancha", "pie": {"es": "Garceta", "eu": "Lertxuntxoa", "en": "Little egret"}},
+  {"imagen": "/img/web/mia-alas.webp", "forma": "ancha", "pie": {"es": "Carbonero", "eu": "Kaskabeltz handia", "en": "Great tit"}}
 ]
