@@ -35,14 +35,16 @@ const soltar = (tira: HTMLElement) => {
     coger = true;
     desde = e.clientX;
     base = tira.scrollLeft;
-    tira.setPointerCapture(e.pointerId);
   });
   tira.addEventListener("pointermove", (e) => {
-    if (!coger) {
+    if (!coger || (!tira.classList.contains("cogido") && Math.abs(e.clientX - desde) < 6)) {
       return;
     }
-    libre();
-    tira.classList.add("cogido");
+    if (!tira.classList.contains("cogido")) {
+      libre();
+      tira.classList.add("cogido");
+      tira.setPointerCapture(e.pointerId); // desde aquí es arrastre: al soltar no cuenta como toque
+    }
     tira.scrollLeft = base - (e.clientX - desde);
   });
   const dejar = () => {
@@ -66,6 +68,7 @@ export const arrancar = () => {
   let via: HTMLElement | null = null;
   let testigos: { img: HTMLElement; hito: HTMLElement }[] = [];
   let rollo: HTMLElement | null = null;
+  let giros: HTMLElement[] = [];
   let Y = window.scrollY;
   let antes = 0;
   let sucio = true;
@@ -100,6 +103,7 @@ export const arrancar = () => {
     via = $(".linea-t");
     const hitos = $$(".linea-t > li:not(.hecho)");
     testigos = $$(".testigo img").map((img) => ({ img, hito: hitos[Number(img.dataset.hito)] }));
+    giros = $$(".rotor, h1 .signo");
     rollo = $(".rollo ul");
     if (rollo) {
       soltar(rollo);
@@ -195,6 +199,10 @@ export const arrancar = () => {
       }
     }
     if (!sinMover) {
+      // El logo de Plusa y el «+» de las apps giran con el desplazamiento
+      giros.forEach((g) => {
+        g.style.rotate = `${(Y * 0.16).toFixed(2)}deg`;
+      });
       paralajes.forEach((img) => {
         const b = img.parentElement!.getBoundingClientRect();
         if (b.bottom > -80 && b.top < h + 80) {

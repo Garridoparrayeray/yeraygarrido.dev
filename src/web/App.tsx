@@ -7,6 +7,7 @@ import { T } from "./textos";
 import { cabecera } from "./cabeceras";
 import { arrancar, quieto, telon } from "./motor";
 import { LETRAS, Pie } from "./piezas";
+import { Visor } from "./Visor";
 import { Contacto, Ficha, Inicio, Investigacion, Legal, Medios, Proyectos, Recorrido, Servicios, SobreMi } from "./paginas";
 
 const MENU: [Clave, string][] = [
@@ -240,6 +241,7 @@ export default function App({ inicial }: { inicial: Clave }) {
       </header>
       <Pagina clave={clave} />
       <Pie />
+      <Visor />
       <div className="telon" aria-hidden="true" />
       <div className="asoma" aria-hidden="true"><img alt="" /></div>
       <Analytics />

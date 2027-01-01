@@ -13,12 +13,17 @@ const KOFI = "https://ko-fi.com/ygarrido";
 
 export const foto = (nombre: string) => `/img/web/${nombre}.webp`;
 
-export function Foto({ src, alt = "", clase, ansiosa = false }: { src: string; alt?: string; clase?: string; ansiosa?: boolean }) {
+export function Foto({ src, alt = "", clase, ansiosa = false, ver = false }: { src: string; alt?: string; clase?: string; ansiosa?: boolean; ver?: boolean }) {
   let carga: "lazy" | "eager" = "lazy";
   if (ansiosa) {
     carga = "eager";
   }
-  return <img src={src} alt={alt} className={clase} loading={carga} decoding="async" />;
+  // Con «ver», la foto se abre a pantalla completa al tocarla (Visor.tsx)
+  let abre = {};
+  if (ver) {
+    abre = { "data-ver": "", role: "button", tabIndex: 0 };
+  }
+  return <img src={src} alt={alt} className={clase} loading={carga} decoding="async" draggable={false} {...abre} />;
 }
 
 export function Enlace({ href, children, clase = "enl" }: { href: string; children: ReactNode; clase?: string }) {
@@ -30,8 +35,8 @@ export function Enlace({ href, children, clase = "enl" }: { href: string; childr
 
 export const Enlaces = ({ children }: { children: ReactNode }) => <p className="enls">{children}</p>;
 
-export const Movil = ({ nombre, alt = "", clase = "" }: { nombre: string; alt?: string; clase?: string }) => (
-  <div className={`movil ${clase}`}><Foto src={foto(nombre)} alt={alt} /></div>
+export const Movil = ({ nombre, alt = "", clase = "", ver = false }: { nombre: string; alt?: string; clase?: string; ver?: boolean }) => (
+  <div className={`movil ${clase}`}><Foto src={foto(nombre)} alt={alt} ver={ver} /></div>
 );
 
 export const textoEnlace = (enlace: Proyecto["enlaces"][number], nombre: string) => {
