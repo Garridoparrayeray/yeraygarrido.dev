@@ -331,20 +331,8 @@ function Titular({ item }: { item: Aparicion }) {
 const TELE = APARICIONES.filter((item) => item.tipo === "tv");
 const ESCRITO = APARICIONES.filter((item) => item.tipo !== "tv" && item.tipo !== "redes");
 const REDES = APARICIONES.filter((item) => item.tipo === "redes");
-const PIEZAS = [
-  { archivo: "/prensa/yeray-garrido.jpg", foto: foto("retrato") },
-  { archivo: "/prensa/logo-yg.png", foto: "/prensa/logo-yg.png" },
-  { archivo: "/prensa/bide-plus.jpg", foto: foto("bide-2") },
-  { archivo: "/prensa/gasolinera-plus.jpg", foto: foto("gas-1") },
-];
 
 export function Medios() {
-  const uso = useUso();
-  const [copiado, setCopiado] = useState(false);
-  const bio = T.medios.bio(conMiles(sumar(uso, ["bide-plus", "gasolinera-plus"], "visitors")));
-  const copiar = () => {
-    navigator.clipboard.writeText(bio).then(() => setCopiado(true)).catch(() => setCopiado(false));
-  };
   return (
     <main className="pag medios">
       <h1>{T.secciones.medios[0]}</h1>
@@ -388,20 +376,7 @@ export function Medios() {
           ))}</div>
         </div>
       )}
-      <section className="kit">
-        <h2>{T.medios.prensa}</h2>
-        <div>
-          <p className="entra">{bio}</p>
-          <Enlaces>
-            <button type="button" className="enl" onClick={copiar} aria-live="polite">{copiado ? T.medios.copiado : T.medios.copiar}</button>
-            <Enlace href={`${ruta("contacto")}#prensa`}>{T.medios.entrevista}</Enlace>
-          </Enlaces>
-        </div>
-        <h3>{T.medios.descargar}</h3>
-        <ul>{PIEZAS.map((pieza, i) => (
-          <li key={pieza.archivo}><a href={pieza.archivo} download><span><Foto src={pieza.foto} /></span>{T.medios.piezas[i]}</a></li>
-        ))}</ul>
-      </section>
+      <Nota titulo={T.medios.cierre} texto={T.medios.cierreTexto}><Enlace href={`${ruta("contacto")}#prensa`}>{T.inicio.escribirme}</Enlace></Nota>
     </main>
   );
 }

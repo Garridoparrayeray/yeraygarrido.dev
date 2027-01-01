@@ -254,18 +254,6 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 .apar strong { display: block; margin: 20px 0 6px; font-weight: 750; font-size: clamp(23px, 2vw, 33px); line-height: 1.1; letter-spacing: -.04em; }
 .apar span, .apar small { display: block; color: var(--gris); }
 .apar small { font-size: 16px; }
-.kit { display: grid; grid-template-columns: 4fr 8fr; gap: 24px 5vw; margin-top: 16vh; padding-top: 44px; border-top: 1.5px solid var(--raya); }
-.kit h2 { font-size: clamp(36px, 3.7vw, 64px); }
-.kit h3 { margin-top: 5vh; font-weight: 700; font-size: 22px; letter-spacing: -.025em; }
-.kit ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px clamp(12px, 1.4vw, 24px); margin-top: 5vh; }
-.kit li a { display: block; font-weight: 600; }
-.kit li a span { display: block; aspect-ratio: .8; margin-bottom: 10px; overflow: hidden; background: var(--arena); }
-.kit li img { height: 100%; object-fit: cover; object-position: 50% 0; transition: scale .9s var(--sale); }
-.kit li:nth-child(2) span { background: #fff; border: 1.5px solid var(--raya); }
-.kit li:nth-child(2) img { object-fit: contain; object-position: 50% 50%; padding: 14%; }
-.kit li a::after { content: " ↓"; }
-.kit li a:hover img { scale: 1.04; }
-
 .barras li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 6px 5vw; align-items: center; padding: 12px 0; font-weight: 550; }
 .barras i { display: flex; justify-content: flex-end; align-items: center; height: 92px; width: 0; padding-right: 20px; white-space: nowrap; font-style: normal; font-weight: 800; font-size: clamp(34px, 3.8vw, 62px); letter-spacing: -.05em; background: color-mix(in srgb, var(--tinta) 8%, transparent); transition: width 1.4s var(--sale); }
 .ver .barras i { width: var(--v); }
@@ -463,11 +451,8 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .emision { height: 128vw; margin: 40px -20px 0; }
   .emision .marco > img { object-position: 88% 50%; }
   .emision h2 { font-size: min(15.4vw, 72px); }
-  .recorte, .kit { grid-template-columns: minmax(0, 1fr); }
+  .recorte { grid-template-columns: minmax(0, 1fr); }
   .apar { gap: 44px; }
-  .kit { margin-top: 84px; }
-  .kit h3, .kit ul { margin-top: 10px; }
-  .kit ul { grid-template-columns: 1fr 1fr; }
   .barras li { grid-template-columns: minmax(0, 1fr); }
   .fotos .alta, .fotos .cuadrada { flex-basis: 40%; }
   .barras i { height: 64px; font-size: 27px; padding-right: 9px; }
