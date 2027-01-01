@@ -344,7 +344,7 @@ const usoCrudoPlusa: Record<string, Promise<UsoCrudo>> = {};
 
 const SEPARADOR_MILES = { es: ".", eu: ".", en: "," };
 
-const conMiles = (numero: number) => String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARADOR_MILES[IDIOMA]);
+export const conMiles = (numero: number) => String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARADOR_MILES[IDIOMA]);
 
 const pedirUsoCrudo = (app: string): Promise<UsoCrudo> => {
   if (!usoCrudoPlusa[app]) {
@@ -454,29 +454,22 @@ const aPruebasPortada = (total: UsoCrudo): Metrica[] => {
   ];
 };
 
-// Una sola cifra, grande: la gente que ha usado las apps este mes. Si no hay datos, no sale nada.
-export function UsuariosDelMes({ clase }: { clase: string }) {
-  const [valor, setValor] = useState("");
+// La gente que ha usado las apps este mes; null mientras no se sabe
+export const useUsuariosDelMes = () => {
+  const [usuarios, setUsuarios] = useState<number | null>(null);
   useEffect(() => {
     let activo = true;
     pedirUsoGlobal().then((total) => {
       if (activo && total) {
-        setValor(conMiles(total.visitors));
+        setUsuarios(total.visitors);
       }
     });
     return () => {
       activo = false;
     };
   }, []);
-  if (!valor) {
-    return null;
-  }
-  return (
-    <p className={clase}>
-      <strong>{valor}</strong> {T.portada.usuarios30}
-    </p>
-  );
-}
+  return usuarios;
+};
 
 const PRUEBAS_CARGANDO: Metrica[] = T.portada.pruebas;
 

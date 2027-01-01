@@ -368,6 +368,14 @@ La portada lee `src/data/proyectos.json`. Para añadir uno, suma un objeto en el
 
 ## Portada, historia y cifras
 
-- La portada está en `src/prototipo/portada/` (textos en `textos.ts`, animaciones en `movimiento.ts`).
-- El recorrido largo con todas las paradas vive en `/trayecto/` (`src/prototipo/Trayecto.tsx`). Los enlaces antiguos del tipo `/#parada-5` llevan allí solos.
-- Las cifras de uso pasan por `api/uso.js`, que las guarda diez minutos en Vercel para no cargar plusa.es.
+La portada está en `src/prototipo/portada/`. Es un mapa real en 3D que se aleja al bajar:
+
+- `textos.ts`: todos los textos, en los tres idiomas.
+- `escenas.ts`: el guion. Dice qué enseña el mapa en cada punto del scroll (cámara, redes encendidas, gasolineras, figuras).
+- `mundo.ts`: el motor WebGL2, sin librerías. `figuras.ts`: las formas en que se convierten las luces (Plusa, web, móvil, mando, empresa).
+- `movimiento.ts`: une scroll, mapa, números y titulares. Con «reducir movimiento» no hay vuelos ni entradas.
+- `public/mapa/mapa.dat` y `src/data/mapa.json`: relieve, trazados de Bide+ y precios de Gasolinera+. Los genera `scripts/mapa/preparar.py`; los precios llevan su fecha escrita en la página, así que si se regeneran hay que cambiar también la fecha en `textos.ts`.
+
+El recorrido largo con todas las paradas vive en `/trayecto/` (`src/prototipo/Trayecto.tsx`). Los enlaces antiguos del tipo `/#parada-5` llevan allí solos.
+
+Las cifras de uso pasan por `api/uso.js`, que las guarda diez minutos en Vercel para no cargar plusa.es.
