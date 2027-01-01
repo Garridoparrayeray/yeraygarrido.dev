@@ -13,8 +13,8 @@ Speaks Spanish, Basque and English. Website in 3 languages: https://yeraygarrido
 
 ## Work for others
 
-- [Zalbi](https://yeraygarrido.dev/en/zalbi/): My first client: bouncy castles and children's events in Sopela. A website with their catalogue of bouncy castles, categories and events, which they run themselves. 1.5 s or less to load; 2 languages: Spanish and Basque. https://zalbi.eu/
-- [Glocalium](https://yeraygarrido.dev/en/glocalium/): The website of a Bilbao consultancy, with enquiries going straight into their spreadsheet. A company website with their services, a blog and a contact form. Whatever comes in is saved and passed on to a Google sheet by itself. 2 custom PHP plugins; €0 a month to get enquiries into their sheet. https://glocalium.com/ · https://github.com/Garridoparrayeray/wp_custom_scripts
+- [Zalbi](https://yeraygarrido.dev/en/zalbi/): The website of a bouncy castle and children's events company in Sopela. A website with their catalogue of bouncy castles, categories and events, which they run themselves. 1.5 s or less to load; 2 languages: Spanish and Basque. https://zalbi.eu/
+- [Glocalium](https://yeraygarrido.dev/en/glocalium/): My first client: a Bilbao consultancy. Enquiries from their website go straight into a spreadsheet. A company website with their services, a blog and a contact form. Whatever comes in is saved and passed on to a Google sheet by itself. 2 custom PHP plugins; €0 a month to get enquiries into their sheet. https://glocalium.com/ · https://github.com/Garridoparrayeray/wp_custom_scripts
 - [Galdutakoak](https://yeraygarrido.dev/en/galdutakoak/): Bermeo Town Hall's lost property, from paper to screen. It follows each object from the moment someone hands it in until it's returned, with a signed document, in Basque and Spanish. 23 screens for staff; 9 modules. https://github.com/Garridoparrayeray/Talde14_Erronka_CIFPZornotzaLHII
 
 ## Services

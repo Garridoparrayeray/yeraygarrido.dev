@@ -42,9 +42,9 @@
       "en": "I become self-employed"
     },
     "texto": {
-      "es": "En diciembre llega Zalbi, mi primer cliente.",
-      "eu": "Abenduan Zalbi iristen da, nire lehen bezeroa.",
-      "en": "In December comes Zalbi, my first client."
+      "es": "Glocalium es mi primer cliente. En diciembre llega Zalbi.",
+      "eu": "Glocalium da nire lehen bezeroa. Abenduan Zalbi iristen da.",
+      "en": "Glocalium is my first client. In December comes Zalbi."
     },
     "pagina": "zalbi",
     "foto": "/img/web/web-zalbi-catalogo.webp"
