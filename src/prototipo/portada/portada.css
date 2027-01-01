@@ -636,6 +636,24 @@ body {
   padding: 16svh var(--lado) 0;
 }
 
+/* Aquí el texto cae sobre las barras encendidas */
+.mv-gas-frontera .mv-bloque {
+  position: relative;
+}
+
+.mv-gas-frontera .mv-bloque::before {
+  content: "";
+  position: absolute;
+  inset: -70px -110px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(7, 8, 9, 0.88) 45%, rgba(7, 8, 9, 0));
+}
+
+.mv-gas-frontera {
+  position: relative;
+  z-index: 0;
+}
+
 .mv-plusa {
   display: flex;
   align-items: center;

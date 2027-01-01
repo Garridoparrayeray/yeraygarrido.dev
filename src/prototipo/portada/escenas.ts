@@ -41,7 +41,7 @@ export const montarGuion = (raiz: HTMLElement, mundo: Mundo, movil: boolean): Tr
   };
   // en ancho la escena va a la derecha del texto; en móvil, encima
   const sitio = movil ? { ox: 0, oy: 0.34 } : { ox: 0.24, oy: 0.02 };
-  const figura = movil ? { fx: 0, fy: 0.5, tam: 0.66 } : { fx: 0.42, fy: 0.02, tam: 0.76 };
+  const figura = movil ? { fx: 0, fy: 0.5, tam: 0.66 } : { fx: 0.48, fy: 0.02, tam: 0.74 };
 
   const portada: Estado = { ...NADA, bizkaia: 1, ruta: 1, camino: 1, dist: 72, alza: 40, giro: -18, ox: movil ? 0.02 : 0.14, oy: movil ? 0.34 : 0.24 };
 
