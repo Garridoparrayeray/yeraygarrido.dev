@@ -1,0 +1,58 @@
+{
+  "nombre": "Yeray",
+  "apellido": "Garrido",
+  "foto": "/img/web/retrato.webp",
+  "orcid": "0009-0008-0459-0294",
+  "puesto": {
+    "es": "Ingeniero de software",
+    "eu": "Software-ingeniaria",
+    "en": "Software engineer"
+  },
+  "resumen": {
+    "es": "Ingeniero de software de Getxo (Bizkaia). Creador de Plusa y de las apps Bide+ (Bideplus) y Gasolinera+. Desarrolla módulos de ERP en Horión e investiga en abierto cómo predecir la llegada del autobús.",
+    "eu": "Getxoko (Bizkaia) software-ingeniaria. Plusaren eta Bide+ (Bideplus) eta Gasolinera+ appen sortzailea. Horiónen ERP moduluak garatzen ditu, eta autobusaren iritsiera nola iragarri ikertzen du, denon eskura.",
+    "en": "Software engineer from Getxo, Bizkaia, in the Basque Country. Creator of Plusa and of the apps Bide+ (Bideplus) and Gasolinera+. Builds ERP modules at Horión and does open research on predicting bus arrivals."
+  },
+  "trabaja": {
+    "nombre": "Horión Castillo Ingeniería Informática SL",
+    "corto": "Horión"
+  },
+  "region": "Bizkaia",
+  "pais": "ES",
+  "habla": [
+    "es",
+    "eu",
+    "en"
+  ],
+  "sabe": [
+    "Desarrollo web",
+    "Aplicaciones móviles",
+    "ERP",
+    "PHP",
+    "Java",
+    "Python",
+    "C",
+    "React",
+    "TypeScript",
+    "SQLite",
+    "MySQL",
+    "Linux",
+    "Docker",
+    "GTFS",
+    "SIRI",
+    "Predicción de llegadas de autobús",
+    "Ciencia abierta"
+  ],
+  "estudios": [
+    {
+      "nombre": "CIFP Zornotza LHII",
+      "url": "https://fpzornotzalh.eus/"
+    },
+    {
+      "nombre": "42 Urduliz (Fundación Telefónica)"
+    },
+    {
+      "nombre": "Fundación EDE"
+    }
+  ]
+}

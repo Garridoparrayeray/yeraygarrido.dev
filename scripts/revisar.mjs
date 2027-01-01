@@ -26,7 +26,7 @@ const mirar = (valor, donde) => {
   }
   Object.entries(valor).forEach(([clave, dentro]) => mirar(dentro, `${donde} → ${clave}`));
 };
-const ARCHIVOS = ["contacto", "familia", "fotos", "investigacion", "legal", "medios", "otherProjects", "paginas", "portada", "recorrido", "servicios", "sitio", "sobre"].map((nombre) => `${nombre}.json`);
+const ARCHIVOS = ["contacto", "familia", "fotos", "investigacion", "legal", "medios", "otherProjects", "paginas", "persona", "portada", "recorrido", "servicios", "sitio", "sobre"].map((nombre) => `${nombre}.json`);
 ARCHIVOS.forEach((archivo) => mirar(leer(archivo), archivo));
 PROYECTOS.forEach((p) => mirar(p, `proyectos/${p.clave}.json`));
 
@@ -75,6 +75,29 @@ PAGINAS.filter(({ clave }) => !new RegExp(`^ {2}"?${clave}"?: `, "m").test(compo
 CLAVES.forEach((clave) =>
   IDIOMAS.filter((idioma) => !fs.existsSync(path.join(RAIZ, "public/og", `${clave}-${idioma}.jpg`))).forEach((idioma) => falla(`public/og/${clave}-${idioma}.jpg`, "no existe. Se crea con: npm run compartir")),
 );
+
+// 6. Títulos y descripciones que quepan en los buscadores, y ninguno repetido
+const vistos = new Map();
+[...PAGINAS, ...PROYECTOS].forEach(({ clave, seo }) => {
+  IDIOMAS.forEach((idioma) => {
+    const titulo = seo?.titulo?.[idioma];
+    const descripcion = seo?.descripcion?.[idioma];
+    const donde = `${clave} → seo → ${idioma}`;
+    if (titulo && titulo.length > 60) {
+      falla(donde, `el título tiene ${titulo.length} letras; caben 60`);
+    }
+    if (descripcion && (descripcion.length < 70 || descripcion.length > 165)) {
+      falla(donde, `la descripción tiene ${descripcion.length} letras; mejor entre 70 y 165`);
+    }
+    [titulo, descripcion].filter(Boolean).forEach((texto) => {
+      if (vistos.has(texto)) {
+        falla(donde, `repite el texto de ${vistos.get(texto)}`);
+      }
+      vistos.set(texto, donde);
+    });
+  });
+});
+PROYECTOS.filter((p) => !p.seo || !p.schema?.["@type"] || !p.schema["@id"]).forEach((p) => falla(`proyectos/${p.clave}.json`, "falta «seo» o «schema» (con @type y @id)"));
 
 if (fallos.length > 0) {
   console.error(`[revisar] hay ${fallos.length} cosas que arreglar en ${path.relative(RAIZ, DATOS)}:\n${fallos.join("\n")}`);

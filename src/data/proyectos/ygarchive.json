@@ -53,5 +53,20 @@
     "eu": "Argazkiak egiten ditut: animaliak, autoak, motoak eta gauza oso txikiak.",
     "en": "I take photos: animals, cars, motorbikes and very small things."
   },
-  "schema": "https://archive.yeraygarrido.dev/#website"
+  "seo": {
+    "titulo": {
+      "es": "YGArchive, las fotos de Yeray Garrido",
+      "eu": "YGArchive, Yeray Garridoren argazkiak",
+      "en": "YGArchive, photos by Yeray Garrido"
+    },
+    "descripcion": {
+      "es": "El archivo de fotografía de Yeray Garrido: animales, coches, motos y macro. Una web hecha desde cero que se recorre como una tira de negativos.",
+      "eu": "Yeray Garridoren argazki-artxiboa: animaliak, autoak, motoak eta makroa. Hutsetik egindako weba, negatibo-zerrenda bat bezala ikusten dena.",
+      "en": "Yeray Garrido's photography archive: animals, cars, motorbikes and macro. A website built from scratch that you browse like a strip of negatives."
+    }
+  },
+  "schema": {
+    "@type": "WebSite",
+    "@id": "https://archive.yeraygarrido.dev/#website"
+  }
 }

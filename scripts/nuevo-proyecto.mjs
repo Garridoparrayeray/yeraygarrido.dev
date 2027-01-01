@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { CLAVES, DATOS, IDIOMAS, PROYECTOS } from "./sitio.mjs";
+import { CLAVES, DATOS, IDIOMAS, PROYECTOS, SITIO } from "./sitio.mjs";
 
 const [clave, nombre] = process.argv.slice(2);
 if (!/^[a-z][a-z0-9-]*$/.test(clave || "") || !nombre) {
@@ -29,6 +29,8 @@ const ficha = {
   fondo: "#d5c6b1",
   foto: `/img/web/${clave}.webp`,
   nace: [{ titulo: texto(), texto: texto() }],
+  seo: { titulo: texto(), descripcion: texto() },
+  schema: { "@type": "SoftwareApplication", "@id": `${SITIO.url}/${clave}/#app` },
 };
 const archivo = path.join(DATOS, "proyectos", `${clave}.json`);
 fs.writeFileSync(archivo, `${JSON.stringify(ficha, null, 2)}\n`);

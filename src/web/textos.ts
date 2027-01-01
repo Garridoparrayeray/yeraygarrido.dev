@@ -51,7 +51,7 @@ const es = {
   },
   recorrido: { entrada: "De dónde vengo, dónde estoy y qué viene ahora.", hoy: "Hoy", marcha: "En marcha", despues: "Después", mas: "Ver más", aviso: "¿Te aviso?", avisoTexto: "Cuando salga algo de esto, te escribo una vez y ya está.", avisame: "Avísame" },
   medios: {
-    descripcion: (medios: string): string => `Yeray Garrido en televisión, prensa y redes: ${medios}.`,
+    descripcion: (medios: string): string => `La historia de Yeray Garrido, Bide+ y Gasolinera+ en la tele, la prensa y las redes: ${medios}.`,
     cierre: "¿Hablamos?",
     cierreTexto: "Para una entrevista, una charla o lo que se te ocurra.",
     tele: "En la tele",
@@ -176,7 +176,7 @@ const eu: Textos = {
   },
   recorrido: { entrada: "Nondik natorren, non nagoen eta zer datorren orain.", hoy: "Gaur", marcha: "Martxan", despues: "Gero", mas: "Gehiago ikusi", aviso: "Abisatuko dizut?", avisoTexto: "Hauetako zerbait ateratzen denean, behin idatziko dizut, eta kito.", avisame: "Abisatu" },
   medios: {
-    descripcion: (medios: string): string => `Yeray Garrido telebistan, prentsan eta sareetan: ${medios}.`,
+    descripcion: (medios: string): string => `Yeray Garridoren, Bide+ eta Gasolinera+ appen istorioa telebistan, prentsan eta sareetan: ${medios}.`,
     cierre: "Hitz egingo dugu?",
     cierreTexto: "Elkarrizketa baterako, hitzaldi baterako edo bururatzen zaizunerako.",
     tele: "Telebistan",
@@ -299,7 +299,7 @@ const en: Textos = {
   },
   recorrido: { entrada: "Where I come from, where I am and what's next.", hoy: "Today", marcha: "Under way", despues: "Later", mas: "See more", aviso: "Want to know?", avisoTexto: "When one of these comes out, I'll write to you once. That's it.", avisame: "Let me know" },
   medios: {
-    descripcion: (medios: string): string => `Yeray Garrido on television, in the press and on social media: ${medios}.`,
+    descripcion: (medios: string): string => `The story of Yeray Garrido, Bide+ and Gasolinera+ on TV, in the press and on social media: ${medios}.`,
     cierre: "Shall we talk?",
     cierreTexto: "For an interview, a talk or whatever you have in mind.",
     tele: "On television",

@@ -116,7 +116,7 @@ nav > a[aria-current] { background-size: 100% 1.5px; }
 .dentro img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .viva .logo-fijo { visibility: hidden; }
 .viva .logo-vivo { visibility: visible; }
-.firma { position: absolute; left: var(--m); right: var(--m); bottom: calc(5svh + var(--fuera)); display: flex; justify-content: space-between; gap: 2.6vw; font-weight: 550; font-size: clamp(16px, 1.42vw, 25px); letter-spacing: -.015em; animation: asoma .8s .55s backwards; }
+.firma { position: absolute; left: var(--m); right: var(--m); bottom: calc(5svh + var(--fuera)); display: flex; justify-content: space-between; gap: 2.6vw; font-weight: 550; font-size: clamp(16px, 1.42vw, 25px); letter-spacing: -.015em; }
 .firma b { font-weight: 800; }
 .firma span { text-wrap: balance; }
 @keyframes asoma { from { opacity: 0; } }

@@ -75,5 +75,28 @@
   "mas": [
     "/img/web/web-bermeo-portal.webp"
   ],
-  "schema": "https://yeraygarrido.dev/galdutakoak/#code"
+  "seo": {
+    "titulo": {
+      "es": "Galdutakoak, objetos perdidos de Bermeo",
+      "eu": "Galdutakoak, Bermeoko objektu galduak",
+      "en": "Galdutakoak, Bermeo's lost property"
+    },
+    "descripcion": {
+      "es": "El programa de objetos perdidos del Ayuntamiento de Bermeo, de papel a pantalla: 23 pantallas en Java para el personal y un portal para la ciudadanía.",
+      "eu": "Bermeoko Udaleko galdutako objektuen programa, paperetik pantailara: Javan egindako 23 pantaila langileentzat eta atari bat herritarrentzat.",
+      "en": "Bermeo Town Hall's lost property software, from paper to screen: 23 Java screens for staff and a portal for the public. Built with Eder Martin."
+    }
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "@id": "https://yeraygarrido.dev/galdutakoak/#code",
+    "programmingLanguage": [
+      "Java",
+      "JavaFX"
+    ],
+    "contributor": {
+      "@type": "Person",
+      "name": "Eder Martin"
+    }
+  }
 }

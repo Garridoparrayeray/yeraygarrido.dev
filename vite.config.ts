@@ -61,11 +61,34 @@ function paginasPlugin(): Plugin {
   };
 }
 
+// «papers.json?campos=slug,title&lista» trae la lista solo con esos campos: lo demás no viaja al navegador
+function camposPlugin(): Plugin {
+  const MARCA = '\0campos:';
+  return {
+    name: 'campos',
+    enforce: 'pre',
+    resolveId(fuente, quien) {
+      const partes = fuente.match(/^(.+\.json)\?campos=(.+)&lista$/);
+      return partes && quien ? `${MARCA}${path.resolve(path.dirname(quien), partes[1]).replace(/\.json$/, '')}|${partes[2]}` : null;
+    },
+    load(id) {
+      if (!id.startsWith(MARCA)) {
+        return null;
+      }
+      const [archivo, campos] = id.slice(MARCA.length).split('|');
+      this.addWatchFile(`${archivo}.json`);
+      const lista: Record<string, unknown>[] = JSON.parse(fs.readFileSync(`${archivo}.json`, 'utf8'));
+      return `export default ${JSON.stringify(lista.map((fila) => Object.fromEntries(campos.split(',').map((campo) => [campo, fila[campo]]))))}`;
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       staticSubdirIndexPlugin(),
       paginasPlugin(),
+      camposPlugin(),
       react(),
     ],
     define: {

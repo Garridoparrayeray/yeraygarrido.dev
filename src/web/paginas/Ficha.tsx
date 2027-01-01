@@ -13,6 +13,8 @@ export function Ficha({ p }: { p: Proyecto }) {
   const otro = siguiente(p);
   const pieza = FAMILIA.find(({ pagina }) => pagina === p.clave);
   const alt = `${T.ficha.pantalla} ${p.nombre}`;
+  // Cada pantalla se llama como lo que enseña: «Cómo llegar. Pantalla de Bide+»
+  const nombrar = (src: string) => [loc(p.hace?.find(({ pantalla }) => pantalla === src)?.titulo), alt].filter(Boolean).join(". ");
   let clase = "";
   if (p.nombre.length > 9) {
     clase = "largo";
@@ -36,7 +38,7 @@ export function Ficha({ p }: { p: Proyecto }) {
         <Enlaces>{p.enlaces.map((enlace) => <Enlace key={enlace.destino} href={enlace.destino}>{textoEnlace(enlace, p.nombre)}</Enlace>)}</Enlaces>
       </div>
       {p.familia && <div className="lamina familia"><Rueda /></div>}
-      {p.moviles && <div className="lamina apps" style={{ background: p.fondo }}>{pieza && <Rotor encendida={pieza.sitio} color={p.luz} clase="emblema" apagada={0.3} />}<Carril fotos={p.moviles} alt={alt} /></div>}
+      {p.moviles && <div className="lamina apps" style={{ background: p.fondo }}>{pieza && <Rotor encendida={pieza.sitio} color={p.luz} clase="emblema" apagada={0.3} />}<Carril fotos={p.moviles.map((src) => ({ src, alt: nombrar(src) }))} /></div>}
       {p.web && <div className="lamina ancha" data-grupo="" style={{ background: p.fondo }}><div className="web"><Foto src={p.web} alt={alt} ansiosa ver /></div>{p.movil && <Movil src={p.movil} clase="junto-a" alt={alt} ver />}</div>}
       {cifras.length > 0 && <div className="cifras">{cifras.map(([valor, texto]) => <p key={texto}><b>{valor}</b><span>{texto}</span></p>)}</div>}
       {uso && <p className="fino">{T.ficha.periodo}</p>}

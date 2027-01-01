@@ -173,5 +173,25 @@
       }
     }
   ],
-  "schema": "https://gasolineraplus.app/#app"
+  "seo": {
+    "titulo": {
+      "es": "Gasolinera+, app de carburantes de Yeray Garrido",
+      "eu": "Gasolinera+, Yeray Garridoren erregai-appa",
+      "en": "Gasolinera+, the fuel price app by Yeray Garrido"
+    },
+    "descripcion": {
+      "es": "Gasolinera+ encuentra la gasolinera más barata cerca de ti en España, Portugal, Francia e Italia, con precios oficiales del día. Cómo funciona y quién la hizo.",
+      "eu": "Gasolinera+ appak inguruko gasolindegirik merkeena aurkitzen du Espainian, Portugalen, Frantzian eta Italian, eguneko prezio ofizialekin. Nork egin duen.",
+      "en": "Gasolinera+ finds the cheapest petrol station near you in Spain, Portugal, France and Italy, with today's official prices. How it works and who made it."
+    }
+  },
+  "schema": {
+    "@type": "SoftwareApplication",
+    "@id": "https://gasolineraplus.app/#app",
+    "alternateName": [
+      "Gasolinera Plus"
+    ],
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Web, iOS, Android"
+  }
 }

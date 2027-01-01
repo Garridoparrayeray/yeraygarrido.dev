@@ -21,7 +21,14 @@
     },
     "foto": "/img/web/app-bide-casa.webp",
     "menu": true,
-    "coleccion": true
+    "seo": {
+      "titulo": {
+        "es": "Proyectos: apps, webs y programas",
+        "eu": "Proiektuak: appak, webak eta programak",
+        "en": "Projects: apps, websites and software"
+      }
+    },
+    "schema": "CollectionPage"
   },
   {
     "clave": "recorrido",
@@ -36,7 +43,19 @@
       "en": "Where I come from and what's next"
     },
     "foto": "/img/trayecto/bizkaibus-primera.webp",
-    "menu": true
+    "menu": true,
+    "seo": {
+      "titulo": {
+        "es": "Recorrido: de Getxo a la tele",
+        "eu": "Ibilbidea: Getxotik telebistara",
+        "en": "Journey: from Getxo to television"
+      },
+      "descripcion": {
+        "es": "Yeray Garrido empezó a programar en 2021, se hizo autónomo en 2025 y creó Bide+ en 2026 por una queja en casa. Lo hecho, lo de hoy y lo que viene.",
+        "eu": "Yeray Garrido 2021ean hasi zen programatzen, 2025ean autonomo egin zen eta 2026an Bide+ sortu zuen, etxeko kexa batengatik. Egindakoa eta datorrena.",
+        "en": "Yeray Garrido started coding in 2021, became self-employed in 2025 and created Bide+ in 2026 after a complaint at home. What's done and what's next."
+      }
+    }
   },
   {
     "clave": "medios",
@@ -52,7 +71,14 @@
     },
     "foto": "/img/web/sudouest.webp",
     "menu": true,
-    "coleccion": true
+    "seo": {
+      "titulo": {
+        "es": "En los medios: tele, prensa y redes",
+        "eu": "Hedabideetan: telebista, prentsa eta sareak",
+        "en": "In the media: TV, press and social"
+      }
+    },
+    "schema": "CollectionPage"
   },
   {
     "clave": "investigacion",
@@ -67,7 +93,19 @@
       "en": "My papers, open to everyone"
     },
     "foto": "/img/trayecto/paper-pareada.webp",
-    "coleccion": true
+    "seo": {
+      "titulo": {
+        "es": "Investigación: ¿cuándo llega el autobús?",
+        "eu": "Ikerketa: noiz dator autobusa?",
+        "en": "Research: when is the bus coming?"
+      },
+      "descripcion": {
+        "es": "Bide+ acierta la llegada del autobús el 64 % de las veces; la app oficial, el 39 %. Trabajos en abierto de Yeray Garrido, con 555.744 predicciones comparadas.",
+        "eu": "Bide+ appak autobusaren iritsiera kasuen % 64an asmatzen du; app ofizialak, % 39an. Yeray Garridoren lanak, denon eskura, 555.744 iragarpen alderatuta.",
+        "en": "Bide+ gets the bus arrival right 64% of the time; the official app, 39%. Open-access papers by Yeray Garrido, comparing 555,744 predictions."
+      }
+    },
+    "schema": "CollectionPage"
   },
   {
     "clave": "servicios",
@@ -81,7 +119,19 @@
       "eu": "Webak, appak, enpresa-programak eta jokoak",
       "en": "Websites, apps, business software and games"
     },
-    "foto": "/img/web/web-zalbi-catalogo.webp"
+    "foto": "/img/web/web-zalbi-catalogo.webp",
+    "seo": {
+      "titulo": {
+        "es": "Webs, apps y programas a medida en Bizkaia",
+        "eu": "Webak, appak eta programak neurrira, Bizkaian",
+        "en": "Custom websites, apps and software in Bizkaia"
+      },
+      "descripcion": {
+        "es": "Yeray Garrido hace webs, apps, programas de empresa y juegos a medida desde Getxo, Bizkaia. Con un ejemplo de cada cosa y media hora de reunión para hablarlo.",
+        "eu": "Yeray Garridok webak, appak, enpresa-programak eta jokoak egiten ditu neurrira, Getxotik. Bakoitzaren adibide batekin, eta ordu erdiko bilera hitz egiteko.",
+        "en": "Yeray Garrido builds custom websites, apps, business software and games from Getxo, in Bizkaia. With an example of each and a half-hour meeting to talk it over."
+      }
+    }
   },
   {
     "clave": "sobre-mi",
@@ -96,7 +146,20 @@
       "en": "Who I am, my studies and my CV"
     },
     "foto": "/img/web/retrato.webp",
-    "menu": true
+    "menu": true,
+    "seo": {
+      "titulo": {
+        "es": "Sobre mí: ingeniero de software de Getxo",
+        "eu": "Niri buruz: Getxoko software-ingeniaria",
+        "en": "About me: software engineer from Getxo"
+      },
+      "descripcion": {
+        "es": "Yeray Garrido creció en Romo, Getxo. Pasó por 42 Urduliz, estudia en el CIFP Zornotza, trabaja en Horión y creó Bide+, Gasolinera+ y Plusa. Estudios y CV.",
+        "eu": "Yeray Garrido Romon hazi zen, Getxon. 42 Urdulizen ibili zen, CIFP Zornotzan ikasten du, Horiónen lan egiten du, eta Bide+, Gasolinera+ eta Plusa sortu ditu.",
+        "en": "Yeray Garrido grew up in Romo, Getxo, went through 42 Urduliz, studies at CIFP Zornotza, works at Horión and created Bide+, Gasolinera+ and Plusa."
+      }
+    },
+    "schema": "AboutPage"
   },
   {
     "clave": "contacto",
@@ -105,7 +168,15 @@
       "eu": "Kontaktua",
       "en": "Contact"
     },
-    "menu": true
+    "menu": true,
+    "seo": {
+      "titulo": {
+        "es": "Contacto: escribe o reserva una reunión",
+        "eu": "Kontaktua: idatzi edo erreserbatu bilera bat",
+        "en": "Contact: write or book a meeting"
+      }
+    },
+    "schema": "ContactPage"
   },
   {
     "clave": "legal",
