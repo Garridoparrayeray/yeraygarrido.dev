@@ -37,6 +37,7 @@ Yeray Garrido builds backend and web software (PHP 8, Java 21, Python, C, React 
 - [YGArchive Photography Portfolio](https://archive.yeraygarrido.dev/): Autodidact photography archive and custom PHP CMS organized by thematic series (active since 2022).
 - [GastroAccess Euskadi](https://github.com/Garridoparrayeray): React/TypeScript SPA consuming Open Data Euskadi APIs for venue accessibility scoring.
 - [Zalbi Aisia](https://zalbi.eu/): Custom native CMS with asynchronous taxonomic filtering and SEO/GEO optimization.
+- [Glocalium](https://glocalium.com/): Corporate website with two custom PHP plugins (contact form storage and automatic Google Sheets export).
 
 ## External Identity & Profiles
 

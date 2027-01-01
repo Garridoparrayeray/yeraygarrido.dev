@@ -327,7 +327,8 @@
       "es": "Programé dos plugins desde cero: uno para persistencia MySQL de Contact Form 7 con panel de administración para visualizar leads, y otro para exportación vía CRON job a Google Sheets mediante AppScript (webhook). Implementé SEO técnico con schema markup, optimización de imágenes y configuración de Hostalia para máxima velocidad.",
       "en": "I programmed two plugins from scratch: one for MySQL persistence of Contact Form 7 with admin panel to view leads, and another for CRON job export to Google Sheets via AppScript (webhook). I implemented technical SEO with schema markup, image optimization and Hostalia configuration for maximum speed.",
       "eu": "Bi plugin programatu nituen hutsetik: bata Contact Form 7-ren MySQL iraunkortasunerako eta lead-ak ikusteko administratzaile-panela, eta bestea CRON job bidezko Google Sheets-era esportaziorako AppScript (webhook) bidez. SEO teknikoa egin nuen schema markup eta irudi-optimizazioarekin."
-    }
+    },
+    "enWeb": false
   },
   {
     "id": "rorr-mod",
