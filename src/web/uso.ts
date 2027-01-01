@@ -14,25 +14,31 @@ const inicial = (): Uso => (globalThis as { __USO__?: Uso }).__USO__ || USO_BASE
 
 let peticion: Promise<Uso> | null = null;
 
+const leer = (direccion: string) =>
+  fetch(direccion, { signal: AbortSignal.timeout(8000) })
+    .then((respuesta) => {
+      if (!respuesta.ok) {
+        throw new Error(String(respuesta.status));
+      }
+      return respuesta.json();
+    })
+    .then((datos: { visitors: number; visits: number }) => {
+      if (!Number.isFinite(datos.visitors) || !Number.isFinite(datos.visits)) {
+        throw new Error("sin cifras");
+      }
+      return { visitors: datos.visitors, visits: datos.visits };
+    });
+
 const pedir = () => {
   if (!peticion) {
     const apps = Object.keys(USO_BASE) as App[];
     peticion = Promise.all(
       apps.map((app) =>
-        fetch(`/api/uso?app=${app}`)
-          .then((respuesta) => {
-            if (!respuesta.ok) {
-              throw new Error(String(respuesta.status));
-            }
-            return respuesta.json();
-          })
-          .then((datos) => {
-            if (!Number.isFinite(datos.visitors) || !Number.isFinite(datos.visits)) {
-              throw new Error("sin cifras");
-            }
-            return [app, { visitors: datos.visitors, visits: datos.visits }] as const;
-          })
-          .catch(() => [app, inicial()[app]] as const),
+        // Primero la copia guardada en Vercel; si falla, Plusa directamente; y si no, lo que trae la página
+        leer(`/api/uso?app=${app}`)
+          .catch(() => leer(`https://plusa.es/api/public/apps/${app}/uso`))
+          .catch(() => inicial()[app])
+          .then((cifras) => [app, cifras] as const),
       ),
     ).then((pares) => Object.fromEntries(pares) as Uso);
   }
