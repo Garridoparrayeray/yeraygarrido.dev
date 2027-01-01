@@ -179,9 +179,9 @@
     },
     "titulo": "Gastro+",
     "texto": {
-      "es": "Bares y restaurantes accesibles, sin gluten o con horas tranquilas.",
-      "eu": "Taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak.",
-      "en": "Bars and restaurants that are accessible, gluten-free or have quiet hours."
+      "es": "Un proyecto para DEMA Enpresari Bizkaia. Bares y restaurantes accesibles, sin gluten o con horas tranquilas.",
+      "eu": "DEMA Enpresari Bizkaiarako proiektua. Taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak.",
+      "en": "A project for DEMA Enpresari Bizkaia. Bars and restaurants that are accessible, gluten-free or have quiet hours."
     },
     "foto": "/img/web/gastro.webp"
   },
@@ -189,9 +189,9 @@
     "estado": "marcha",
     "titulo": "Gastro+ Business",
     "texto": {
-      "es": "Para bares y restaurantes.",
-      "eu": "Taberna eta jatetxeentzat.",
-      "en": "For bars and restaurants."
+      "es": "También para DEMA Enpresari Bizkaia. La parte de los bares y restaurantes.",
+      "eu": "Hau ere DEMA Enpresari Bizkaiarako. Taberna eta jatetxeentzako aldea.",
+      "en": "Also for DEMA Enpresari Bizkaia. The side for bars and restaurants."
     },
     "foto": "/img/web/gastro-business.webp",
     "cuando": {

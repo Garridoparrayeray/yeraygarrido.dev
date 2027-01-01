@@ -188,7 +188,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["El problema", "Bide+ y Gasolinera+ ya estaban en marcha, cada una por su lado."],
           ["Lo que hice", "Una sola marca, las mismas reglas para todas y un único sitio para cuidarlas."],
-          ["Lo siguiente", "Próximamente, Gastro+: bares y restaurantes de Euskadi accesibles, sin gluten o con horas tranquilas. Y Gastro+ Business, para los locales."],
+          ["Lo siguiente", "Próximamente, Gastro+ y Gastro+ Business, mis proyectos para DEMA Enpresari Bizkaia. Una, para encontrar bares y restaurantes accesibles, sin gluten o con horas tranquilas. La otra, para los locales."],
         ],
       },
       eu: {
@@ -204,7 +204,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["Arazoa", "Bide+ eta Gasolinera+ martxan zeuden jada, bakoitza bere aldetik."],
           ["Egin nuena", "Marka bakarra, arau berak denentzat eta denak zaintzeko leku bakarra."],
-          ["Hurrengoa", "Laster, Gastro+: Euskadiko taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak. Eta Gastro+ Business, lokalentzat."],
+          ["Hurrengoa", "Laster, Gastro+ eta Gastro+ Business, DEMA Enpresari Bizkaiarako nire proiektuak. Bata, taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak aurkitzeko. Bestea, lokalentzat."],
         ],
       },
       en: {
@@ -220,7 +220,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["The problem", "Bide+ and Gasolinera+ were already running, each on its own."],
           ["What I did", "One brand, the same rules for all of them and a single place to look after them."],
-          ["What's next", "Coming soon, Gastro+: bars and restaurants in the Basque Country that are accessible, gluten-free or have quiet hours. And Gastro+ Business, for the venues."],
+          ["What's next", "Coming soon, Gastro+ and Gastro+ Business, my projects for DEMA Enpresari Bizkaia. One finds bars and restaurants that are accessible, gluten-free or have quiet hours. The other is for the venues."],
         ],
       },
     },
