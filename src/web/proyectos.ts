@@ -15,7 +15,7 @@ type Datos = {
   lema: Texto;
   que: Texto;
   enlaces: { tipo: "abrir" | "visitar" | "codigo" | "play"; destino: string }[];
-  foto: string; // la que asoma en las listas
+  foto: string; // la pequeña de las listas
   punto?: string; // color del punto del logo en su página
   fondo?: string; // color de la banda de las pantallas
   luz?: string; // color de su pieza sobre ese fondo, si no se ve con el suyo
@@ -24,11 +24,13 @@ type Datos = {
   movil?: string; // el móvil que va junto a esa captura
   app?: { id: string; visitors: number; visits: number }; // su contador en Plusa y las últimas cifras conocidas
   familia?: boolean; // enseña el logo que gira y suma las cifras de todas las apps
-  portada?: { foto: string; alt: Texto; movil: string; cifra: number; enlace: string }; // con esto sale destacado en la portada
+  portada?: { foto: string; alt: Texto; movil: string; cifra: number }; // con esto sale destacado en la portada
   directo?: { parada: number; linea: string; titulo: Texto; nada: Texto }; // próximo autobús, en vivo
   cifras?: { valor: Texto; texto: Texto; corto?: Texto }[];
   hace?: (Paso & { pantalla: string })[];
   nace: Paso[];
+  hecha?: Paso[]; // cómo está hecha
+  donde?: Texto; // dónde se puede usar: con esto, la página termina invitando a probarla
   mas?: string[];
   masAlt?: Texto;
   seo: Seo;

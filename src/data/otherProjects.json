@@ -173,9 +173,9 @@
     },
     "tech": "Vanilla JS, CSS3 Moderno, Animaciones Keyframes, Pokédex UI Design, Figma",
     "desc": {
-      "es": "App de seguimiento y tasación de cartas coleccionables Pokémon graduadas por PSA, con interfaz temática Pokédex, animaciones dinámicas y panel analítico. Demo no completada con datos en vivo debido a que la API de mercado pasó a ser de pago.",
-      "en": "Graded Pokémon card tracking and valuation app with authentic Pokédex UI styling, custom keyframe animations, and portfolio analytics. Live market demo paused as the underlying pricing API switched to a paid subscription model.",
-      "eu": "PSA-k graduatutako Pokemon txartelen jarraipen eta balorazio aplikazioa, Pokédex interfazearekin, animazioekin eta analitika-panelarekin. Datu bizien demoa ez da osatu merkatuko APIa ordainpeko eredura igaro zelako."
+      "es": "Una web para seguir cuánto valen las cartas Pokémon puntuadas. Es un prototipo.",
+      "eu": "Puntuatutako Pokémon kartek zenbat balio duten jarraitzeko webgunea. Prototipo bat da.",
+      "en": "A website to follow what graded Pokémon cards are worth. It is a prototype."
     },
     "link": "https://github.com/Garridoparrayeray/card_psa_tracker",
     "demoUrl": "https://garridoparrayeray.github.io/card_psa_tracker/",
@@ -266,9 +266,9 @@
     },
     "tech": "React 19, TypeScript, Vite, Tailwind CSS, Leaflet",
     "desc": {
-      "es": "MVP para validar accesibilidad en restaurantes usando datos oficiales de Open Data Euskadi.",
-      "en": "MVP to validate restaurant accessibility using official data from Open Data Euskadi.",
-      "eu": "Jatetxeen irisgarritasuna balioztatzeko MVP-a, Open Data Euskadiko datu ofizialak erabiliz."
+      "es": "Qué restaurantes de Euskadi son accesibles, según los datos oficiales. Es un prototipo.",
+      "eu": "Euskadiko zein jatetxe diren irisgarriak, datu ofizialen arabera. Prototipo bat da.",
+      "en": "Which restaurants in the Basque Country are accessible, according to official data. It is a prototype."
     },
     "link": "https://github.com/Garridoparrayeray/GastroAccess-Euskadi",
     "role": {
@@ -339,9 +339,9 @@
     },
     "tech": "Lua, Risk of Rain Returns Modding API, Reverse Engineering, Steam Workshop",
     "desc": {
-      "es": "Restomod en Lua para Risk of Rain Returns: restauración e integración jugable de arte conceptual y contenido descartado durante el desarrollo del juego.",
-      "en": "Lua-based game restomod for Risk of Rain Returns: restoring and integrating concept art and scrapped content from the original development.",
-      "eu": "Lua bidezko joko-restomoda Risk of Rain Returns-erako: jatorrizko garapenean baztertutako arte kontzeptuala eta edukia berreskuratu eta jokoan txertatuz."
+      "es": "Un añadido para el videojuego Risk of Rain Returns. Recupera contenido que se quedó fuera y lo hace jugable.",
+      "eu": "Risk of Rain Returns bideojokorako gehigarri bat. Kanpoan geratu zen edukia berreskuratu eta jokagarri egiten du.",
+      "en": "An add-on for the video game Risk of Rain Returns. It brings back content that was left out and makes it playable."
     },
     "link": "https://github.com/Garridoparrayeray/RoRR_cut_content_concept_art_mod",
     "role": {

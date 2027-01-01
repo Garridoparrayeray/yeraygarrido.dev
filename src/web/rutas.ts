@@ -3,7 +3,7 @@ import { IDIOMA, raiz, type Idioma, type Texto } from "./idioma";
 import { PROYECTOS, type Seo } from "./proyectos";
 
 // Las páginas que no son de un proyecto (src/data/paginas.json). Cada una tiene su componente en paginas/index.ts.
-export type Pagina = { clave: string; nombre: Texto; resumen?: Texto; foto?: string; menu?: boolean; seo?: Seo };
+export type Pagina = { clave: string; nombre: Texto; resumen?: Texto; menu?: boolean; seo?: Seo };
 export const PAGINAS: Pagina[] = paginas;
 export const SECCIONES = PAGINAS.filter((pagina) => pagina.resumen);
 export const pagina = (clave: string) => PAGINAS.find((p) => p.clave === clave)!;

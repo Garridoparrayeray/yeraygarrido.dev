@@ -4,7 +4,8 @@ import { Cuando } from "../Cuando";
 import { loc } from "../idioma";
 import { ESCRITO, REDES, TELE, formatearFecha, type Aparicion } from "../medios";
 import { Enlace, Enlaces, Foto, Nota } from "../piezas";
-import { pagina } from "../rutas";
+import { APPS } from "../proyectos";
+import { pagina, ruta } from "../rutas";
 import { T } from "../textos";
 
 // El titular tal como se publicó, con una parte subrayada
@@ -29,7 +30,10 @@ export function Medios() {
             <p><i aria-hidden="true" /><Cuando item={item} /></p>
             <h2>{item.medio}</h2>
             <p>{item.titulo}</p>
-            {item.enlace && <Enlaces><Enlace href={item.enlace}>{T.medios.verlo}</Enlace></Enlaces>}
+            <Enlaces>
+              {item.enlace && <Enlace href={item.enlace}>{T.medios.verlo}</Enlace>}
+              {APPS.filter(({ app }) => item.productos?.includes(app!.id)).map((p) => <Enlace key={p.clave} href={ruta(p.clave)}>{T.medios.conocer(p.nombre)}</Enlace>)}
+            </Enlaces>
           </div>
         </section>
       ))}
@@ -41,7 +45,7 @@ export function Medios() {
               <div>
                 <p className="de"><strong>{item.medio}</strong> {formatearFecha(item.fecha)}</p>
                 <Titular item={item} />
-                {item.traduccion && <p className="fino">{item.traduccion}</p>}
+                {item.traduccion && <p className="entra">{item.traduccion}</p>}
                 {item.enlace && <Enlaces><Enlace href={item.enlace}>{T.medios.leer(item.medio)}</Enlace></Enlaces>}
               </div>
               {item.imagen && <figure><div className="marco fija"><Foto src={item.imagen} alt={item.titulo} ver /></div>{item.credito && <figcaption>{item.credito}</figcaption>}</figure>}

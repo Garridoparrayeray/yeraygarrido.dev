@@ -32,6 +32,14 @@ export function Enlace({ href, children, clase = "enl" }: { href: string; childr
 
 export const Enlaces = ({ children }: { children: ReactNode }) => <p className="enls">{children}</p>;
 
+// Para probar un proyecto: el primer enlace va en botón y los demás, al lado
+export const Acciones = ({ p, children }: { p: Proyecto; children?: ReactNode }) => (
+  <Enlaces>
+    {p.enlaces.map((enlace, i) => <Enlace key={enlace.destino} clase={["bt", "enl"][Math.min(i, 1)]} href={enlace.destino}>{textoEnlace(enlace, p.nombre)}</Enlace>)}
+    {children}
+  </Enlaces>
+);
+
 export const Movil = ({ src, alt = "", clase = "", ver = false, ansiosa = false }: { src: string; alt?: string; clase?: string; ver?: boolean; ansiosa?: boolean }) => (
   <div className={`movil ${clase}`}><Foto src={src} alt={alt} ver={ver} ansiosa={ansiosa} /></div>
 );

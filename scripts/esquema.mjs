@@ -23,7 +23,7 @@ const limpio = (nodo) => Object.fromEntries(Object.entries(nodo).filter(([, valo
 const NOTICIAS = medios
   .filter(({ tipo, enlace }) => tipo === "prensa" && enlace)
   .map((item) => ({
-    producto: item.producto,
+    productos: item.productos || [],
     nodo: limpio({
       "@type": "NewsArticle",
       "@id": `${item.enlace}#article`,
@@ -78,7 +78,7 @@ const nodoProyecto = (p, idioma) => {
     nodo.offers = { "@type": "Offer", price: "0", priceCurrency: "EUR" };
     nodo.publisher = casa && es(casa.schema["@id"]);
     nodo.installUrl = tienda && tienda.destino.split("&")[0];
-    nodo.subjectOf = NOTICIAS.filter(({ producto }) => producto === p.app.id).map(({ nodo: noticia }) => es(noticia["@id"]));
+    nodo.subjectOf = NOTICIAS.filter(({ productos }) => productos.includes(p.app.id)).map(({ nodo: noticia }) => es(noticia["@id"]));
   }
   if (p.schema["@type"] === "SoftwareSourceCode") {
     nodo.codeRepository = codigo?.destino;
@@ -159,7 +159,7 @@ export const esquema = (clave, idioma, { titulo, descripcion, nombre }) => {
   }
   if (p) {
     web.mainEntity = es(p.schema["@id"]);
-    grafo.push(nodoProyecto(p, idioma), ...NOTICIAS.filter(({ producto }) => p.app && producto === p.app.id).map(({ nodo }) => nodo));
+    grafo.push(nodoProyecto(p, idioma), ...NOTICIAS.filter(({ productos }) => p.app && productos.includes(p.app.id)).map(({ nodo }) => nodo));
   }
   if (clave === "medios") {
     grafo.push(...NOTICIAS.map(({ nodo }) => nodo));

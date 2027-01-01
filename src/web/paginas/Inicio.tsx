@@ -1,14 +1,16 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import persona from "../../data/persona.json";
 import portada from "../../data/portada.json";
 import { Carta, Directas } from "../Carta";
 import { Cuando } from "../Cuando";
 import { conMiles, loc, unir, type Texto } from "../idioma";
 import { LETRAS, Nombre, Punto, Rueda } from "../logo";
 import { ESCRITO, TELE } from "../medios";
-import { Cuenta, Enlace, Enlaces, Foto, Movil, textoEnlace } from "../piezas";
+import { Acciones, Cuenta, Enlace, Enlaces, Foto, Movil } from "../piezas";
 import { APPS, DESTACADOS, PROYECTOS, type Proyecto } from "../proyectos";
 import { EN_MARCHA, HITOS, claseHito, cuandoHito, tituloHito } from "../recorrido";
 import { SECCIONES, pagina, ruta } from "../rutas";
+import { SITIO } from "../sitio";
 import { T } from "../textos";
 import { sumar, useUso, usoDe, type Uso } from "../uso";
 import { FOTOS, VerFotos } from "./fotos";
@@ -17,10 +19,9 @@ const useLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // Un proyecto destacado: sale aquí el que tenga «portada» en su archivo, con la foto a un lado y a otro por turnos
 function Destacado({ p, uso, espejo }: { p: Proyecto; uso: Uso; espejo: boolean }) {
-  const { foto, alt, movil, cifra, enlace } = p.portada!;
+  const { foto, alt, movil, cifra } = p.portada!;
   const cifras = usoDe(uso, p);
   const dato = p.cifras?.[cifra];
-  const suyo = p.enlaces.find((e) => e.tipo === enlace);
   let clase = "pro";
   let lado = "esq izq";
   if (espejo) {
@@ -32,11 +33,12 @@ function Destacado({ p, uso, espejo }: { p: Proyecto; uso: Uso; espejo: boolean 
       <div>
         <h2><Nombre de={p.nombre} /></h2>
         <p className="entra">{loc(p.lema)}</p>
+        {p.hace && <ul className="sirve">{p.hace.map(({ titulo }) => <li key={loc(titulo)}>{loc(titulo)}</li>)}</ul>}
         <div className="dato">
           {cifras && <p><b>{conMiles(cifras.visitors)}</b><span>{T.ficha.usuarios}</span></p>}
           {dato && <p><b>{loc(dato.valor)}</b><span>{loc(dato.corto || dato.texto)}</span></p>}
         </div>
-        <Enlaces><Enlace href={ruta(p.clave)}>{T.inicio.funciona}</Enlace>{suyo && <Enlace href={suyo.destino}>{textoEnlace(suyo, p.nombre)}</Enlace>}</Enlaces>
+        <Acciones p={p}><Enlace href={ruta(p.clave)}>{T.inicio.funciona}</Enlace></Acciones>
       </div>
       <div className="caja"><div className="marco"><Foto src={foto} alt={loc(alt)} ver /></div><Movil src={movil} clase={lado} alt={`${T.ficha.pantalla} ${p.nombre}`} /></div>
     </section>
@@ -76,22 +78,7 @@ export function Inicio() {
             </div>
           </div>
           <h1 className="titular">{loc<string[]>(portada.titular).map((linea) => <span key={linea} className="linea"><span>{linea} </span></span>)}</h1>
-          <p className="firma"><span>Yeray Garrido</span><span><b>{conMiles(total)}</b> {T.inicio.confian.replace(/\.$/, "")}</span><span><b>{APPS.length}</b> {T.inicio.publicadas} <b>{EN_MARCHA.length}</b> {T.inicio.enMarcha}</span><span>{T.inicio.frase}</span></p>
-        </div>
-      </section>
-
-      <section className="total">
-        <Cuenta valor={total} />
-        <p className="confian">{T.inicio.confian}</p>
-        <p className="fino">{T.inicio.suma(unir(APPS.map(({ nombre }) => nombre)))}</p>
-        <p className="con"><span>{T.inicio.trabajado}</span>{(portada.trabajado as { texto: Texto; pagina: string }[]).map(({ texto, pagina }) => <a key={pagina} href={ruta(pagina)}>{loc(texto)}</a>)}</p>
-      </section>
-
-      <section className="contando">
-        <h2>{T.inicio.contando}</h2>
-        <div>
-          <ul className="filas">{[...TELE, ...ESCRITO].slice(0, 3).map((item) => <li key={item.id}><a href={ruta("medios")} data-foto={item.imagen}><strong>{item.medio}</strong><span><Cuando item={item} /></span></a></li>)}</ul>
-          <Enlaces><Enlace href={ruta("medios")}>{T.inicio.verMedios}</Enlace></Enlaces>
+          <p className="firma"><span>{SITIO.nombre}, {loc(persona.puesto).toLowerCase()}</span><span><b>{conMiles(total)}</b> {T.inicio.confian.replace(/\.$/, "")}</span><span><b>{APPS.length}</b> {T.inicio.publicadas} <b>{EN_MARCHA.length}</b> {T.inicio.enMarcha}</span><span>{T.inicio.frase}</span></p>
         </div>
       </section>
 
@@ -104,6 +91,25 @@ export function Inicio() {
         </section>
       )}
 
+      <section className="total">
+        <Cuenta valor={total} />
+        <p className="confian">{T.inicio.confian}</p>
+        <p className="fino">{T.inicio.suma(unir(APPS.map(({ nombre }) => nombre)))}</p>
+        <p className="con"><span>{T.inicio.trabajado}</span>{(portada.trabajado as { texto: Texto; pagina: string }[]).map(({ texto, pagina }) => <a key={pagina} href={ruta(pagina)}>{loc(texto)}</a>)}</p>
+      </section>
+
+      <section className="contando">
+        <div className="junto"><h2>{T.inicio.contando}</h2><Enlace href={ruta("medios")}>{T.inicio.verMedios}</Enlace></div>
+        <div className="apar">{[...TELE, ...ESCRITO].slice(0, 2).map((item) => (
+          <a key={item.id} href={ruta("medios")}>
+            {item.imagen && <div className="marco fija"><Foto src={item.imagen} /></div>}
+            <strong>{item.medio}</strong>
+            <span>{item.titulo}</span>
+            <small><Cuando item={item} /></small>
+          </a>
+        ))}</div>
+      </section>
+
       <section className="tira">
         <div><h2>{T.inicio.viene}</h2><Enlace href={ruta("recorrido")}>{T.inicio.verRecorrido}</Enlace></div>
         <ol ref={tira} tabIndex={0} aria-label={loc(pagina("recorrido").nombre)}>
@@ -113,7 +119,7 @@ export function Inicio() {
 
       <section className="demas">
         <h2>{T.inicio.demas}</h2>
-        <ul className="gran dosc">{SECCIONES.map(({ clave, nombre, resumen, foto }) => <li key={clave}><a href={ruta(clave)} data-foto={foto}><strong>{loc(nombre)}</strong><span>{loc(resumen)}</span></a></li>)}</ul>
+        <ul className="gran dosc">{SECCIONES.map(({ clave, nombre, resumen }) => <li key={clave}><a href={ruta(clave)}><strong>{loc(nombre)}</strong><span>{loc(resumen)}</span></a></li>)}</ul>
       </section>
 
       <section className="rollo">

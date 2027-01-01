@@ -19,7 +19,6 @@
       "eu": "Argitaratutakoak, bezeroenak eta martxan daudenak",
       "en": "What's live, client work and what's under way"
     },
-    "foto": "/img/web/app-bide-casa.webp",
     "menu": true,
     "seo": {
       "titulo": {
@@ -42,7 +41,6 @@
       "eu": "Nondik natorren eta zer datorren orain",
       "en": "Where I come from and what's next"
     },
-    "foto": "/img/trayecto/bizkaibus-primera.webp",
     "menu": true,
     "seo": {
       "titulo": {
@@ -69,7 +67,6 @@
       "eu": "Telebistan, prentsan eta sareetan kontatzen dutena",
       "en": "What they say on TV, in the press and online"
     },
-    "foto": "/img/web/sudouest.webp",
     "menu": true,
     "seo": {
       "titulo": {
@@ -92,7 +89,6 @@
       "eu": "Nire lanak, denon eskura",
       "en": "My papers, open to everyone"
     },
-    "foto": "/img/trayecto/paper-pareada.webp",
     "seo": {
       "titulo": {
         "es": "Investigación: ¿cuándo llega el autobús?",
@@ -119,7 +115,6 @@
       "eu": "Webak, appak, enpresa-programak eta jokoak",
       "en": "Websites, apps, business software and games"
     },
-    "foto": "/img/web/web-zalbi-catalogo.webp",
     "seo": {
       "titulo": {
         "es": "Webs, apps y programas a medida en Bizkaia",
@@ -145,7 +140,6 @@
       "eu": "Nor naizen, nire ikasketak eta nire CVa",
       "en": "Who I am, my studies and my CV"
     },
-    "foto": "/img/web/retrato.webp",
     "menu": true,
     "seo": {
       "titulo": {

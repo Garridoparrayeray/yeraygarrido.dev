@@ -65,7 +65,6 @@ export default function App({ inicial }: { inicial: string }) {
       <Pie />
       <Visor />
       <div className="telon" aria-hidden="true" />
-      <div className="asoma" aria-hidden="true"><img alt="" /></div>
       <Analytics />
       <SpeedInsights />
     </>

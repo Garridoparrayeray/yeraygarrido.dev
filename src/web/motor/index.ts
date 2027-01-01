@@ -217,27 +217,10 @@ export const arrancar = () => {
   const alMedir = () => {
     sucio = true;
   };
-  // En las listas de proyectos, la foto asoma junto al ratón
-  const asoma = $(".asoma")!;
-  const alEntrar = (e: PointerEvent) => {
-    const enlace = (e.target as Element).closest<HTMLElement>("[data-foto]");
-    asoma.classList.toggle("on", Boolean(enlace) && e.pointerType === "mouse");
-    if (enlace) {
-      const img = $<HTMLImageElement>("img", asoma)!;
-      if (img.getAttribute("src") !== enlace.dataset.foto) {
-        img.src = enlace.dataset.foto || "";
-      }
-    }
-  };
-  const alSeguir = (e: PointerEvent) => {
-    asoma.style.transform = `translate(${Math.min(e.clientX + 30, window.innerWidth * 0.74)}px,${Math.min(Math.max(e.clientY - window.innerHeight * 0.2, 90), window.innerHeight * 0.5)}px)`;
-  };
   const talla = new ResizeObserver(alMedir);
   talla.observe(document.body);
   window.addEventListener("pointermove", alMover);
   window.addEventListener("resize", alMedir);
-  document.addEventListener("pointerover", alEntrar);
-  document.addEventListener("pointermove", alSeguir);
   marco = requestAnimationFrame((t) => {
     antes = t;
     pintar(t);
@@ -249,8 +232,6 @@ export const arrancar = () => {
     talla.disconnect();
     window.removeEventListener("pointermove", alMover);
     window.removeEventListener("resize", alMedir);
-    document.removeEventListener("pointerover", alEntrar);
-    document.removeEventListener("pointermove", alSeguir);
   };
-  return { preparar, saludar, parar, esconderFoto: () => asoma.classList.remove("on") };
+  return { preparar, saludar, parar };
 };
