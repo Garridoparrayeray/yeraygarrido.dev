@@ -16,6 +16,7 @@ type Registro = {
   resalta?: string; // trozo del titular que se subraya
   lengua?: string; // idioma del titular si no es el de la web: "fr"…
   traduccion?: Texto;
+  productos?: string[]; // de qué apps habla, por su «app.id»: sale también en la página de cada una
   destacado?: boolean; // sale primero aunque haya algo más reciente
 };
 

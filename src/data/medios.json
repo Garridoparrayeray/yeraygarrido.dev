@@ -1,12 +1,24 @@
 [
   {
     "tipo": "tv",
-    "medio": { "es": "ETB1 y ETB2", "eu": "ETB1 eta ETB2", "en": "ETB1 and ETB2" },
+    "medio": {
+      "es": "ETB1 y ETB2",
+      "eu": "ETB1 eta ETB2",
+      "en": "ETB1 and ETB2"
+    },
     "fecha": "2027-01-02",
     "cuando": {
       "hasta": "2027-01-03",
-      "texto": { "es": "Este fin de semana", "eu": "Asteburu honetan", "en": "This weekend" },
-      "luego": { "es": "Enero de 2027", "eu": "2027ko urtarrila", "en": "January 2027" }
+      "texto": {
+        "es": "Este fin de semana",
+        "eu": "Asteburu honetan",
+        "en": "This weekend"
+      },
+      "luego": {
+        "es": "Enero de 2027",
+        "eu": "2027ko urtarrila",
+        "en": "January 2027"
+      }
     },
     "titulo": {
       "es": "La historia de Bide+ y Gasolinera+, en la tele",
@@ -14,7 +26,11 @@
       "en": "The story of Bide+ and Gasolinera+, on television"
     },
     "imagen": "/img/web/grabacion-3.webp",
-    "destacado": true
+    "destacado": true,
+    "productos": [
+      "bide-plus",
+      "gasolinera-plus"
+    ]
   },
   {
     "tipo": "prensa",
@@ -33,7 +49,6 @@
     "enlace": "https://www.sudouest.fr/pyrenees-atlantiques/hendaye/prix-des-carburants-en-france-ce-basque-propose-une-application-transfrontaliere-gratuite-et-sans-publicite-pour-trouver-les-stations-les-moins-cheres-31785310.php",
     "imagen": "/img/web/sudouest.webp",
     "credito": "Foto: Pierre Mailharin / Sud Ouest",
-    "producto": "gasolinera-plus",
     "titular": "Prix des carburants en France : ce Basque propose une application transfrontalière gratuite et sans publicité pour trouver les stations les moins chères",
     "resalta": "ce Basque propose une application transfrontalière",
     "lengua": "fr",
@@ -41,7 +56,10 @@
       "es": "Precio de los carburantes en Francia: este vasco propone una aplicación transfronteriza, gratuita y sin publicidad, para encontrar las gasolineras más baratas.",
       "eu": "Erregaien prezioa Frantzian: euskaldun honek mugaz gaindiko aplikazio bat proposatzen du, doakoa eta publizitaterik gabea, gasolindegirik merkeenak aurkitzeko.",
       "en": "Fuel prices in France: this Basque offers a free, ad-free cross-border app to find the cheapest stations."
-    }
+    },
+    "productos": [
+      "gasolinera-plus"
+    ]
   },
   {
     "tipo": "redes",
@@ -69,7 +87,6 @@
     "tipo": "redes",
     "medio": "CIFP Zornotza LHII",
     "fecha": "2026-12-10",
-    "producto": "bide-plus",
     "titulo": {
       "es": "El CIFP Zornotza dedica un reel a Bide+",
       "eu": "CIFP Zornotzak Bide+i buruzko reel bat argitaratu du",
@@ -86,6 +103,9 @@
       "es": "Foto: CIFP Zornotza LHII, vía Instagram",
       "eu": "Argazkia: CIFP Zornotza LHII, Instagramen bidez",
       "en": "Photo: CIFP Zornotza LHII, via Instagram"
-    }
+    },
+    "productos": [
+      "bide-plus"
+    ]
   }
 ]

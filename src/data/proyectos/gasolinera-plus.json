@@ -51,8 +51,7 @@
       "en": "Yeray Garrido showing Gasolinera+ on his phone in front of the price board"
     },
     "movil": "/img/web/app-gas-lista.webp",
-    "cifra": 0,
-    "enlace": "play"
+    "cifra": 0
   },
   "cifras": [
     {
@@ -193,5 +192,48 @@
     ],
     "applicationCategory": "TravelApplication",
     "operatingSystem": "Web, iOS, Android"
+  },
+  "hecha": [
+    {
+      "titulo": {
+        "es": "Los datos",
+        "eu": "Datuak",
+        "en": "The data"
+      },
+      "texto": {
+        "es": "Los precios oficiales de cada país, todos los días. En España, los del Ministerio para la Transición Ecológica.",
+        "eu": "Herrialde bakoitzeko prezio ofizialak, egunero. Espainian, Trantsizio Ekologikorako Ministerioarenak.",
+        "en": "Each country's official prices, every day. In Spain, those of the Ministry for the Ecological Transition."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo tuyo",
+        "eu": "Zurea",
+        "en": "Your things"
+      },
+      "texto": {
+        "es": "Tu coche, tus repostajes y tus viajes se quedan en tu móvil. No hay que crear ninguna cuenta.",
+        "eu": "Zure autoa, hornikuntzak eta bidaiak zure mugikorrean geratzen dira. Ez da konturik sortu behar.",
+        "en": "Your car, your fill-ups and your trips stay on your phone. There is no account to create."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Por dentro",
+        "eu": "Barrutik",
+        "en": "Under the hood"
+      },
+      "texto": {
+        "es": "PHP en el servidor, JavaScript en el navegador y mapas de OpenStreetMap.",
+        "eu": "PHP zerbitzarian, JavaScript nabigatzailean eta OpenStreetMapen mapak.",
+        "en": "PHP on the server, JavaScript in the browser and OpenStreetMap maps."
+      }
+    }
+  ],
+  "donde": {
+    "es": "En Google Play, y en el iPhone o el ordenador desde el navegador.",
+    "eu": "Google Playn, eta iPhonean edo ordenagailuan nabigatzailetik.",
+    "en": "On Google Play, and on iPhone or computer from the browser."
   }
 }

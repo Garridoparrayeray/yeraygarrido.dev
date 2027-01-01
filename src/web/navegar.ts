@@ -47,7 +47,6 @@ export function useNavegacion(inicial: string, alCambiar: () => void) {
           ancla.scrollIntoView();
         }
         if (motor.current) {
-          motor.current.esconderFoto();
           motor.current.preparar();
         }
         const principal = document.querySelector<HTMLElement>("main");

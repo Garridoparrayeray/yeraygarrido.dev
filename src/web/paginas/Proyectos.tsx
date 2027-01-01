@@ -1,7 +1,7 @@
 import otros from "../../data/otherProjects.json?campos=id,title,desc,year,link,demoUrl,enWeb&lista";
 import { conMiles, loc, type Texto } from "../idioma";
 import { Nombre } from "../logo";
-import { Enlace, Enlaces } from "../piezas";
+import { Enlace, Enlaces, Foto } from "../piezas";
 import { PROYECTOS, type Proyecto } from "../proyectos";
 import { EN_MARCHA } from "../recorrido";
 import { pagina, ruta } from "../rutas";
@@ -16,9 +16,9 @@ function Filas({ grupo }: { grupo: Proyecto["grupo"] }) {
     if (cifras) {
       dato = `${conMiles(cifras.visitors)} ${T.proyectos.alMes}`;
     }
-    return <li key={p.clave}><a href={ruta(p.clave)} data-foto={p.foto}><strong><Nombre de={p.nombre} /></strong><span>{loc(p.tipo)}</span><span>{dato}</span></a></li>;
+    return <li key={p.clave}><a href={ruta(p.clave)}><Foto src={p.foto} /><strong><Nombre de={p.nombre} /></strong><span>{loc(p.lema)}</span><span>{dato}</span></a></li>;
   };
-  return <ul className="gran tres">{PROYECTOS.filter((p) => p.grupo === grupo).map(fila)}</ul>;
+  return <ul className="gran tres fotos-fila">{PROYECTOS.filter((p) => p.grupo === grupo).map(fila)}</ul>;
 }
 
 // Trabajos sin página propia (src/data/otherProjects.json). Con «enWeb: false» no se enseñan.

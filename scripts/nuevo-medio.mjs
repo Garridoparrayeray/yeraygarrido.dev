@@ -6,9 +6,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline/promises";
-import { DATOS, IDIOMAS, RAIZ, SITIO } from "./sitio.mjs";
+import { DATOS, IDIOMAS, PROYECTOS, RAIZ, SITIO } from "./sitio.mjs";
 
 const JSON_RUTA = path.join(DATOS, "medios.json");
+const APPS = PROYECTOS.flatMap(({ app }) => app?.id || []);
 const FOTOS = path.join(RAIZ, "public", "img", "medios");
 const TIPOS = { 1: "tv", 2: "prensa", 3: "podcast", 4: "charla", 5: "redes" };
 
@@ -56,6 +57,7 @@ try {
   const titular = await preguntar("Titular tal como salió publicado, sale en grande (Enter para omitir): ");
   const lengua = titular ? await preguntar("  ¿En qué idioma está? es, eu, fr… (Enter si es castellano): ") : "";
   const resalta = titular ? await preguntar("  Trozo del titular para subrayar, copiado igual (Enter para omitir): ") : "";
+  const apps = await preguntar(`¿De qué apps habla? ${APPS.join(", ")} (separadas por comas, Enter para omitir): `);
   const enlace = await preguntar("Enlace al artículo o vídeo (Enter para omitir): ");
   const destacado = (await preguntar("¿Destacarla como la principal aunque haya algo más reciente? (s/N): ")).toLowerCase() === "s";
   const foto = await preguntar("Ruta de la foto en tu ordenador (Enter para omitir): ");
@@ -67,6 +69,8 @@ try {
   if (titular) entrada.lengua = lengua || "es";
   if (resalta) entrada.resalta = resalta;
   if (enlace) entrada.enlace = enlace;
+  const productos = apps.split(",").map((app) => app.trim()).filter((app) => APPS.includes(app));
+  if (productos.length > 0) entrada.productos = productos;
   if (destacado) entrada.destacado = true;
 
   if (foto) {

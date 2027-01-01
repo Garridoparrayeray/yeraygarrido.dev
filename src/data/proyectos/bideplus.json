@@ -46,8 +46,7 @@
       "en": "A television cameraman filming Yeray Garrido at a bus stop"
     },
     "movil": "/img/web/app-bide-parada.webp",
-    "cifra": 0,
-    "enlace": "abrir"
+    "cifra": 0
   },
   "directo": {
     "parada": 1863,
@@ -206,5 +205,48 @@
       "en",
       "fr"
     ]
+  },
+  "hecha": [
+    {
+      "titulo": {
+        "es": "Los datos",
+        "eu": "Datuak",
+        "en": "The data"
+      },
+      "texto": {
+        "es": "Los horarios, las posiciones y los avisos que cada operador publica en abierto. Se rehacen cada noche.",
+        "eu": "Operadore bakoitzak irekian argitaratzen dituen ordutegiak, kokapenak eta abisuak. Gauero berritzen dira.",
+        "en": "The timetables, positions and alerts each operator publishes as open data. They are rebuilt every night."
+      }
+    },
+    {
+      "titulo": {
+        "es": "La hora de llegada",
+        "eu": "Iritsiera-ordua",
+        "en": "The arrival time"
+      },
+      "texto": {
+        "es": "Coloca cada autobús en su línea con su GPS y calcula lo que le queda hasta tu parada. El método está publicado, con sus pruebas.",
+        "eu": "Autobus bakoitza bere linean kokatzen du GPSarekin, eta zure geltokira zenbat falta zaion kalkulatzen du. Metodoa argitaratuta dago, bere probekin.",
+        "en": "It places each bus on its line by GPS and works out how long it has left to your stop. The method is published, tests included."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Por dentro",
+        "eu": "Barrutik",
+        "en": "Under the hood"
+      },
+      "texto": {
+        "es": "PHP y SQLite en el servidor, y JavaScript en el navegador. El planificador de rutas calcula dentro de tu móvil, con WebAssembly.",
+        "eu": "PHP eta SQLite zerbitzarian, eta JavaScript nabigatzailean. Ibilbide-planifikatzaileak zure mugikorrean bertan kalkulatzen du, WebAssemblyrekin.",
+        "en": "PHP and SQLite on the server, and JavaScript in the browser. The journey planner runs on your own phone, with WebAssembly."
+      }
+    }
+  ],
+  "donde": {
+    "es": "En el navegador del móvil o del ordenador. También se puede instalar en Android y en iPhone.",
+    "eu": "Mugikorreko edo ordenagailuko nabigatzailean. Android eta iPhonean ere instala daiteke.",
+    "en": "In your phone or computer browser. You can also install it on Android and iPhone."
   }
 }

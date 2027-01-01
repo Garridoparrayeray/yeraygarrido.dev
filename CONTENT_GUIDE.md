@@ -13,7 +13,7 @@ Todo el contenido está en `src/data/`. El código de `src/web/` solo lo pinta: 
 | **Añadir un proyecto** | `npm run proyecto -- pelotazo "Pelotazo"`, relleno el archivo que crea, `npm run compartir` y listo |
 | **Quitar un proyecto** | Borro su archivo de `src/data/proyectos/`. Si algo lo enlazaba, `npm run revisar` dice dónde |
 | **Cambiar un proyecto** | `src/data/proyectos/<dirección>.json`: textos, cifras, pantallas, colores y orden |
-| **Destacarlo en la portada** | Le pongo `portada` en su archivo (foto, móvil, qué cifra y qué enlace). Sin `portada`, no sale |
+| **Destacarlo en la portada** | Le pongo `portada` en su archivo (foto, móvil y qué cifra). Sin `portada`, no sale |
 | **Añadir una aparición en medios** | `npm run medio` (ver «Medios», al final) |
 | **El recorrido y lo que viene** | `src/data/recorrido.json`. `"estado": "marcha"` es lo que estoy haciendo; cuando salga, quito el estado y pongo `cuando`. Solo puede haber un `"estado": "hoy"` |
 | **Las fotos mías** | `src/data/fotos.json`: `imagen`, `forma` (`ancha`, `alta` o `cuadrada`) y `pie`. Con `"portada": true` van al carrete de la portada |

@@ -42,6 +42,8 @@ leer("familia.json").forEach((pieza, i) => enlaza(`familia.json → ${i}`, pieza
 leer("portada.json").trabajado.forEach((sitio, i) => enlaza(`portada.json → trabajado → ${i}`, sitio.pagina));
 Object.entries(SITIO.enlacesAntiguos).forEach(([ancla, clave]) => enlaza(`sitio.json → enlacesAntiguos → ${ancla}`, clave));
 enlaza("sobre.json → archivo", leer("sobre.json").archivo);
+const APPS = PROYECTOS.flatMap(({ app }) => app?.id || []);
+leer("medios.json").forEach((item, i) => (item.productos || []).filter((app) => !APPS.includes(app)).forEach((app) => falla(`medios.json → ${i}`, `habla de «${app}», que no es el app.id de ningún proyecto`)));
 
 // 3. Cada proyecto, completo y sin pisarse con otro
 const repetidas = CLAVES.filter((clave, i) => CLAVES.indexOf(clave) !== i);
@@ -54,9 +56,6 @@ PROYECTOS.forEach((p, i) => {
   }
   if (i > 0 && p.orden === PROYECTOS[i - 1].orden) {
     falla(donde, `tiene el mismo «orden» que ${PROYECTOS[i - 1].clave}`);
-  }
-  if (p.portada && !p.enlaces.some(({ tipo }) => tipo === p.portada.enlace)) {
-    falla(donde, `«portada» usa un enlace de tipo «${p.portada.enlace}», que no está en «enlaces»`);
   }
   if (p.portada && !p.cifras?.[p.portada.cifra]) {
     falla(donde, `«portada» usa la cifra ${p.portada.cifra}, que no está en «cifras»`);

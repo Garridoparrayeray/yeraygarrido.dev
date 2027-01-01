@@ -1,5 +1,4 @@
 import { proyecto } from "../proyectos";
-import { crearAsoma } from "./asoma";
 import { soltar } from "./carrete";
 import { CRUZAR, cruzar } from "./cruz";
 import { buscarEntrada, pintarEntrada, type Entrada } from "./entrada";
@@ -218,7 +217,6 @@ export const arrancar = () => {
   const alMedir = () => {
     sucio = true;
   };
-  const asoma = crearAsoma();
   const talla = new ResizeObserver(alMedir);
   talla.observe(document.body);
   window.addEventListener("pointermove", alMover);
@@ -234,7 +232,6 @@ export const arrancar = () => {
     talla.disconnect();
     window.removeEventListener("pointermove", alMover);
     window.removeEventListener("resize", alMedir);
-    asoma.parar();
   };
-  return { preparar, saludar, parar, esconderFoto: asoma.esconder };
+  return { preparar, saludar, parar };
 };
