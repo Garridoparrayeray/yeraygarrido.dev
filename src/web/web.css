@@ -582,15 +582,15 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
 @media (prefers-reduced-motion: reduce) and (max-width: 860px) {
   .logo-fijo { top: 23%; }
 }
-@media (scripting: none) {
-  #inicio { height: auto; }
-  .escena { --pantalla: 100svh; position: relative; height: 200svh; }
-  .logo-fijo { top: 25%; }
-  .firma { bottom: 105svh; }
-  .ventana { clip-path: none; }
-  .dentro { opacity: 1; }
-  .linea > span { transform: none; }
-  .marco { clip-path: none; }
-  .barras i { width: var(--v); }
-  .hace-app li { opacity: 1; }
-}
+/* Sin el guion de la página: todo quieto y a la vista (scripts/cargador.mjs) */
+.sin-guion #inicio { height: auto; }
+.sin-guion .escena { --pantalla: 100svh; position: relative; height: 200svh; }
+.sin-guion .logo-fijo { top: 25%; }
+.sin-guion .firma { bottom: 105svh; }
+.sin-guion :is(.ventana, .marco) { clip-path: none; }
+.sin-guion :is(.dentro, .hace-app li) { opacity: 1; }
+.sin-guion .linea > span { transform: none; }
+.sin-guion .barras i { width: var(--v); }
+.sin-guion .directo { display: none; }
+.sin-guion #cabecera { background: var(--papel); }
+.sin-guion #marca { opacity: 1; visibility: visible; }

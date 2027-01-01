@@ -15,6 +15,10 @@ if (clave === "inicio" && antigua) {
   window.location.replace(ruta(antigua));
 } else {
   document.documentElement.lang = IDIOMA;
+  // Si el guion ha tardado y la página ya se había quedado quieta (scripts/cargador.mjs), vuelve a moverse
+  document.documentElement.classList.remove("sin-guion");
+  document.documentElement.dataset.vivo = "";
+  document.getElementById("cabecera")?.setAttribute("data-abierto", "false");
   document.title = cabecera(clave).titulo;
   const contenedor = document.getElementById("web") as HTMLElement;
   const arbol = (

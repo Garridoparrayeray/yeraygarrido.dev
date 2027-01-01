@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="sin-guion">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
   <meta name="author" content="Yeray Garrido" />
   <meta name="theme-color" content="#f5f3ee" />
   <meta name="color-scheme" content="light dark" />
-  <script>(function () { var t = ""; try { t = localStorage.getItem("tema") || ""; } catch (e) { t = ""; } if (!t && matchMedia("(prefers-color-scheme: dark)").matches) { t = "oscuro"; } document.documentElement.dataset.tema = t || "claro"; if (t === "oscuro") { document.querySelector('meta[name="theme-color"]').content = "#0a0a0c"; } })();</script>
+  <script>(function () { document.documentElement.classList.remove("sin-guion"); var t = ""; try { t = localStorage.getItem("tema") || ""; } catch (e) { t = ""; } if (!t && matchMedia("(prefers-color-scheme: dark)").matches) { t = "oscuro"; } document.documentElement.dataset.tema = t || "claro"; if (t === "oscuro") { document.querySelector('meta[name="theme-color"]').content = "#0a0a0c"; } })();</script>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-var.woff2" crossorigin />
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
