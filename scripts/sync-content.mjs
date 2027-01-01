@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { llms } from "./llms.mjs";
 import { CLAVES, IDIOMAS, SITIO, ruta } from "./sitio.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -548,7 +549,7 @@ ${cardsHtml}
 }
 
 // Las páginas de la web y los proyectos, cada una en sus idiomas (src/data)
-function renderPaginasWeb(todayIso) {
+function renderPaginasWeb() {
   const enlace = (clave, idioma) => `${SITE_URL}${ruta(clave, idioma)}`;
   return CLAVES.flatMap((clave) =>
     IDIOMAS.map((idioma) => {
@@ -556,7 +557,7 @@ function renderPaginasWeb(todayIso) {
         ...IDIOMAS.map((otro) => `    <xhtml:link rel="alternate" hreflang="${otro}" href="${enlace(clave, otro)}" />`),
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${enlace(clave, IDIOMAS[0])}" />`,
       ].join("\n");
-      return `  <url>\n    <loc>${enlace(clave, idioma)}</loc>\n${alternas}\n    <lastmod>${todayIso}</lastmod>\n  </url>`;
+      return `  <url>\n    <loc>${enlace(clave, idioma)}</loc>\n${alternas}\n  </url>`;
     })
   ).join("\n\n");
 }
@@ -566,7 +567,7 @@ function renderSitemapXml(papers, todayIso) {
     .map(
       (p) => `  <url>
     <loc>${SITE_URL}/papers/${p.slug}/</loc>
-    <lastmod>${todayIso}</lastmod>
+    <lastmod>${p.date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>`
@@ -589,12 +590,12 @@ function renderSitemapXml(papers, todayIso) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-${renderPaginasWeb(todayIso)}
+${renderPaginasWeb()}
 
   <!-- Academic Publications Archive & Google Scholar Landing Pages -->
   <url>
     <loc>${SITE_URL}/papers/</loc>
-    <lastmod>${todayIso}</lastmod>
+    <lastmod>${papers.map((p) => p.date).sort().at(-1)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -606,62 +607,6 @@ ${pdfEntries.join("\n\n")}
 
 </urlset>
 `;
-}
-
-function syncIndexHtml(papers) {
-  const indexPath = path.join(ROOT, "index.html");
-  let html = fs.readFileSync(indexPath, "utf8");
-
-  // 1. Update ScholarlyArticle nodes inside JSON-LD @graph cleanly
-  const ldRegex = /(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/;
-  const match = html.match(ldRegex);
-  if (match) {
-    const ldData = JSON.parse(match[2]);
-    if (Array.isArray(ldData["@graph"])) {
-      const nonPaperNodes = ldData["@graph"].filter((node) => node["@type"] !== "ScholarlyArticle");
-      const paperNodes = papers.map((p) => {
-        const publisher = (p.venue || "Zenodo").split("·")[0].replace(/\(.*?\)/g, "").trim() || "Zenodo";
-        const doiUrl = p.doiUrl || (p.doi ? `https://doi.org/${p.doi}` : undefined);
-        return {
-          "@type": "ScholarlyArticle",
-          "@id": `${SITE_URL}/papers/${p.slug}/#article`,
-          headline: getCanonicalTitle(p),
-          author: { "@id": `${SITE_URL}/#person` },
-          datePublished: p.date,
-          inLanguage: getLangCode(p),
-          ...(doiUrl ? { identifier: doiUrl, sameAs: doiUrl } : {}),
-          url: `${SITE_URL}/papers/${p.slug}/`,
-          publisher: { "@type": "Organization", name: publisher },
-          isAccessibleForFree: true,
-        };
-      });
-      ldData["@graph"] = [...nonPaperNodes, ...paperNodes];
-      const serialized = JSON.stringify(ldData, null, 2)
-        .split("\n")
-        .map((line) => "  " + line)
-        .join("\n");
-      html = html.replace(ldRegex, `<script type="application/ld+json">\n${serialized}\n  </script>`);
-    }
-  }
-
-  // 2. Update <noscript> publication list between markers
-  const nsRegex = /(<!-- AUTO-PAPERS-NOSCRIPT:START -->)[\s\S]*?(<!-- AUTO-PAPERS-NOSCRIPT:END -->)/;
-  if (nsRegex.test(html)) {
-    const listItems = papers
-      .map((p) => {
-        const title = getCanonicalTitle(p);
-        const pagesNote = p.scholar?.pages ? ` (${p.scholar.pages} pp.)` : "";
-        const doiNote = p.doi ? ` (DOI ${p.doi})` : "";
-        return `        <li><a href="/papers/${escHtml(p.slug)}/" style="color:#D6C7B2;">${escHtml(title)}${pagesNote}</a>${escHtml(doiNote)}</li>`;
-      })
-      .join("\n");
-    html = html.replace(
-      nsRegex,
-      `$1\n${listItems}\n        $2`
-    );
-  }
-
-  fs.writeFileSync(indexPath, html, "utf8");
 }
 
 function main() {
@@ -707,7 +652,7 @@ function main() {
   fs.writeFileSync(path.join(ROOT, "public", "sitemap.xml"), renderSitemapXml(papers, todayIso), "utf8");
 
   // 4. Sync index.html JSON-LD & <noscript>
-  syncIndexHtml(papers);
+  fs.writeFileSync(path.join(ROOT, "public", "llms.txt"), llms(), "utf8");
 
   console.log(
     `[sync-content] OK — ${papers.length} papers sincronizados -> /papers/*, /sitemap.xml, index.html`

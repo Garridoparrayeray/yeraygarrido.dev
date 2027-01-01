@@ -25,6 +25,8 @@ Todo el contenido está en `src/data/`. El código de `src/web/` solo lo pinta: 
 | **Las barras de Investigación** | `src/data/investigacion.json`. Los trabajos salen de `papers.json`, con su título corto en `enWeb` |
 | **El menú y los nombres de las páginas** | `src/data/paginas.json`. Con `"menu": true` va arriba |
 | **Correo, redes, apoyo, idiomas** | `src/data/sitio.json` |
+| **Cómo sale en Google** | `seo` en cada proyecto y en `paginas.json`: `titulo` (hasta 60 letras) y `descripcion` (de 70 a 165) |
+| **Quién soy, para buscadores e IA** | `src/data/persona.json` |
 | **Botones y avisos** | `src/web/textos.ts` |
 | **Huecos del calendario** | plusa.es → Agenda → `yeraygarrido-dev` |
 
@@ -52,6 +54,7 @@ scripts/
   sitio.mjs      lee src/data para los guiones y para Vite
   revisar.mjs    avisa de lo que falta
   prerender.mjs  escribe cada página en cada idioma
+  esquema.mjs    los datos para buscadores; llms.mjs, el texto para asistentes de IA
 ```
 
 ---
@@ -170,8 +173,9 @@ Al subir a `main`, Vercel construye y publica solo. Si `npm run revisar` encuent
 ### Nombre y buscadores
 
 - Nombre público unificado: **`Yeray Garrido`** (evitar `Yeray Garrido Parra` en web, metadatos, JSON-LD, endpoints y papers; mantener intactos el email `garridoparrayeraytx@gmail.com` y GitHub `Garridoparrayeray`).
-- Producto Bideplus: usar siempre marca **`Bideplus (Bide+)`** y URL canónica **`https://www.bideplus.eus/`** (con `www` y barra final), manteniendo `alternateName: ["Bideplus", "Bide Plus"]`, Wikidata `Q142213325` e Instagram `https://www.instagram.com/bideplus.eus/` en el JSON-LD de `index.html`.
-- En `index.html` (`ProfilePage`), `dateCreated` y `dateModified` deben llevar siempre **DateTime ISO-8601 completo con hora y zona horaria** (ej. `"2026-11-22T11:05:00+01:00"`), nunca fecha sin hora.
+- Producto Bideplus: usar siempre marca **`Bideplus (Bide+)`** y URL canónica **`https://www.bideplus.eus/`** (con `www` y barra final) en títulos y datos para buscadores, que se comen el «+». En la web se lee Bide+. Wikidata `Q142213325` e Instagram van en `schema`, en su archivo.
+- Los datos estructurados (`scripts/esquema.mjs`), `public/llms.txt` (`scripts/llms.mjs`) y el mapa del sitio se hacen solos con `src/data`. No se editan a mano: así dicen siempre lo mismo que la web.
+- `public/cv.json`, `cv.xml` y `cv.txt` sí van a mano: si cambia una cifra (redes, países), se cambia también ahí.
 
 ### Diseños anteriores
 

@@ -4,6 +4,18 @@
       "prototipo/*": false
     }
   },
+  "redirects": [
+    {
+      "source": "/es",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/:ruta*",
+      "destination": "/:ruta*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/art-gallery",

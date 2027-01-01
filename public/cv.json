@@ -11,7 +11,7 @@
     "location": "Bilbao, Bizkaia, Spain",
     "driving_license": "Permiso B"
   },
-  "about": "Ingeniero de software en Bilbao. Construyo sistemas en tiempo real y productos propios que se usan a diario: Bide+ (16 redes de transporte, predicción de llegadas propia y rutas calculadas en el móvil) y Gasolinera+ (precios oficiales de España, Portugal y Francia). Mido cada mejora frente a una línea base real y publico los algoritmos en abierto. En Horión desarrollo módulos de un ERP multiempresa en PHP. Base en C (42 Urduliz), Java y PHP, siempre en Linux.",
+  "about": "Ingeniero de software en Bilbao. Construyo sistemas en tiempo real y productos propios que se usan a diario: Bide+ (32 redes de transporte, predicción de llegadas propia y rutas calculadas en el móvil) y Gasolinera+ (precios oficiales de España, Portugal, Francia e Italia). Mido cada mejora frente a una línea base real y publico los algoritmos en abierto. En Horión desarrollo módulos de un ERP multiempresa en PHP. Base en C (42 Urduliz), Java y PHP, siempre en Linux.",
   "tech_stack": {
     "languages": ["C", "Java 21", "PHP 8", "JavaScript / TypeScript", "Python"],
     "backend_data": ["SQLite", "MySQL 8", "MariaDB", "API REST", "GTFS / SIRI-VM"],
@@ -57,14 +57,14 @@
   ],
   "projects": [
     {
-      "name": "Bideplus (Bide+) — 16 redes de Euskal Herria",
+      "name": "Bideplus (Bide+) — 32 redes de Euskal Herria",
       "url": "https://www.bideplus.eus/",
-      "description": "Bideplus (Bide+): horarios y tiempo real de 16 redes de transporte público de Euskal Herria, y planificador de rutas «Cómo llegar» sobre 15 de ellas. Precompilación automatizada de datos GTFS a SQLite local cruzando flujos SIRI-VM/SIRI-SX en vivo con motor propio de ETA (64 % frente al 39 % de la app oficial)."
+      "description": "Bideplus (Bide+): horarios y tiempo real de 32 redes de transporte público de Euskal Herria, y planificador de rutas «Cómo llegar». Precompilación automatizada de datos GTFS a SQLite local cruzando flujos SIRI-VM/SIRI-SX en vivo con motor propio de ETA (64 % frente al 39 % de la app oficial)."
     },
     {
       "name": "Gasolinera+",
       "url": "https://gasolineraplus.app",
-      "description": "Buscador y comparador de precios de combustible con datos oficiales de España, Portugal y Francia con API REST propia en PHP nativo, gestor de vehículos/consumo, ordenador de viaje en vivo y mapa interactivo de calor. App en Google Play e instalable en iPhone."
+      "description": "Buscador y comparador de precios de combustible con datos oficiales de España, Portugal, Francia e Italia con API REST propia en PHP nativo, gestor de vehículos/consumo, ordenador de viaje en vivo y mapa interactivo de calor. App en Google Play e instalable en iPhone."
     },
     {
       "name": "GastroAccess Euskadi",

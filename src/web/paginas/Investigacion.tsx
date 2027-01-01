@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { barras, nota } from "../../data/investigacion.json";
-import papeles from "../../data/papers.json";
+import papeles from "../../data/papers.json?campos=slug,title,year,enWeb&lista";
 import { loc, porcentaje, type Texto } from "../idioma";
 import { Enlace, Enlaces } from "../piezas";
 import { pagina } from "../rutas";

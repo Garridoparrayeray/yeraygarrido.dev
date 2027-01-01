@@ -105,5 +105,21 @@
       }
     }
   ],
-  "schema": "https://plusa.es/#organization"
+  "seo": {
+    "titulo": {
+      "es": "Plusa, la casa de las apps de Yeray Garrido",
+      "eu": "Plusa, Yeray Garridoren appen etxea",
+      "en": "Plusa, the home of Yeray Garrido's apps"
+    },
+    "descripcion": {
+      "es": "Plusa reúne Bide+, Gasolinera+ y lo que viene: una marca, un lanzador para el móvil y un panel para cuidar de todas. La creó Yeray Garrido en Euskal Herria.",
+      "eu": "Plusak Bide+, Gasolinera+ eta datozenak biltzen ditu: marka bat, mugikorrerako abiarazle bat eta denak zaintzeko panel bat. Yeray Garridok sortu zuen.",
+      "en": "Plusa brings together Bide+, Gasolinera+ and what's next: one brand, one phone launcher and one panel to look after them. Created by Yeray Garrido."
+    }
+  },
+  "schema": {
+    "@type": "Organization",
+    "@id": "https://plusa.es/#organization",
+    "logo": "https://yeraygarrido.dev/img/logos/plusa.png"
+  }
 }

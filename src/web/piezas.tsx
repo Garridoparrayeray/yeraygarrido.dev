@@ -8,16 +8,19 @@ import { T } from "./textos";
 // Las piezas pequeñas que comparten todas las páginas
 
 export function Foto({ src, alt = "", clase, ansiosa = false, ver = false }: { src: string; alt?: string; clase?: string; ansiosa?: boolean; ver?: boolean }) {
+  // «ansiosa»: la que se ve nada más abrir la página, que se pide la primera
   let carga: "lazy" | "eager" = "lazy";
+  let prisa: "high" | "auto" = "auto";
   if (ansiosa) {
     carga = "eager";
+    prisa = "high";
   }
   // Con «ver», la foto se abre a pantalla completa al tocarla (Visor.tsx)
   let abre = {};
   if (ver) {
     abre = { "data-ver": "", role: "button", tabIndex: 0 };
   }
-  return <img src={src} alt={alt} className={clase} loading={carga} decoding="async" draggable={false} {...abre} />;
+  return <img src={src} alt={alt} className={clase} loading={carga} fetchPriority={prisa} decoding="async" draggable={false} {...abre} />;
 }
 
 export function Enlace({ href, children, clase = "enl" }: { href: string; children: ReactNode; clase?: string }) {
@@ -29,12 +32,12 @@ export function Enlace({ href, children, clase = "enl" }: { href: string; childr
 
 export const Enlaces = ({ children }: { children: ReactNode }) => <p className="enls">{children}</p>;
 
-export const Movil = ({ src, alt = "", clase = "", ver = false }: { src: string; alt?: string; clase?: string; ver?: boolean }) => (
-  <div className={`movil ${clase}`}><Foto src={src} alt={alt} ver={ver} /></div>
+export const Movil = ({ src, alt = "", clase = "", ver = false, ansiosa = false }: { src: string; alt?: string; clase?: string; ver?: boolean; ansiosa?: boolean }) => (
+  <div className={`movil ${clase}`}><Foto src={src} alt={alt} ver={ver} ansiosa={ansiosa} /></div>
 );
 
 // Las pantallas de una app. En el ordenador van tres a la vista; en el móvil se pasan con el dedo, con sus puntos debajo.
-export function Carril({ fotos, alt }: { fotos: string[]; alt: string }) {
+export function Carril({ fotos }: { fotos: { src: string; alt: string }[] }) {
   const tira = useRef<HTMLDivElement>(null);
   const [cual, setCual] = useState(0);
   const mirar = () => {
@@ -55,8 +58,8 @@ export function Carril({ fotos, alt }: { fotos: string[]; alt: string }) {
   };
   return (
     <>
-      <div className="carril" data-grupo="" ref={tira} onScroll={mirar}>{fotos.map((src, i) => <Movil key={src} src={src} clase={`c${i}`} alt={`${alt} ${i + 1}`} ver />)}</div>
-      <div className="puntos">{fotos.map((src, i) => <button key={src} type="button" aria-label={`${alt} ${i + 1}`} aria-current={i === cual} onClick={() => ir(i)} />)}</div>
+      <div className="carril" data-grupo="" ref={tira} onScroll={mirar}>{fotos.map(({ src, alt }, i) => <Movil key={src} src={src} clase={`c${i}`} alt={alt} ver ansiosa={i === 0} />)}</div>
+      <div className="puntos">{fotos.map(({ src, alt }, i) => <button key={src} type="button" aria-label={alt} aria-current={i === cual} onClick={() => ir(i)} />)}</div>
     </>
   );
 }

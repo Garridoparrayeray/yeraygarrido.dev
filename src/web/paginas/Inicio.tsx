@@ -71,7 +71,7 @@ export function Inicio() {
             <div className="dentro">
               <picture>
                 <source media="(max-width:860px)" srcSet={portada.fotoMovil} />
-                <img src={portada.foto} alt={loc(portada.alt)} decoding="async" />
+                <img src={portada.foto} alt={loc(portada.alt)} fetchPriority="low" decoding="async" />
               </picture>
             </div>
           </div>

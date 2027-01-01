@@ -3,6 +3,8 @@ import type { Texto } from "./idioma";
 
 // Cada proyecto es un archivo de src/data/proyectos. Su nombre es la dirección de la página: bideplus.json → /bideplus/.
 // Añadir o quitar un proyecto es añadir o quitar su archivo; lo demás (listas, menús, mapa del sitio) se entera solo.
+// Título (hasta 60 letras) y descripción (hasta 160) en los buscadores
+export type Seo = { titulo: Texto; descripcion?: Texto };
 type Paso = { titulo: Texto; texto: Texto };
 type Datos = {
   orden: number;
@@ -29,7 +31,8 @@ type Datos = {
   nace: Paso[];
   mas?: string[];
   masAlt?: Texto;
-  schema?: string; // su ficha para buscadores, en el JSON-LD de index.html
+  seo: Seo;
+  schema: Record<string, unknown>; // qué es, para buscadores (scripts/esquema.mjs)
 };
 export type Proyecto = Datos & { clave: string };
 

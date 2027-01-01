@@ -1,4 +1,4 @@
-import otros from "../../data/otherProjects.json";
+import otros from "../../data/otherProjects.json?campos=id,title,desc,year,link,demoUrl,enWeb&lista";
 import { conMiles, loc, type Texto } from "../idioma";
 import { Nombre } from "../logo";
 import { Enlace, Enlaces } from "../piezas";

@@ -91,5 +91,21 @@
   "mas": [
     "/img/web/web-zalbi-productos.webp",
     "/img/web/web-zalbi-eventos.webp"
-  ]
+  ],
+  "seo": {
+    "titulo": {
+      "es": "Zalbi, web de hinchables hecha por Yeray Garrido",
+      "eu": "Zalbi, Yeray Garridok egindako puzgarrien weba",
+      "en": "Zalbi, bouncy castle website by Yeray Garrido"
+    },
+    "descripcion": {
+      "es": "La web de Zalbi, hinchables y eventos infantiles en Sopela: catálogo, categorías y eventos que llevan ellos mismos. Diseño propio en WordPress, en dos idiomas.",
+      "eu": "Zalbiren weba, puzgarriak eta haurrentzako ekitaldiak Sopelan: haiek berek eramaten duten katalogoa. Diseinu propioa WordPressen, bi hizkuntzatan.",
+      "en": "Zalbi's website, bouncy castles and children's events in Sopela: a catalogue and events they run themselves. Custom WordPress design, in two languages."
+    }
+  },
+  "schema": {
+    "@type": "WebSite",
+    "@id": "https://zalbi.eu/#website"
+  }
 }

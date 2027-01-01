@@ -1,59 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createServer } from "vite";
-import { CLAVES, IDIOMAS, PAGINAS, PROYECTOS, RAIZ, SITIO, ruta } from "./sitio.mjs";
+import { esquema } from "./esquema.mjs";
+import { CLAVES, IDIOMAS, PROYECTOS, RAIZ, SITIO, ruta } from "./sitio.mjs";
 
 const DIST = path.join(RAIZ, "dist");
 const REGIONES = Object.fromEntries(SITIO.idiomas.map(({ codigo, region }) => [codigo, region]));
-const COLECCIONES = PAGINAS.filter(({ coleccion }) => coleccion).map(({ clave }) => clave);
 
 const escapar = (texto) => String(texto).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const direccion = (idioma, clave) => `${SITIO.url}${ruta(clave, idioma)}`;
 
-const PERSONA = { "@type": "Person", "@id": `${SITIO.url}/#person`, name: SITIO.nombre, url: `${SITIO.url}/` };
-const LD = /(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/;
-let grafoInicio = [];
-
 const enJson = (datos) => JSON.stringify(datos).replace(/</g, "\\u003c");
-
-const grafoPagina = (idioma, clave, datos) => {
-  const propia = direccion(idioma, clave);
-  let tipo = "WebPage";
-  if (COLECCIONES.includes(clave)) {
-    tipo = "CollectionPage";
-  }
-  const web = {
-    "@type": tipo,
-    "@id": `${propia}#webpage`,
-    url: propia,
-    name: datos.titulo,
-    description: datos.descripcion,
-    inLanguage: idioma,
-    isPartOf: { "@id": `${SITIO.url}/#website` },
-    author: { "@id": PERSONA["@id"] },
-    breadcrumb: { "@id": `${propia}#breadcrumb` },
-  };
-  const migas = {
-    "@type": "BreadcrumbList",
-    "@id": `${propia}#breadcrumb`,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: SITIO.nombre, item: direccion(idioma, "inicio") },
-      { "@type": "ListItem", position: 2, name: datos.nombre, item: propia },
-    ],
-  };
-  const grafo = [web, migas, PERSONA];
-  const sobre = PROYECTOS.find((proyecto) => proyecto.clave === clave)?.schema;
-  if (sobre) {
-    const nodo = grafoInicio.find((candidato) => candidato["@id"] === sobre);
-    if (!nodo) {
-      throw new Error(`Falta el nodo ${sobre} en el JSON-LD de index.html`);
-    }
-    web.about = { "@id": sobre };
-    grafo.push(nodo);
-  }
-  return { "@context": "https://schema.org", "@graph": grafo };
-};
 
 const etiquetas = (idioma, clave, datos) => {
   const propia = direccion(idioma, clave);
@@ -81,9 +39,7 @@ const etiquetas = (idioma, clave, datos) => {
     `<meta name="twitter:description" content="${escapar(datos.descripcion)}" />`,
     `<meta name="twitter:image" content="${imagen}" />`,
   ];
-  if (clave !== "inicio") {
-    lineas.push(`<script type="application/ld+json">${enJson(grafoPagina(idioma, clave, datos))}</script>`);
-  }
+  lineas.push(`<script type="application/ld+json">${enJson(esquema(clave, idioma, datos))}</script>`);
   return lineas.join("\n  ");
 };
 
@@ -164,16 +120,6 @@ const plantillas = {
   "index.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "index.html"), "utf8"))),
   "caso.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "caso.html"), "utf8"))),
 };
-
-const bloqueInicio = plantillas["index.html"].match(LD);
-if (!bloqueInicio) {
-  throw new Error("index.html no tiene JSON-LD");
-}
-const datosInicio = JSON.parse(bloqueInicio[2]);
-grafoInicio = datosInicio["@graph"];
-const perfil = grafoInicio.find((nodo) => nodo["@type"] === "ProfilePage");
-perfil.dateModified = new Date().toISOString();
-plantillas["index.html"] = plantillas["index.html"].replace(LD, (_, apertura, contenido, cierre) => `${apertura}${enJson(datosInicio)}${cierre}`);
 
 for (const nombre of Object.keys(plantillas)) {
   if (!plantillas[nombre].includes("<!--SEO:INICIO-->")) {

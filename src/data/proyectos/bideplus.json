@@ -14,9 +14,9 @@
     "en": "All the public transport in the Basque Country in one app."
   },
   "que": {
-    "es": "Te dice cuándo llega tu autobús, tu metro o tu tren, y cómo ir de un sitio a otro. Junta en una sola app lo que antes eran muchas.",
-    "eu": "Zure autobusa, metroa edo trena noiz iritsiko den esaten dizu, eta leku batetik bestera nola joan. Lehen hainbat app zirenak bakar batean biltzen ditu.",
-    "en": "It tells you when your bus, metro or train is coming, and how to get from one place to another. What used to be many apps is now one."
+    "es": "Te dice cuándo llega tu autobús, tu metro o tu tren, y cómo ir de un sitio a otro. Junta Bizkaibus, Metro Bilbao, Euskotren, Renfe, Lurraldebus, Bilbobus, Dbus, Tuvisa y muchas redes más.",
+    "eu": "Zure autobusa, metroa edo trena noiz iritsiko den esaten dizu, eta leku batetik bestera nola joan. Bizkaibus, Metro Bilbao, Euskotren, Renfe, Lurraldebus, Bilbobus, Dbus, Tuvisa eta beste sare asko biltzen ditu.",
+    "en": "It tells you when your bus, metro or train is coming, and how to get from one place to another. It brings together Bizkaibus, Metro Bilbao, Euskotren, Renfe, Lurraldebus, Bilbobus, Dbus, Tuvisa and many more networks."
   },
   "enlaces": [
     {
@@ -173,5 +173,38 @@
       }
     }
   ],
-  "schema": "https://www.bideplus.eus/#app"
+  "seo": {
+    "titulo": {
+      "es": "Bideplus (Bide+), app de transporte de Yeray Garrido",
+      "eu": "Bideplus (Bide+), Yeray Garridoren garraio-appa",
+      "en": "Bideplus (Bide+), the transport app by Yeray Garrido"
+    },
+    "descripcion": {
+      "es": "32 redes de transporte de Euskal Herria en una sola app: Bizkaibus, Metro Bilbao, Euskotren, Renfe y más, con la hora real. Cómo funciona y quién la hizo.",
+      "eu": "Euskal Herriko 32 garraio-sare app bakar batean: Bizkaibus, Metro Bilbao, Euskotren, Renfe eta gehiago, benetako orduarekin. Nola dabilen eta nork egin duen.",
+      "en": "32 Basque transport networks in one app: Bizkaibus, Metro Bilbao, Euskotren, Renfe and more, with live arrival times. How it works and who made it."
+    }
+  },
+  "schema": {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.bideplus.eus/#app",
+    "name": "Bideplus",
+    "alternateName": [
+      "Bide+",
+      "Bide Plus",
+      "Bizkaibus+"
+    ],
+    "sameAs": [
+      "https://www.wikidata.org/wiki/Q142213325",
+      "https://www.instagram.com/bideplus.eus/"
+    ],
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Web, iOS, Android",
+    "inLanguage": [
+      "es",
+      "eu",
+      "en",
+      "fr"
+    ]
+  }
 }

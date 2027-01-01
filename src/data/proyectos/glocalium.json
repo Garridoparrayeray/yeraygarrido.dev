@@ -83,5 +83,21 @@
   "mas": [
     "/img/web/web-glocalium-servicios.webp",
     "/img/web/web-glocalium-blog.webp"
-  ]
+  ],
+  "seo": {
+    "titulo": {
+      "es": "Glocalium, web y plugins de Yeray Garrido",
+      "eu": "Glocalium, Yeray Garridoren weba eta pluginak",
+      "en": "Glocalium, website and plugins by Yeray Garrido"
+    },
+    "descripcion": {
+      "es": "La web de Glocalium, consultora de Bilbao, y dos plugins en PHP: uno guarda los mensajes del formulario y el otro los manda solo a Google Sheets.",
+      "eu": "Bilboko Glocalium aholkularitzaren weba, eta PHPko bi plugin: batek formularioko mezuak gordetzen ditu, eta besteak Google Sheetsera bidaltzen ditu.",
+      "en": "The website of Glocalium, a Bilbao consultancy, and two PHP plugins: one saves the form messages and the other sends them to Google Sheets on its own."
+    }
+  },
+  "schema": {
+    "@type": "WebSite",
+    "@id": "https://glocalium.com/#website"
+  }
 }
