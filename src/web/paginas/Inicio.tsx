@@ -7,6 +7,7 @@ import { conMiles, loc, unir, type Texto } from "../idioma";
 import { LETRAS, Nombre, Punto, Rueda } from "../logo";
 import { forma } from "../medida";
 import { ESCRITO, TELE } from "../medios";
+import { DE_PIE } from "../motor/entrada";
 import { Acciones, Cuenta, Enlace, Enlaces, Foto, Movil } from "../piezas";
 import { APPS, DESTACADOS, PROYECTOS, type Proyecto } from "../proyectos";
 import { EN_MARCHA, HITOS, claseHito, cuandoHito, tituloHito } from "../recorrido";
@@ -71,7 +72,7 @@ export function Inicio() {
           <div className="ventana">
             <div className="dentro" data-cara={portada.cara.join()} data-cara-movil={portada.caraMovil.join()}>
               <picture>
-                <source media="(max-width:860px)" srcSet={portada.fotoMovil} />
+                <source media={DE_PIE} srcSet={portada.fotoMovil} />
                 <img src={portada.foto} alt={loc(portada.alt)} fetchPriority="low" decoding="async" />
               </picture>
             </div>

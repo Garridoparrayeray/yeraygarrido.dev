@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { hayAlgoEncima } from "./atras";
 import { cabecera } from "./cabeceras";
 import { arrancar, quieto, telon } from "./motor";
 import { proyecto } from "./proyectos";
@@ -93,6 +94,11 @@ export function useNavegacion(inicial: string, alCambiar: () => void) {
       ir(destino, x, y, 0, () => {
         alturas.set(visita, window.scrollY);
         visita += 1;
+        // Desde el menú, la página nueva ocupa el paso del propio menú
+        if (hayAlgoEncima()) {
+          window.history.replaceState({ visita }, "", href);
+          return;
+        }
         window.history.pushState({ visita }, "", href);
       });
     };

@@ -13,6 +13,9 @@ export const buscarEntrada = (): Entrada | null => {
   return { inicio, escena: $(".escena")!, letras: $<SVGElement>("#letras")!, ventana: $(".ventana")!, dentro: $(".dentro")!, firma: $(".firma")!, titular: $(".titular")! };
 };
 
+// El móvil de pie. Tumbado, la entrada se monta como en el ordenador (la misma condición que en web.css)
+export const DE_PIE = "(max-width: 860px) and (min-height: 481px)";
+
 // Cuánto se corre la foto para que la cara quede en el círculo, sin que por él asome un borde
 const centrar = (centro: number, r: number, largo: number, cara: number) =>
   Math.max(Math.min(0, centro + r - largo), Math.min(Math.max(0, centro - r), centro - cara * largo));
@@ -22,7 +25,7 @@ const centrar = (centro: number, r: number, largo: number, cara: number) =>
 export const pintarEntrada = (e: Entrada, p: number, sx: number, sy: number) => {
   const w = window.innerWidth;
   const h = e.escena.clientHeight;
-  const movil = w <= 860;
+  const movil = window.matchMedia(DE_PIE).matches;
   let parte = 0.5;
   let centro = 0.5;
   if (movil) {
