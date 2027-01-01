@@ -1,6 +1,8 @@
 import { StrictMode, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import Trayecto from "./Trayecto";
+import Portada from "./portada/Portada";
+import { P } from "./portada/textos";
 import Caso from "./casos/Caso";
 import Proyectos from "./casos/Proyectos";
 import Medios from "./casos/Medios";
@@ -11,7 +13,10 @@ import { T } from "./textos";
 const CASOS: ClaveCaso[] = ["plusa", "bideplus", "gasolinera-plus", "galdutakoak", "ygarchive"];
 
 export const render = (pagina: string) => {
-  let arbol: ReactNode = <Trayecto />;
+  let arbol: ReactNode = <Portada />;
+  if (pagina === "trayecto") {
+    arbol = <Trayecto />;
+  }
   if (pagina === "proyectos") {
     arbol = <Proyectos />;
   }
@@ -30,7 +35,8 @@ export const render = (pagina: string) => {
 
 export const cabecera = (pagina: string) => {
   const datos: Record<string, { titulo: string; descripcion: string; nombre: string }> = {
-    inicio: { titulo: `Yeray Garrido · ${T.portada.antetitulo}`, descripcion: T.descripcion, nombre: "Yeray Garrido" },
+    inicio: { titulo: `Yeray Garrido · ${P.antetitulo}`, descripcion: T.descripcion, nombre: "Yeray Garrido" },
+    trayecto: { titulo: `${P.trayecto.titulo} · Yeray Garrido`, descripcion: P.trayecto.descripcion, nombre: P.trayecto.titulo },
     plusa: { titulo: `${C.plusa.tituloPagina} · Yeray Garrido`, descripcion: C.plusa.descripcion, nombre: C.plusa.titulo },
     bideplus: { titulo: `${C.bideplus.tituloPagina} · Yeray Garrido`, descripcion: C.bideplus.descripcion, nombre: C.bideplus.titulo },
     "gasolinera-plus": { titulo: `${C.gasolinera.tituloPagina} · Yeray Garrido`, descripcion: C.gasolinera.descripcion, nombre: C.gasolinera.titulo },

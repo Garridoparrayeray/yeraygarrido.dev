@@ -7,7 +7,7 @@ import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "../textos";
 gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin);
 import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, Visor, animarCifra, esperarUsoApp, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "../piezas";
 import { CIFRAS_BERMEO, FOLLETO, METRICAS_BIDE, METRICAS_GAS, PAPELES, PIEZAS_PLUSA } from "../historia";
-import { C, COLORES_CASO, ORDEN_CASOS, rutaCaso, rutaInicio, type ClaveCaso } from "./casos";
+import { C, COLORES_CASO, ORDEN_CASOS, rutaCaso, rutaInicio, rutaTrayecto, type ClaveCaso } from "./casos";
 
 const ANCLAS: Record<ClaveCaso, string> = {
   plusa: "#parada-6",
@@ -902,7 +902,7 @@ export default function Caso({ clave }: { clave: ClaveCaso }) {
           </svg>
         </div>
       )}
-      <Cabecera volver={rutaInicio(ANCLAS[clave])} rutaIdioma={(codigo) => rutaCaso(clave, codigo)} clave={clave} />
+      <Cabecera volver={rutaTrayecto(ANCLAS[clave])} rutaIdioma={(codigo) => rutaCaso(clave, codigo)} clave={clave} />
       <main className="cs-main">
         {cuerpo}
         <Pie siguiente={ORDEN_CASOS[(ORDEN_CASOS.indexOf(clave) + 1) % ORDEN_CASOS.length]} />

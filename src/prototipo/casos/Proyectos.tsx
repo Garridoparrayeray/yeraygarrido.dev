@@ -168,7 +168,7 @@ export default function Proyectos() {
   }, []);
   return (
     <div className="tr cs" ref={raiz}>
-      <Cabecera volver={rutaInicio("#parada-8")} rutaIdioma={(codigo) => rutaProyectos(codigo)} />
+      <Cabecera volver={rutaInicio("#proyectos")} rutaIdioma={(codigo) => rutaProyectos(codigo)} />
       <main className="cs-main">
         <header className="pr-cabeza">
           <h1 className="tr-titulo cs-titulo">{C.proyectos.titulo}</h1>

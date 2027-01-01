@@ -63,5 +63,19 @@
       "eu": "Argazkia: CIFP Zornotza LHII, Instagramen bidez",
       "en": "Photo: CIFP Zornotza LHII, via Instagram"
     }
+  },
+  {
+    "tipo": "tv",
+    "medio": "ETB1",
+    "fecha": "2027-01-02",
+    "titulo": "[PENDIENTE: programa y enlace cuando se emita]",
+    "borrador": true
+  },
+  {
+    "tipo": "tv",
+    "medio": "ETB2",
+    "fecha": "2027-01-02",
+    "titulo": "[PENDIENTE: programa y enlace cuando se emita]",
+    "borrador": true
   }
 ]

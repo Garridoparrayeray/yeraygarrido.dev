@@ -47,6 +47,7 @@ function staticSubdirIndexPlugin(): Plugin {
 
 function casosTrayectoPlugin(): Plugin {
   const rutaCaso = /^\/(?:(?:eu|en)\/)?(?:plusa|bideplus|gasolinera-plus|galdutakoak|ygarchive|proyectos|medios|legal)\/?$/;
+  const rutaTrayecto = /^\/(?:(?:eu|en)\/)?trayecto\/?$/;
   const rutaInicio = /^\/(?:eu|en)\/?$/;
   return {
     name: 'casos-trayecto',
@@ -55,6 +56,9 @@ function casosTrayectoPlugin(): Plugin {
         const ruta = (req.url || '/').split('?')[0];
         if (rutaCaso.test(ruta)) {
           req.url = '/caso.html';
+        }
+        if (rutaTrayecto.test(ruta)) {
+          req.url = '/trayecto.html';
         }
         if (rutaInicio.test(ruta)) {
           req.url = '/index.html';
@@ -67,6 +71,10 @@ function casosTrayectoPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
+    define: {
+      // Lo marcado como "borrador" en los datos se ve en local y en la preview, nunca en la web publicada
+      __BORRADORES__: JSON.stringify(process.env.VERCEL_ENV !== 'production'),
+    },
     plugins: [
       staticSubdirIndexPlugin(),
       casosTrayectoPlugin(),
@@ -89,6 +97,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           index: path.resolve(__dirname, 'index.html'),
+          trayecto: path.resolve(__dirname, 'trayecto.html'),
           caso: path.resolve(__dirname, 'caso.html'),
         },
       },
@@ -96,6 +105,11 @@ export default defineConfig(() => {
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
       proxy: {
+        '/api/uso': {
+          target: 'https://plusa.es',
+          changeOrigin: true,
+          rewrite: (ruta: string) => ruta.replace(/^\/api\/uso\?app=([a-z-]+).*$/, '/api/public/apps/$1/uso'),
+        },
         '/bide-api': {
           target: 'https://www.bideplus.eus',
           changeOrigin: true,

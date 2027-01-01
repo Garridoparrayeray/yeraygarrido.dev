@@ -345,3 +345,37 @@ npm run medio
 Te va preguntando tipo, medio, fecha, título, resumen, enlace y foto, y lo guarda en `src/data/medios.json`. Solo el título en castellano es obligatorio: si dejas vacío el euskera o el inglés, se usa el castellano. La foto se copia a `public/img/medios/`. Se ordena sola por fecha y la más reciente sale grande; las demás, en lista. Para publicar: `git add -A && git commit -m "Nueva aparición en medios" && git push`.
 
 A mano también vale: añade un objeto a `src/data/medios.json` con `tipo` (`tv`, `prensa`, `podcast`, `charla` o `redes`), `medio`, `fecha` (`AAAA-MM-DD`), `titulo`, y opcionalmente `resumen`, `enlace`, `imagen` (ruta que empieza por `/img/`), `credito` `producto` (`gasolinera-plus`: además sale como "Salió en…" dentro del capítulo de esa app) y `destacado` (`true`: sale grande aunque haya algo más reciente). Las de tipo `redes` (Instagram, etc.) salen en la sección de medios pero no en la franja "Salió en…" de la portada. `titulo` y `resumen` pueden ser un texto o `{ "es": "", "eu": "", "en": "" }`. Si se queda sin ninguna aparición, la sección desaparece sola.
+
+## Proyectos de la portada
+
+La portada lee `src/data/proyectos.json`. Para añadir uno, suma un objeto en el sitio de la lista donde quieras que salga:
+
+```json
+{
+  "id": "mi-proyecto",
+  "nombre": "Mi proyecto",
+  "tipo": { "es": "Juego", "eu": "Jokoa", "en": "Game" },
+  "anio": "2027",
+  "texto": { "es": "Una frase de qué es.", "eu": "…", "en": "…" },
+  "imagen": "/img/projects/mi-proyecto.webp",
+  "enlace": "https://…"
+}
+```
+
+- `caso` en vez de `enlace` si tiene página propia (`plusa`, `bideplus`, `gasolinera-plus`, `galdutakoak`, `ygarchive`).
+- `"borrador": true` lo enseña en local y en la preview de Vercel, pero nunca en la web publicada. También sirve en `medios.json`.
+- La imagen se recorta desde arriba a la izquierda; mejor de 1200 px de ancho.
+
+## Portada, historia y cifras
+
+La portada está en `src/prototipo/portada/`. Es un mapa real en 3D que se aleja al bajar:
+
+- `textos.ts`: todos los textos, en los tres idiomas.
+- `escenas.ts`: el guion. Dice qué enseña el mapa en cada punto del scroll (cámara, redes encendidas, gasolineras, figuras).
+- `mundo.ts`: el motor WebGL2, sin librerías. `figuras.ts`: las formas en que se convierten las luces (Plusa, web, móvil, mando, empresa).
+- `movimiento.ts`: une scroll, mapa, números y titulares. Con «reducir movimiento» no hay vuelos ni entradas.
+- `public/mapa/mapa.dat` y `src/data/mapa.json`: relieve, trazados de Bide+ y precios de Gasolinera+. Los genera `scripts/mapa/preparar.py`; los precios llevan su fecha escrita en la página, así que si se regeneran hay que cambiar también la fecha en `textos.ts`.
+
+El recorrido largo con todas las paradas vive en `/trayecto/` (`src/prototipo/Trayecto.tsx`). Los enlaces antiguos del tipo `/#parada-5` llevan allí solos.
+
+Las cifras de uso pasan por `api/uso.js`, que las guarda diez minutos en Vercel para no cargar plusa.es.

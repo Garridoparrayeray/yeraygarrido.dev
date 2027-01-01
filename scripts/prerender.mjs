@@ -9,7 +9,8 @@ const SITIO = "https://yeraygarrido.dev";
 const IDIOMAS = ["es", "eu", "en"];
 const LOCALES = { es: "es_ES", eu: "eu_ES", en: "en_GB" };
 const PAGINAS = [
-  { clave: "inicio", ruta: "", plantilla: "index.html", contenedor: "trayecto", imagen: "inicio" },
+  { clave: "inicio", ruta: "", plantilla: "index.html", contenedor: "portada", imagen: "inicio" },
+  { clave: "trayecto", ruta: "trayecto/", plantilla: "trayecto.html", contenedor: "trayecto", imagen: "inicio" },
   { clave: "plusa", ruta: "plusa/", plantilla: "caso.html", contenedor: "caso", imagen: "plusa" },
   { clave: "bideplus", ruta: "bideplus/", plantilla: "caso.html", contenedor: "caso", imagen: "bideplus" },
   { clave: "gasolinera-plus", ruta: "gasolinera-plus/", plantilla: "caso.html", contenedor: "caso", imagen: "gasolinera-plus" },
@@ -135,7 +136,7 @@ const pagina404 = () => `<!doctype html>
     <h1>Esta parada no existe</h1>
     <p class="lead">La página que buscas no está o ha cambiado de sitio. Page not found.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/">Volver al trayecto</a>
+      <a class="btn btn-primary" href="/">Volver al inicio</a>
       <a class="btn btn-secondary" href="/proyectos/">Ver todos los proyectos</a>
       <a class="btn btn-secondary" href="/papers/">Investigación</a>
     </div>
@@ -189,6 +190,7 @@ const trasPintar = (html) => {
 
 const plantillas = {
   "index.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "index.html"), "utf8"))),
+  "trayecto.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "trayecto.html"), "utf8"))),
   "caso.html": trasPintar(enLinea(fs.readFileSync(path.join(DIST, "caso.html"), "utf8"))),
 };
 
@@ -234,4 +236,5 @@ for (const idioma of IDIOMAS) {
 
 fs.writeFileSync(path.join(DIST, "404.html"), pagina404(), "utf8");
 fs.rmSync(path.join(DIST, "caso.html"));
+fs.rmSync(path.join(DIST, "trayecto.html"));
 console.log(`[prerender] ${escritas} páginas y 404.html escritas en dist/`);

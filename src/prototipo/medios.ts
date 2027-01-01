@@ -19,6 +19,7 @@ type Registro = {
   credito?: Texto;
   producto?: string; // "gasolinera-plus", "bide-plus"…: sale también en el capítulo de esa app
   destacado?: boolean; // sale grande aunque haya algo más reciente
+  borrador?: boolean; // hueco pendiente: solo se ve en local y en la preview
 };
 
 export type Aparicion = {
@@ -53,16 +54,38 @@ function enTresIdiomas(texto: Texto | undefined): Record<Idioma, string> {
   return salida;
 }
 
+const HILABETEAK = ["urtarril", "otsail", "martxo", "apiril", "maiatz", "ekain", "uztail", "abuztu", "irail", "urri", "azaro", "abendu"];
+
+// A mano, porque hay navegadores sin datos de euskera que la escribirían en inglés
+function fechaEnEuskera(dia: Date): string {
+  const anio = dia.getFullYear();
+  const fin = anio % 20;
+  let sufijo = "ko";
+  if ([1, 5, 10, 15].includes(fin)) {
+    sufijo = "eko";
+  }
+  const numero = dia.getDate();
+  let articulo = "a";
+  if (numero === 11 || numero === 31) {
+    articulo = "";
+  }
+  return `${anio}${sufijo} ${HILABETEAK[dia.getMonth()]}aren ${numero}${articulo}`;
+}
+
 export function formatearFecha(fecha: string, idioma: Idioma): string {
   const dia = new Date(`${fecha}T12:00:00`);
   if (Number.isNaN(dia.getTime())) {
     return fecha;
+  }
+  if (idioma === "eu") {
+    return fechaEnEuskera(dia);
   }
   return new Intl.DateTimeFormat(idioma, { day: "numeric", month: "long", year: "numeric" }).format(dia);
 }
 
 // Lo marcado como destacado primero y después lo más reciente. El primero se enseña grande; el resto, en lista.
 export const APARICIONES: Aparicion[] = (datos as Registro[])
+  .filter((registro) => !registro.borrador)
   .map((registro, i) => ({
     id: `${registro.fecha}-${registro.medio}-${i}`,
     tipo: registro.tipo,

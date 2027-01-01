@@ -26,6 +26,14 @@ export const rutaInicio = (ancla: string, idioma: Idioma = IDIOMA) => {
   return `/${idioma}/${ancla}`;
 };
 
+// La historia larga, con el recorrido animado y todas sus paradas
+export const rutaTrayecto = (ancla: string, idioma: Idioma = IDIOMA) => {
+  if (idioma === "es") {
+    return `/trayecto/${ancla}`;
+  }
+  return `/${idioma}/trayecto/${ancla}`;
+};
+
 export const rutaLegal = (idioma: Idioma = IDIOMA) => {
   if (idioma === "es") {
     return "/legal/";
