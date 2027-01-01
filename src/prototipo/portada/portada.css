@@ -518,6 +518,13 @@ body {
   text-shadow: 0 0 12px var(--fondo), 0 0 4px var(--fondo);
 }
 
+.mv-parada.izquierda strong,
+.mv-parada.izquierda span {
+  right: 14px;
+  left: auto;
+  text-align: right;
+}
+
 .mv-parada.vista {
   opacity: 1;
 }
@@ -1210,6 +1217,17 @@ body {
     flex: 1 1 auto;
     padding: 0 10px;
     font-size: min(1rem, 4.1vw);
+  }
+
+  .mv-parada strong,
+  .mv-parada span {
+    max-width: 45vw;
+  }
+
+  .mv-parada span {
+    top: -56px;
+    font-size: 1rem;
+    line-height: 1.25;
   }
 
   .mv-escala {

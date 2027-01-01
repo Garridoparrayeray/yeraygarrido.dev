@@ -246,6 +246,8 @@ export const animarPortada = (raiz: HTMLElement) => {
         if (cerca || el.dataset.puesta === "si") {
           const [px, py] = (mundo as Mundo).proyectar(Number(el.dataset.x), Number(el.dataset.z), lienzo.clientWidth, lienzo.clientHeight);
           el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+          // si no cabe a la derecha del punto, la etiqueta se abre hacia la izquierda
+          el.classList.toggle("izquierda", px > lienzo.clientWidth - (movil ? lienzo.clientWidth * 0.5 : 360));
           el.dataset.puesta = "si";
         }
       });
