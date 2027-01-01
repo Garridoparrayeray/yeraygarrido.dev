@@ -145,9 +145,9 @@
     },
     "titulo": "",
     "texto": {
-      "es": "La historia llega a ETB1 y ETB2. Y Gastro+ ya está abierta.",
-      "eu": "Istorioa ETB1era eta ETB2ra iristen da. Eta Gastro+ zabalik dago jada.",
-      "en": "The story reaches ETB1 and ETB2. And Gastro+ is now open."
+      "es": "La historia llega a ETB1 y ETB2.",
+      "eu": "Istorioa ETB1era eta ETB2ra iristen da.",
+      "en": "The story reaches ETB1 and ETB2."
     },
     "pagina": "medios",
     "foto": "/img/web/parada-entera.webp"
@@ -172,12 +172,32 @@
   },
   {
     "estado": "marcha",
+    "cuando": {
+      "es": "Próximamente",
+      "eu": "Laster",
+      "en": "Coming soon"
+    },
+    "titulo": "Gastro+",
+    "texto": {
+      "es": "Bares y restaurantes accesibles, sin gluten o con horas tranquilas.",
+      "eu": "Taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak.",
+      "en": "Bars and restaurants that are accessible, gluten-free or have quiet hours."
+    },
+    "foto": "/img/web/gastro.webp"
+  },
+  {
+    "estado": "marcha",
     "titulo": "Gastro+ Business",
     "texto": {
       "es": "Para bares y restaurantes.",
       "eu": "Taberna eta jatetxeentzat.",
       "en": "For bars and restaurants."
     },
-    "foto": "/img/web/gastro-business.webp"
+    "foto": "/img/web/gastro-business.webp",
+    "cuando": {
+      "es": "Próximamente",
+      "eu": "Laster",
+      "en": "Coming soon"
+    }
   }
 ]

@@ -9,7 +9,7 @@ import { FICHAS, PLAY, ficha } from "./proyectos";
 import { LEGAL } from "./legal";
 import { Carril, Carta, Cuenta, Directas, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, foto, textoEnlace } from "./piezas";
 import { Reserva } from "./Reserva";
-import { GASTRO, Nombre, Rotor, Rueda } from "./Rueda";
+import { Nombre, Rotor, Rueda } from "./Rueda";
 import { sumar, useUso } from "./uso";
 
 type Texto = string | Partial<Record<Idioma, string>>;
@@ -51,7 +51,7 @@ const claseHito = (hito: Hito) => {
 };
 const cuandoHito = (hito: Hito) => {
   if (hito.estado === "marcha") {
-    return T.recorrido.marcha;
+    return loc(hito.cuando) || T.recorrido.marcha;
   }
   if (hito.estado === "despues") {
     return T.recorrido.despues;
@@ -205,7 +205,7 @@ export function Inicio() {
 
 /* ---------- Proyectos ---------- */
 
-function Filas({ claves, children }: { claves: ClaveProyecto[]; children?: ReactNode }) {
+function Filas({ claves }: { claves: ClaveProyecto[] }) {
   const uso = useUso();
   const fila = (clave: ClaveProyecto) => {
     const p = ficha(clave);
@@ -217,9 +217,7 @@ function Filas({ claves, children }: { claves: ClaveProyecto[]; children?: React
   };
   return (
     <ul className="gran tres">
-      {claves.slice(0, 2).map(fila)}
-      {children}
-      {claves.slice(2).map(fila)}
+      {claves.map(fila)}
     </ul>
   );
 }
@@ -231,11 +229,11 @@ export function Proyectos() {
   return (
     <main className="pag">
       <h1>{T.secciones.proyectos[0]}</h1>
-      <div className="tramo"><h2>{T.proyectos.mios}</h2><Filas claves={PROYECTOS.slice(0, 4)}><li><a href={GASTRO} target="_blank" rel="noopener" data-foto={foto("app-gastro")}><strong><Nombre de="Gastro+" /></strong><span>{T.proyectos.gastro}</span><span>{T.proyectos.nueva}</span></a></li></Filas></div>
+      <div className="tramo"><h2>{T.proyectos.mios}</h2><Filas claves={PROYECTOS.slice(0, 4)} /></div>
       <div className="tramo"><h2>{T.proyectos.otros}</h2><Filas claves={PROYECTOS.slice(4)} /></div>
       <div className="tramo">
         <h2>{T.proyectos.marcha}</h2>
-        <ul className="gran tres">{HITOS.filter((h) => h.estado === "marcha").map((h) => <li key={loc(h.titulo)}><a href={ruta("recorrido")} className="no"><strong>{loc(h.titulo)}</strong><span>{loc(h.texto)}</span><span>{T.proyectos.pronto}</span></a></li>)}</ul>
+        <ul className="gran tres">{HITOS.filter((h) => h.estado === "marcha").map((h) => <li key={loc(h.titulo)}><a href={ruta("recorrido")} className="no"><strong><Nombre de={loc(h.titulo)} /></strong><span>{loc(h.texto)}</span><span>{T.proyectos.pronto}</span></a></li>)}</ul>
       </div>
       <div className="tramo">
         <h2>{T.proyectos.mas}</h2>

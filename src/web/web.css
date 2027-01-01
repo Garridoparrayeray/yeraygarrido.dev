@@ -486,7 +486,8 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .rueda, .casa-plusa > div:first-child { grid-template-columns: minmax(0, 1fr); }
   .rueda { gap: 44px; }
   .rueda button { max-width: 78vw; }
-  .rueda strong { font-size: 30px; }
+  .rueda strong { font-size: min(6.5vw, 30px); }
+  .rueda li > * { gap: 12px; }
   .casa-plusa { padding: 74px 20px 64px; margin-bottom: 84px; }
   .casa-plusa > div:first-child { margin-bottom: 44px; }
   .casa-plusa h2 { grid-row: auto; margin-bottom: 18px; }
