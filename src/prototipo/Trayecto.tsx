@@ -6,13 +6,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { CustomEase } from "gsap/CustomEase";
+import { crearHilo } from "./hilo";
 import { RUTA_IDEAS } from "./rutaIdeas";
 import { CIFRAS_BERMEO, METRICAS_BIDE, METRICAS_GAS, PAPELES, PIEZAS_PLUSA, SERVICIOS } from "./historia";
 import { Anuncio } from "./Anuncio";
 import { APARICIONES, ETIQUETAS_TIPO, formatearFecha } from "./medios";
 import PlusaCalendar from "../components/PlusaCalendar";
 import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, T, type Idioma } from "./textos";
-import { EnDirecto, LETRAS_YG, Medicion, MetricasVivas, PieLegal, PruebasPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
+import { EnDirecto, LETRAS_YG, Medicion, ActosPortada, MetricasVivas, PieLegal, Prensa, UsuariosPortada, Visor, esperarDatosPortada, etiquetaAmpliar, inclinarFotos, irConTelon, type Imagen } from "./piezas";
 import { C, COLORES_CASO, rutaCaso, rutaInicio, rutaMedios, rutaProyectos, type ClaveCaso } from "./casos/casos";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, CustomEase);
@@ -49,7 +50,7 @@ const PUNTOS = ["urduliz", "romo", "bilbao", "txurdinaga", "zornotza", "elantxob
 
 const ORDEN_ETIQUETAS: Record<string, number[][]> = {
   urduliz: [[0, -1], [1, -1], [-1, -1], [1, 0], [1, 1]],
-  romo: [[1, 0], [1, -0.5], [1, 1], [1, -1], [0, 1], [-1, 1], [-1, 0], [0, -1]],
+  romo: [[-1, 0], [1, 0], [1, -0.5], [1, 1], [1, -1], [0, 1], [-1, 1], [-1, 0], [0, -1]],
   bilbao: [[-1, 1], [-1, 0], [0, 1], [-1, -1], [1, 1]],
   txurdinaga: [[1, -1], [0, -1], [1, 1], [-1, -1], [0, 1]],
   zornotza: [[-1, -1], [1, 1], [0, 1], [-1, 1], [1, -1], [1, 0], [-1, 0]],
@@ -60,10 +61,6 @@ const ORDEN_ETIQUETAS: Record<string, number[][]> = {
 // estrechas ninguna preferida queda libre de la línea o de otras etiquetas.
 // sx fraccionario (0.8) = bajo/sobre el punto pero desplazado hacia ese lado.
 const DIRECCIONES_ETIQUETA = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [0.8, 1], [-0.8, 1], [0.8, -1], [-0.8, -1]];
-
-const ORDEN_DETRAS: Record<string, number[][]> = {
-  elantxobe: [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]],
-};
 
 const FAMILIA: { caso?: ClaveCaso; nombre: string; color: string }[] = [
   { caso: "bideplus", nombre: "Bide+", color: "#3FB68B" },
@@ -520,10 +517,10 @@ export default function Trayecto() {
     const portada = el.querySelector(".tr-portada") as HTMLElement;
     const mapa = el.querySelector(".tr-mapa") as SVGSVGElement;
     const fantasma = el.querySelector(".tr-ruta-fantasma") as SVGPathElement;
-    const rutaHalo = el.querySelector(".tr-ruta-halo") as SVGPathElement;
     const ruta = el.querySelector(".tr-ruta") as SVGPathElement;
-    const morfo = el.querySelector(".tr-ruta-morfo") as SVGPathElement;
-    const recta = el.querySelector(".tr-ruta-recta") as SVGPathElement;
+    const lienzoHilo = el.querySelector(".tr-hilo") as HTMLCanvasElement;
+    const actos = gsap.utils.toArray<HTMLElement>(".tr-acto", el);
+    const pantallas = gsap.utils.toArray<HTMLElement>(".tr-pantalla", el);
     const bola = el.querySelector(".tr-bola") as SVGCircleElement;
     const onda = el.querySelector(".tr-onda") as SVGCircleElement;
     const ondaDos = el.querySelector(".tr-onda-dos") as SVGCircleElement;
@@ -540,61 +537,45 @@ export default function Trayecto() {
     let ancho = medida.clientWidth;
     let alto = medida.clientHeight;
     let viaX = parseFloat(getComputedStyle(el).getPropertyValue("--via-x"));
-    const centrado = new URLSearchParams(window.location.search).get("portada") === "centro";
-    if (centrado) {
-      el.classList.add("tr-centro");
-    }
-    const detras = false;
     const tElantxobe = RUTA_IDEAS.paradas.elantxobe.t;
     let largoRuta = 0;
     let enElantxobe = { x: 0, y: 0 };
+    const hilo = crearHilo(lienzoHilo, conMovimiento, (sitio) => {
+      bola.setAttribute("cx", sitio.x.toFixed(1));
+      bola.setAttribute("cy", sitio.y.toFixed(1));
+    });
     const colocarRuta = () => {
       ancho = medida.clientWidth;
       alto = medida.clientHeight;
       viaX = parseFloat(getComputedStyle(el).getPropertyValue("--via-x"));
-      const bloque = el.querySelector(".tr-portada-texto") as HTMLElement;
       const contenido = el.querySelector(".tr-portada-contenido") as HTMLElement;
-      bloque.style.left = "";
-      let agrupado = false;
-      if (escritorio && !centrado) {
-        const margenAgrupado = (ancho - bloque.offsetWidth - 120 - (alto - 180) / RUTA_IDEAS.aspecto) / 2;
-        if (margenAgrupado > bloque.offsetLeft) {
-          bloque.style.left = `${Math.round(margenAgrupado)}px`;
-          agrupado = true;
+      const escena = el.querySelector(".tr-portada-escena") as HTMLElement;
+      const limites = (pieza: HTMLElement) => {
+        let left = 0;
+        let top = 0;
+        let nodo: HTMLElement | null = pieza;
+        while (nodo && nodo !== escena) {
+          left += nodo.offsetLeft;
+          top += nodo.offsetTop;
+          nodo = nodo.offsetParent as HTMLElement | null;
         }
-      }
-      const texto = {
-        left: bloque.offsetLeft,
-        top: bloque.offsetTop + contenido.offsetTop,
-        right: bloque.offsetLeft + bloque.offsetWidth,
-        bottom: bloque.offsetTop + contenido.offsetTop + contenido.offsetHeight,
+        return { left, top, right: left + pieza.offsetWidth, bottom: top + pieza.offsetHeight };
       };
-      let x0 = texto.right + 48;
-      let x1 = ancho - 72;
-      let y0 = 110;
-      let y1 = alto - 70;
-      if (agrupado) {
-        x0 = texto.right + 120;
-        x1 = x0 + (y1 - y0) / RUTA_IDEAS.aspecto;
-      }
-      if (centrado) {
-        x0 = 120;
-        x1 = ancho - 120;
-        y0 = 112;
-        y1 = alto - 58;
-      }
+      // En escritorio el recorrido ocupa toda la pantalla y el nombre va dentro de la curva;
+      // en móvil va debajo del texto, a todo lo ancho.
+      let x0 = Math.max(ancho * 0.13, 150);
+      let x1 = ancho - Math.max(ancho * 0.075, 84);
+      let y0 = 112;
+      let y1 = alto - 44;
       if (!escritorio) {
         x0 = 20;
         x1 = ancho - 20;
-        y0 = texto.bottom + 26;
-        y1 = alto - 26;
+        y0 = limites(contenido).bottom + 30;
+        y1 = limites(el.querySelector(".tr-portada-texto .tr-prensa") as HTMLElement).top - 18;
         // La ruta depende del ancho: la altura que sobra se deja libre abajo para las etiquetas
-        // (así no se salen de la pantalla) en vez de repartirla arriba, junto a las cifras.
+        // (así no se salen de la pantalla) en vez de repartirla arriba, junto al texto.
         const sobra = y1 - y0 - (x1 - x0) * RUTA_IDEAS.aspecto;
-        y1 -= Math.min(Math.max(sobra - 12, 0), 38);
-      }
-      if (detras) {
-        y0 = 120;
+        y1 -= Math.min(Math.max(sobra - 12, 0), 24);
       }
       let cajaAncho = Math.max(x1 - x0, 120);
       if (cajaAncho * RUTA_IDEAS.aspecto > y1 - y0) {
@@ -602,6 +583,13 @@ export default function Trayecto() {
       }
       const cajaX = x0 + Math.max((x1 - x0 - cajaAncho) / 2, 0);
       const cajaY = y0 + Math.max((y1 - y0 - cajaAncho * RUTA_IDEAS.aspecto) / 2, 0);
+      escena.style.setProperty("--ruta-x", `${Math.round(cajaX)}px`);
+      escena.style.setProperty("--ruta-y", `${Math.round(cajaY)}px`);
+      escena.style.setProperty("--ruta-w", `${Math.round(cajaAncho)}px`);
+      const zonas = gsap.utils.toArray<HTMLElement>(".tr-portada-contenido > :not(.tr-nombre), .tr-nombre-visible, .tr-portada-texto .tr-prensa, .tr-portada-foto", el).filter((pieza) => pieza.offsetWidth > 0).map((pieza) => {
+        const zona = limites(pieza);
+        return { l: zona.left - 12, t: zona.top - 12, r: zona.right + 12, b: zona.bottom + 12 };
+      });
       const situar = (x: number, y: number) => [cajaX + x * cajaAncho, cajaY + y * cajaAncho];
       const trazo = RUTA_IDEAS.puntos
         .map((p, i) => {
@@ -615,10 +603,13 @@ export default function Trayecto() {
         .join("");
       mapa.setAttribute("viewBox", `0 0 ${ancho} ${alto}`);
       ruta.setAttribute("d", trazo);
-      rutaHalo.setAttribute("d", trazo);
       fantasma.setAttribute("d", trazo);
-      morfo.setAttribute("d", trazo);
-      recta.setAttribute("d", `M${viaX},0 L${viaX},${alto}`);
+      hilo.colocar(trazo, { ancho, alto, movil: !escritorio, viaX, techos: actos.map((acto) => limites(acto).bottom) }).forEach((caja, i) => {
+        pantallas[i].style.left = `${caja.x}px`;
+        pantallas[i].style.top = `${caja.y}px`;
+        pantallas[i].style.width = `${caja.w}px`;
+        pantallas[i].style.height = `${caja.h}px`;
+      });
       largoRuta = ruta.getTotalLength();
       gsap.utils.toArray<SVGCircleElement>("[data-marca]", el).forEach((marca) => {
         const sitio = ruta.getPointAtLength(largoRuta * RUTA_IDEAS.paradas[marca.dataset.marca as keyof typeof RUTA_IDEAS.paradas].t);
@@ -632,7 +623,6 @@ export default function Trayecto() {
       }
       const solapan = (a: { l: number; t: number; r: number; b: number }, c: { l: number; t: number; r: number; b: number }) =>
         a.l < c.r && c.l < a.r && a.t < c.b && c.t < a.b;
-      const zonaTexto = { l: texto.left - 12, t: texto.top - 12, r: texto.right + 12, b: texto.bottom + 12 };
       type Caja = { l: number; t: number; r: number; b: number };
       const etiquetasMapa = gsap.utils.toArray<HTMLElement>("[data-etiqueta]", el);
       const cajas: (Caja | null)[] = etiquetasMapa.map(() => null);
@@ -654,9 +644,6 @@ export default function Trayecto() {
         const opciones: number[][] = [];
         [1, 2.4, 3.8].forEach((distancia) => {
           let preferencias = ORDEN_ETIQUETAS[clave] || [[1, 0]];
-          if (detras && ORDEN_DETRAS[clave]) {
-            preferencias = ORDEN_DETRAS[clave];
-          }
           const restantes = DIRECCIONES_ETIQUETA.filter(([dx, dy]) => !preferencias.some(([sx, sy]) => sx === dx && sy === dy));
           preferencias = [...preferencias, ...restantes];
           preferencias.forEach(([sx, sy]) => {
@@ -696,9 +683,11 @@ export default function Trayecto() {
               coste += 60;
             }
           });
-          if (!detras && solapan(caja, zonaTexto)) {
-            coste += 60;
-          }
+          zonas.forEach((zona) => {
+            if (solapan(caja, zona)) {
+              coste += 60;
+            }
+          });
           if (caja.l < 8 || caja.r > ancho - 8 || caja.t < 84 || caja.b > alto - 8) {
             coste += 200;
           }
@@ -744,8 +733,6 @@ export default function Trayecto() {
       onda.setAttribute("cy", String(enElantxobe.y));
       ondaDos.setAttribute("cx", String(enElantxobe.x));
       ondaDos.setAttribute("cy", String(enElantxobe.y));
-      ruta.style.strokeDasharray = String(largoRuta);
-      rutaHalo.style.strokeDasharray = String(largoRuta);
     };
     colocarRuta();
     const viaje = { p: 0 };
@@ -753,21 +740,13 @@ export default function Trayecto() {
       const sitio = ruta.getPointAtLength(largoRuta * viaje.p);
       bola.setAttribute("cx", String(sitio.x));
       bola.setAttribute("cy", String(sitio.y));
-      const desplazamiento = String(largoRuta * (1 - viaje.p));
-      ruta.style.strokeDashoffset = desplazamiento;
-      rutaHalo.style.strokeDashoffset = desplazamiento;
+      hilo.dibujado = viaje.p;
     };
     pintarViaje();
-    const salida = { k: 0 };
-    const pintarSalida = () => {
-      bola.setAttribute("cx", String(enElantxobe.x + (viaX - enElantxobe.x) * salida.k));
-      bola.setAttribute("cy", String(enElantxobe.y + (alto - enElantxobe.y) * salida.k));
-    };
     const recolocar = () => {
       colocarRuta();
-      pintarViaje();
-      if (salida.k > 0) {
-        pintarSalida();
+      if (hilo.escena === 0) {
+        pintarViaje();
       }
     };
     const modoEscritorio = window.matchMedia("(min-width: 1024px)");
@@ -915,7 +894,7 @@ export default function Trayecto() {
         cabecera.classList.toggle("en-bide", enBide);
       }
       if (botonSubir) {
-        const subir = scrollY > alto * 0.85;
+        const subir = scrollY > estado.yLinea;
         if (subir !== ultimoSubir) {
           ultimoSubir = subir;
           botonSubir.classList.toggle("visible", subir);
@@ -930,9 +909,6 @@ export default function Trayecto() {
     };
 
     const medir = () => {
-      if (salida.k > 0) {
-        pintarSalida();
-      }
       const anclas = gsap.utils.toArray<HTMLElement>("[data-ancla]", el);
       const arriba = el.getBoundingClientRect().top + window.scrollY;
       const primerCapitulo = el.querySelector(".tr-capitulo") as HTMLElement;
@@ -982,7 +958,48 @@ export default function Trayecto() {
       pintar();
     };
 
-    const limpiezas: (() => void)[] = [];
+    const limpiezas: (() => void)[] = [() => hilo.destruir()];
+    // La portada se queda fija mientras el hilo cambia de dibujo: mapa, tele, autobús, surtidor y vía
+    const escenaPortada = el.querySelector(".tr-portada-escena") as HTMLElement;
+    const montarActos = () => {
+      const avance = { s: 0 };
+      let activo = -1;
+      const alAvanzar = () => {
+        hilo.escena = avance.s;
+        if (!conMovimiento) {
+          hilo.escena = Math.round(avance.s);
+        }
+        let nuevo = -1;
+        for (let i = 0; i <= actos.length; i += 1) {
+          if (avance.s > i - 0.3 && avance.s < i + 0.36) {
+            nuevo = i;
+          }
+        }
+        if (nuevo !== activo) {
+          activo = nuevo;
+          escenaPortada.dataset.acto = String(Math.round(avance.s));
+          actos.forEach((acto, i) => {
+            acto.classList.toggle("activo", i === nuevo - 1);
+          });
+        }
+        // La pantalla se apaga en cuanto la línea empieza a moverse
+        pantallas.forEach((pantalla, i) => {
+          pantalla.classList.toggle("activo", avance.s > i + 0.84 && avance.s < i + 1.06);
+        });
+      };
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: portada, start: "top top", end: "bottom bottom", scrub: 0.5, invalidateOnRefresh: true },
+        onUpdate: alAvanzar,
+      });
+      tl.fromTo(".tr-portada-texto, .tr-mapa-textos, .tr-capa-fantasma, .tr-marcas-mapa", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -40, duration: 0.3, immediateRender: false }, 0.05);
+      [1, 2, 3, 4].forEach((i) => {
+        tl.to(avance, { s: i, duration: 0.8, ease: "sine.inOut" }, (i - 1) * 1.5);
+      });
+      // El primer capítulo sube por encima mientras la línea ya es la vía
+      tl.to({}, { duration: 0.75 }, 5.3);
+      limpiezas.push(() => tl.kill());
+    };
     limpiezas.push(inclinarFotos(el));
     limpiezas.push(etiquetaAmpliar(el));
     const LADOS: Record<string, number[]> = { izquierda: [-1, 0], derecha: [1, 0], arriba: [0, -1], abajo: [0, 1] };
@@ -1300,6 +1317,7 @@ export default function Trayecto() {
           viaje.p = tElantxobe;
           pintarViaje();
           gsap.set(".tr-entrada", { autoAlpha: 0 });
+          montarActos();
           marcarPosicion();
           montarPlusa(false);
           return;
@@ -1386,7 +1404,7 @@ export default function Trayecto() {
                 { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.0, stagger: 0.14, ease: "expo.out" },
                 0.04
               );
-              tlMapa.from(".tr-antetitulo, .tr-subtitulo, .tr-lema, .tr-portada .tr-acciones, .tr-portada-enlaces, .tr-pruebas", {
+              tlMapa.from(".tr-antetitulo, .tr-subtitulo, .tr-portada-texto .tr-acciones, .tr-usuarios, .tr-portada-texto .tr-prensa > *, .tr-portada-foto", {
                 autoAlpha: 0,
                 y: 16,
                 duration: 0.68,
@@ -1464,34 +1482,7 @@ export default function Trayecto() {
         window.addEventListener("scroll", acelerarSiScroll, { passive: true });
         window.addEventListener("keydown", acelerarEntrada);
 
-        if (escritorio) {
-          const inicioRecta = 0.2;
-          const enderezar = gsap.timeline({
-            scrollTrigger: { trigger: portada, start: "top top", end: "+=85%", pin: true, scrub: 0.55, invalidateOnRefresh: true },
-          });
-          enderezar.fromTo(".tr-portada-texto", { x: 0, autoAlpha: 1 }, { x: -80, autoAlpha: 0, duration: 0.34, ease: "power2.in", immediateRender: false }, 0.02);
-          enderezar.fromTo(".tr-mapa-textos", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, inicioRecta - 0.18);
-          enderezar.fromTo(".tr-capa-fantasma, .tr-marcas-mapa, .tr-ruta-halo", { opacity: 1 }, { opacity: 0, duration: 0.24, immediateRender: false }, inicioRecta - 0.18);
-          enderezar.set(morfo, { opacity: 1 }, inicioRecta);
-          enderezar.set(ruta, { opacity: 0 }, inicioRecta);
-          enderezar.to(morfo, { morphSVG: { shape: recta, shapeIndex: 0 }, duration: 0.7, ease: "power3.inOut" }, inicioRecta);
-          enderezar.to(salida, {
-            k: 1,
-            duration: 0.7,
-            ease: "power3.inOut",
-            onUpdate: pintarSalida,
-          }, inicioRecta);
-          enderezar.to({}, { duration: 0.1 });
-        } else {
-          // En móvil: transición GPU ligera sin MorphSVG en scrub para mantener 60fps durante el scroll táctil.
-          const salirPortada = gsap.timeline({
-            scrollTrigger: { trigger: portada, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true },
-          });
-          salirPortada.fromTo(".tr-portada-texto", { y: 0, autoAlpha: 1 }, { y: -36, autoAlpha: 0, duration: 0.38, ease: "power2.in", immediateRender: false }, 0);
-          salirPortada.fromTo(".tr-mapa-textos, .tr-mapa-trazo", { opacity: 1 }, { opacity: 0, duration: 0.42, ease: "none", immediateRender: false }, 0.08);
-          salirPortada.to(salida, { k: 1, duration: 0.85, ease: "power2.inOut", onUpdate: pintarSalida }, 0.1);
-          salirPortada.to({}, { duration: 0.05 });
-        }
+        montarActos();
       });
 
         const pasosMontaje = [() => {
@@ -2107,16 +2098,16 @@ export default function Trayecto() {
 
       <main>
         <section className="tr-portada" id="inicio">
+          <span className="tr-ancla-apps" id="mis-apps" />
           <div className="tr-portada-escena">
+          <ActosPortada />
+          <canvas className="tr-hilo" aria-hidden="true" />
           <svg className="tr-mapa" aria-hidden="true">
             <g className="tr-mapa-trazo">
               <g className="tr-capa-fantasma">
                 <path className="tr-ruta-fantasma" />
               </g>
-              <path className="tr-ruta-halo" />
               <path className="tr-ruta" />
-              <path className="tr-ruta-morfo" />
-              <path className="tr-ruta-recta" />
               <g className="tr-marcas-mapa">
                 {PUNTOS.map((punto, i) => {
                   let radio = 5;
@@ -2148,28 +2139,17 @@ export default function Trayecto() {
               <span className="tr-nombre-visible" aria-hidden="true">Garrido</span>
             </h1>
             <p className="tr-subtitulo">{T.portada.subtitulo}</p>
-            <p className="tr-lema">
-              {T.portada.lema} <strong>{T.portada.lemaFuerte}</strong>
-            </p>
             <div className="tr-acciones">
-              <a className="tr-boton tr-boton-claro" href="#parada-5">{T.portada.verProductos}</a>
+              <a className="tr-boton tr-boton-claro" href="#mis-apps">{T.portada.verProductos}</a>
               <a className="tr-boton tr-boton-borde" href="#parada-1">{T.portada.leerHistoria}</a>
             </div>
-            <p className="tr-portada-enlaces">
-              <a href={`/CV_YerayGarrido_${IDIOMA}.pdf`} target="_blank" rel="noopener noreferrer">{T.portada.cv}</a>
-              <span className="tr-portada-enlaces-movil" aria-hidden="true">·</span>
-              <a className="tr-portada-enlaces-movil" href="#contacto">{T.cabecera.contacto}</a>
-            </p>
-            <PruebasPortada />
-            {APARICIONES.some((item) => item.tipo !== "redes") && (
-              <p className="tr-salio-en">
-                <span>{T.medios.salioEn}</span>
-                {Array.from(new Set(APARICIONES.filter((item) => item.tipo !== "redes").map((item) => item.medio))).slice(0, 3).map((medio) => (
-                  <a key={medio} href="#medios">{medio}</a>
-                ))}
-              </p>
-            )}
+            <UsuariosPortada />
             </div>
+            <Prensa />
+            <figure className="tr-portada-foto">
+              <img src="/img/medios/2026-12-10-cifp-zornotza-bideplus.webp" alt={T.portada.foto} width={713} height={445} decoding="async" />
+              <figcaption>{T.portada.creditoFoto}</figcaption>
+            </figure>
           </div>
           </div>
         </section>
