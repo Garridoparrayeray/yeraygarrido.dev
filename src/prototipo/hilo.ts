@@ -313,7 +313,7 @@ export const crearHilo = (lienzo: HTMLCanvasElement, conMovimiento: boolean, alM
     if (medidas.movil) {
       grueso = 3;
     }
-    [[7, 0.05], [4, 0.09], [2.2, 0.16]].forEach(([veces, alfa]) => {
+    [[9, 0.018], [7.6, 0.022], [6.3, 0.028], [5.1, 0.036], [4, 0.046], [3, 0.06], [2.1, 0.09]].forEach(([veces, alfa]) => {
       x.strokeStyle = `rgba(${color},${alfa})`;
       x.lineWidth = grueso * veces;
       trazar(hasta);

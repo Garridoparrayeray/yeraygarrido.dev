@@ -671,7 +671,7 @@ export default function Trayecto() {
           if (sy === -0.5) {
             y = py - h + altoTitulo / 2;
           }
-          const caja = { l: x - 6, t: y - 6, r: x + w + 6, b: y + h + 6 };
+          const caja = { l: x - 10, t: y - 8, r: x + w + 10, b: y + h + 8 };
           let coste = orden * 0.01;
           muestras.forEach((m) => {
             if (m.x > caja.l && m.x < caja.r && m.y > caja.t && m.y < caja.b) {
@@ -1401,7 +1401,7 @@ export default function Trayecto() {
               tlMapa.fromTo(
                 ".tr-nombre-visible",
                 { clipPath: "inset(-12% 100% -28% 0%)", x: -32 },
-                { clipPath: "inset(-12% 0% -28% 0%)", x: 0, duration: 1.0, stagger: 0.14, ease: "expo.out" },
+                { clipPath: "inset(-12% -8% -28% -2%)", x: 0, duration: 1.0, stagger: 0.14, ease: "expo.out" },
                 0.04
               );
               tlMapa.from(".tr-antetitulo, .tr-subtitulo, .tr-portada-texto .tr-acciones, .tr-usuarios, .tr-portada-texto .tr-prensa > *, .tr-portada-foto", {
