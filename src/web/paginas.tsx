@@ -283,10 +283,14 @@ export function Medios() {
     <main className="pag">
       <h1>{T.secciones.medios[0]}</h1>
       <div className="apar">
-        {APARICIONES.map((item) => {
+        {APARICIONES.map((item, i) => {
+          let marco = "marco fija";
+          if (i === 0) {
+            marco = "marco";
+          }
           const dentro = (
             <>
-              {item.imagen && <div className="marco"><Foto src={item.imagen} /></div>}
+              {item.imagen && <div className={marco}><Foto src={item.imagen} /></div>}
               <strong>{item.medio}</strong>
               <span>{formatearFecha(item.fecha, IDIOMA)}. {item.titulo[IDIOMA]}</span>
               {item.credito && <small>{item.credito[IDIOMA]}</small>}

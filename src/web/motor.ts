@@ -96,7 +96,7 @@ export const arrancar = () => {
     if (movil) {
       tx = 0;
       ty = Math.max(0, Math.min(h * 0.14, h / 2 - r));
-      e.ventana.style.setProperty("--velo", (0.34 * tope((p - 0.54) / 0.12)).toFixed(3));
+      e.ventana.style.setProperty("--velo", (0.8 * tope((p - 0.54) / 0.12)).toFixed(3));
     }
     e.dentro.style.opacity = tope((r / r0 - 1.15) / 2.6).toFixed(3);
     e.dentro.style.transform = `translate(${(tx + sx * -12).toFixed(1)}px,${(ty + sy * -8).toFixed(1)}px) scale(${(1.1 - 0.07 * tope((p - 0.1) / 0.9)).toFixed(4)})`;

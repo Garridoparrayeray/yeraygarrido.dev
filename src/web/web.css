@@ -83,7 +83,8 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 @keyframes cae { 0% { transform: translateY(-2600px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 42% { transform: none; animation-timing-function: cubic-bezier(.1, .5, .4, 1); } 62% { transform: translateY(-420px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 82% { transform: none; animation-timing-function: cubic-bezier(.1, .5, .4, 1); } 91% { transform: translateY(-80px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 100% { transform: none; } }
 .logo-vivo { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; fill: var(--tinta); }
 .ventana { position: absolute; inset: 0; overflow: hidden; background: var(--arena); clip-path: circle(0); }
-.ventana::after { content: ""; position: absolute; inset: 0; background: var(--noche); opacity: var(--velo, 0); }
+/* En móvil el título va sobre la foto: solo se oscurece la franja de abajo, nunca la cara */
+.ventana::after { content: ""; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, var(--noche)); opacity: var(--velo, 0); }
 .dentro { position: absolute; inset: 0; opacity: 0; will-change: transform; }
 .dentro img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .viva .logo-fijo { visibility: hidden; }
@@ -220,6 +221,7 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 .apar > * { grid-column: span 4; }
 .apar > :first-child { grid-column: 1 / -1; }
 .apar .marco { aspect-ratio: 1.5; }
+.apar .fija > img { object-position: 50% 0; }
 .apar > :first-child .marco { aspect-ratio: 1.95; }
 .apar strong { display: block; margin-top: 20px; font-weight: 750; font-size: clamp(27px, 2.3vw, 38px); line-height: 1.05; letter-spacing: -.045em; }
 .apar > :first-child strong { font-size: clamp(32px, 4.4vw, 74px); }
@@ -430,7 +432,7 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 860px) {
   .logo-fijo { top: 23%; }
-  .ventana { --velo: .34; }
+  .ventana { --velo: .8; }
   .titular { top: auto; }
 }
 @media (scripting: none) {
