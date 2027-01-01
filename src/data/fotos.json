@@ -1,0 +1,14 @@
+[
+  {"imagen": "/img/web/mia-martin-pescador.webp", "forma": "alta", "pie": {"es": "Martín pescador", "eu": "Martin arrantzalea", "en": "Kingfisher"}, "portada": true},
+  {"imagen": "/img/web/mia-tigre.webp", "forma": "ancha", "pie": {"es": "Tigre", "eu": "Tigrea", "en": "Tiger"}, "portada": true},
+  {"imagen": "/img/web/mia-macaon.webp", "forma": "cuadrada", "pie": {"es": "Mariposa", "eu": "Tximeleta", "en": "Butterfly"}, "portada": true},
+  {"imagen": "/img/web/mia-leon-marino.webp", "forma": "ancha", "pie": {"es": "León marino", "eu": "Itsas lehoia", "en": "Sea lion"}, "portada": true},
+  {"imagen": "/img/web/mia-petirrojo.webp", "forma": "ancha", "pie": {"es": "Petirrojo", "eu": "Txantxangorria", "en": "Robin"}, "portada": true},
+  {"imagen": "/img/web/mia-cardo.webp", "forma": "cuadrada", "pie": {"es": "Mariposa en un cardo", "eu": "Tximeleta kardu batean", "en": "Butterfly on a thistle"}, "portada": true},
+  {"imagen": "/img/web/mia-ganso.webp", "forma": "ancha", "pie": {"es": "Ganso", "eu": "Antzara", "en": "Goose"}},
+  {"imagen": "/img/web/mia-herrerillo.webp", "forma": "cuadrada", "pie": {"es": "Herrerillo", "eu": "Amilotx urdina", "en": "Blue tit"}},
+  {"imagen": "/img/web/mia-cormoran.webp", "forma": "alta", "pie": {"es": "Cormorán", "eu": "Ubarroia", "en": "Cormorant"}},
+  {"imagen": "/img/web/mia-garaje.webp", "forma": "ancha", "pie": {"es": "Un coche, de noche", "eu": "Auto bat, gauez", "en": "A car at night"}},
+  {"imagen": "/img/web/mia-gotas.webp", "forma": "ancha", "pie": {"es": "Gotas en una hoja", "eu": "Tantak hosto batean", "en": "Drops on a leaf"}},
+  {"imagen": "/img/web/mia-garceta.webp", "forma": "ancha", "pie": {"es": "Garceta", "eu": "Lertxuntxoa", "en": "Little egret"}}
+]

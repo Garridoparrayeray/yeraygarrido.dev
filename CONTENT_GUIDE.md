@@ -6,6 +6,25 @@
 
 ---
 
+## 0. La web de 2027: qué se cambia y dónde
+
+La web vive en `src/web/`. Lo que cambias tú está en archivos de datos, sin tocar código:
+
+| Qué | Dónde |
+|---|---|
+| **Fotos de «Sobre mí»** | `src/data/fotos.json`. Copia la foto a `public/img/web/` y añade un bloque con `imagen`, `forma` (`ancha`, `alta` o `cuadrada`), `pie` y, si no es tuya, `credito`. Con `"portada": true` sale en el carrete de la portada en vez de en «Sobre mí». Se colocan solas, haya tres o veinte. |
+| **Recorrido y lo que viene** | `src/data/recorrido.json`. `"estado": "marcha"` es lo que estás haciendo; cuando salga, quita el estado y pon `cuando`. Solo puede haber un `"estado": "hoy"`. Con `foto` (y `credito`), esa imagen acompaña a ese momento. |
+| **Medios** | `npm run medio` (ver «Medios», al final). |
+| **Páginas de proyecto** | `src/web/proyectos.ts` |
+| **Resto de textos, en los tres idiomas** | `src/web/textos.ts` |
+| **Huecos del calendario** | En plusa.es → Agenda → `yeraygarrido-dev` |
+
+Los usuarios y visitas al mes salen de Plusa. `api/uso.js` guarda la respuesta diez minutos para que un pico de visitas no llegue al servidor. Si cambias títulos o fotos, `node scripts/imagenes-compartir.mjs` rehace las imágenes que salen al compartir un enlace.
+
+Las secciones 1 a 4 describen versiones anteriores de la web.
+
+---
+
 ## 1. Arquitectura y Stack
 
 - **Frontend:** React 19 + TypeScript 5.8 + Vite 6 + Tailwind CSS v4 (`@tailwindcss/vite` + `vite-plugin-css-injected-by-js`).
@@ -342,6 +361,6 @@ Para añadir una aparición **no hace falta tocar código ni usar IA**:
 npm run medio
 ```
 
-Te va preguntando tipo, medio, fecha, título, resumen, enlace y foto, y lo guarda en `src/data/medios.json`. Solo el título en castellano es obligatorio: si dejas vacío el euskera o el inglés, se usa el castellano. La foto se copia a `public/img/medios/`. Se ordena sola por fecha y la más reciente sale grande; las demás, en lista. Para publicar: `git add -A && git commit -m "Nueva aparición en medios" && git push`.
+Te va preguntando tipo, medio, fecha, título, resumen, enlace y foto, y lo guarda en `src/data/medios.json`. Solo el título en castellano es obligatorio: si dejas vacío el euskera o el inglés, se usa el castellano. La foto se copia a `public/img/medios/`. La página se ordena sola: la tele arriba y a pantalla completa, la prensa con su titular en grande y las redes al final. Si pones el titular tal como salió (`titular`), el trozo de `resalta` sale subrayado y `traduccion` va debajo. El día de la emisión pone «Hoy», y la víspera «Mañana». Para publicar: `git add -A && git commit -m "Nueva aparición en medios" && git push`.
 
 A mano también vale: añade un objeto a `src/data/medios.json` con `tipo` (`tv`, `prensa`, `podcast`, `charla` o `redes`), `medio`, `fecha` (`AAAA-MM-DD`), `titulo`, y opcionalmente `resumen`, `enlace`, `imagen` (ruta que empieza por `/img/`), `credito` `producto` (`gasolinera-plus`: además sale como "Salió en…" dentro del capítulo de esa app) y `destacado` (`true`: sale grande aunque haya algo más reciente). Las de tipo `redes` (Instagram, etc.) salen en la sección de medios pero no en la franja "Salió en…" de la portada. `titulo` y `resumen` pueden ser un texto o `{ "es": "", "eu": "", "en": "" }`. Si se queda sin ninguna aparición, la sección desaparece sola.

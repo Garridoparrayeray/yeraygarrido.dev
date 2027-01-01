@@ -8,30 +8,16 @@
   <meta name="description" content="" />
   <!--SEO:FIN-->
   <meta name="author" content="Yeray Garrido" />
-  <meta name="theme-color" content="#0A0A0C" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function () { var t = ""; try { t = localStorage.getItem("tema") || ""; } catch (e) { t = ""; } if (!t && matchMedia("(prefers-color-scheme: dark)").matches) { t = "oscuro"; } document.documentElement.dataset.tema = t || "claro"; if (t === "oscuro") { document.querySelector('meta[name="theme-color"]').content = "#0a0a0c"; } })();</script>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-var.woff2" crossorigin />
-  <link rel="preload" as="fetch" href="https://plusa.es/api/public/apps/bide-plus/uso" crossorigin="anonymous" />
-  <link rel="preload" as="fetch" href="https://plusa.es/api/public/apps/gasolinera-plus/uso" crossorigin="anonymous" />
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
-  <style>
-    html { background-color: #0A0A0C; }
-    @view-transition { navigation: auto; }
-    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-  </style>
-  <script>
-    if (/\/bideplus\/?$/.test(location.pathname)) {
-      document.documentElement.style.backgroundColor = "#01573C";
-    }
-    if (/\/gasolinera-plus\/?$/.test(location.pathname)) {
-      document.documentElement.style.backgroundColor = "#141210";
-    }
-  </script>
 </head>
 <body>
-  <div id="caso"></div>
-  <script type="module" src="/src/prototipo/casos/main.tsx"></script>
+  <div id="web"></div>
+  <script type="module" src="/src/web/main.tsx"></script>
 </body>
 </html>

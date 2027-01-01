@@ -549,11 +549,17 @@ ${cardsHtml}
 const PAGINAS_WEB = [
   { ruta: "", prioridad: "1.0", frecuencia: "weekly" },
   { ruta: "proyectos/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "medios/", prioridad: "0.7", frecuencia: "weekly" },
+  { ruta: "recorrido/", prioridad: "0.7", frecuencia: "monthly" },
+  { ruta: "medios/", prioridad: "0.8", frecuencia: "weekly" },
+  { ruta: "investigacion/", prioridad: "0.7", frecuencia: "monthly" },
+  { ruta: "servicios/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "sobre-mi/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "contacto/", prioridad: "0.7", frecuencia: "yearly" },
   { ruta: "plusa/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "bideplus/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "gasolinera-plus/", prioridad: "0.8", frecuencia: "monthly" },
   { ruta: "ygarchive/", prioridad: "0.8", frecuencia: "monthly" },
+  { ruta: "zalbi/", prioridad: "0.7", frecuencia: "monthly" },
   { ruta: "galdutakoak/", prioridad: "0.7", frecuencia: "monthly" },
   { ruta: "legal/", prioridad: "0.3", frecuencia: "yearly" },
 ];

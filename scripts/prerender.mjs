@@ -9,15 +9,21 @@ const SITIO = "https://yeraygarrido.dev";
 const IDIOMAS = ["es", "eu", "en"];
 const LOCALES = { es: "es_ES", eu: "eu_ES", en: "en_GB" };
 const PAGINAS = [
-  { clave: "inicio", ruta: "", plantilla: "index.html", contenedor: "trayecto", imagen: "inicio" },
-  { clave: "plusa", ruta: "plusa/", plantilla: "caso.html", contenedor: "caso", imagen: "plusa" },
-  { clave: "bideplus", ruta: "bideplus/", plantilla: "caso.html", contenedor: "caso", imagen: "bideplus" },
-  { clave: "gasolinera-plus", ruta: "gasolinera-plus/", plantilla: "caso.html", contenedor: "caso", imagen: "gasolinera-plus" },
-  { clave: "ygarchive", ruta: "ygarchive/", plantilla: "caso.html", contenedor: "caso", imagen: "ygarchive" },
-  { clave: "galdutakoak", ruta: "galdutakoak/", plantilla: "caso.html", contenedor: "caso", imagen: "galdutakoak" },
-  { clave: "proyectos", ruta: "proyectos/", plantilla: "caso.html", contenedor: "caso", imagen: "proyectos" },
-  { clave: "medios", ruta: "medios/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
-  { clave: "legal", ruta: "legal/", plantilla: "caso.html", contenedor: "caso", imagen: "inicio" },
+  { clave: "inicio", ruta: "", plantilla: "index.html", contenedor: "web", imagen: "inicio" },
+  { clave: "proyectos", ruta: "proyectos/", plantilla: "caso.html", contenedor: "web", imagen: "proyectos" },
+  { clave: "recorrido", ruta: "recorrido/", plantilla: "caso.html", contenedor: "web", imagen: "recorrido" },
+  { clave: "medios", ruta: "medios/", plantilla: "caso.html", contenedor: "web", imagen: "medios" },
+  { clave: "investigacion", ruta: "investigacion/", plantilla: "caso.html", contenedor: "web", imagen: "investigacion" },
+  { clave: "servicios", ruta: "servicios/", plantilla: "caso.html", contenedor: "web", imagen: "servicios" },
+  { clave: "sobre-mi", ruta: "sobre-mi/", plantilla: "caso.html", contenedor: "web", imagen: "sobre-mi" },
+  { clave: "contacto", ruta: "contacto/", plantilla: "caso.html", contenedor: "web", imagen: "contacto" },
+  { clave: "bideplus", ruta: "bideplus/", plantilla: "caso.html", contenedor: "web", imagen: "bideplus" },
+  { clave: "gasolinera-plus", ruta: "gasolinera-plus/", plantilla: "caso.html", contenedor: "web", imagen: "gasolinera-plus" },
+  { clave: "plusa", ruta: "plusa/", plantilla: "caso.html", contenedor: "web", imagen: "plusa" },
+  { clave: "ygarchive", ruta: "ygarchive/", plantilla: "caso.html", contenedor: "web", imagen: "ygarchive" },
+  { clave: "zalbi", ruta: "zalbi/", plantilla: "caso.html", contenedor: "web", imagen: "zalbi" },
+  { clave: "galdutakoak", ruta: "galdutakoak/", plantilla: "caso.html", contenedor: "web", imagen: "galdutakoak" },
+  { clave: "legal", ruta: "legal/", plantilla: "caso.html", contenedor: "web", imagen: "inicio" },
 ];
 
 const escapar = (texto) => String(texto).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -47,7 +53,7 @@ const enJson = (datos) => JSON.stringify(datos).replace(/</g, "\\u003c");
 const grafoPagina = (idioma, pagina, datos) => {
   const propia = direccion(idioma, pagina.ruta);
   let tipo = "WebPage";
-  if (pagina.clave === "proyectos" || pagina.clave === "medios") {
+  if (["proyectos", "medios", "investigacion"].includes(pagina.clave)) {
     tipo = "CollectionPage";
   }
   const web = {
@@ -132,10 +138,10 @@ const pagina404 = () => `<!doctype html>
   </header>
   <main class="wrap">
     <p class="eyebrow">404</p>
-    <h1>Esta parada no existe</h1>
+    <h1>Esta página no existe</h1>
     <p class="lead">La página que buscas no está o ha cambiado de sitio. Page not found.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/">Volver al trayecto</a>
+      <a class="btn btn-primary" href="/">Volver al inicio</a>
       <a class="btn btn-secondary" href="/proyectos/">Ver todos los proyectos</a>
       <a class="btn btn-secondary" href="/papers/">Investigación</a>
     </div>
@@ -208,11 +214,32 @@ for (const nombre of Object.keys(plantillas)) {
   }
 }
 
+// Las cifras de uso del momento van dentro de cada página: se ven al instante y sin saltos
+const APPS = ["bide-plus", "gasolinera-plus"];
+const pares = await Promise.all(
+  APPS.map(async (app) => {
+    const respuesta = await fetch(`https://plusa.es/api/public/apps/${app}/uso`, { signal: AbortSignal.timeout(8000) });
+    const { visitors, visits } = await respuesta.json();
+    if (!Number.isFinite(visitors) || !Number.isFinite(visits)) {
+      throw new Error(app);
+    }
+    return [app, { visitors, visits }];
+  }),
+).catch((error) => {
+  console.warn(`[prerender] sin cifras de Plusa (${error.message}): se usan las guardadas en src/web/uso.ts`);
+  return [];
+});
+let guionUso = "";
+if (pares.length > 0) {
+  globalThis.__USO__ = Object.fromEntries(pares);
+  guionUso = `<script>globalThis.__USO__ = ${enJson(globalThis.__USO__)};</script>\n  `;
+}
+
 let escritas = 0;
 for (const idioma of IDIOMAS) {
   globalThis.__IDIOMA__ = idioma;
   const vite = await createServer({ root: RAIZ, logLevel: "error", appType: "custom", server: { middlewareMode: true } });
-  const { render, cabecera } = await vite.ssrLoadModule("/src/prototipo/servidor.tsx");
+  const { render, cabecera } = await vite.ssrLoadModule("/src/web/servidor.tsx");
   for (const pagina of PAGINAS) {
     const datos = cabecera(pagina.clave);
     const cuerpo = render(pagina.clave);
@@ -223,7 +250,7 @@ for (const idioma of IDIOMAS) {
     }
     html = html.replace(/<html lang="[^"]*"/, `<html lang="${idioma}"`);
     html = html.replace(/<!--SEO:INICIO-->[\s\S]*?<!--SEO:FIN-->/, etiquetas(idioma, pagina, datos));
-    html = html.replace(vacio, `<div id="${pagina.contenedor}">${cuerpo}</div>`);
+    html = html.replace(vacio, () => `${guionUso}<div id="${pagina.contenedor}">${cuerpo}</div>`);
     const carpeta = path.join(DIST, prefijo(idioma), pagina.ruta);
     fs.mkdirSync(carpeta, { recursive: true });
     fs.writeFileSync(path.join(carpeta, "index.html"), html, "utf8");
