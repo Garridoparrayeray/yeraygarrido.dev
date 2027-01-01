@@ -69,10 +69,10 @@ export const montarGuion = (raiz: HTMLElement, mundo: Mundo, movil: boolean): Tr
 
   const gas = (cambios: Partial<Estado>): Estado => ({ ...NADA, luces: 1, onda: 2600, ...sitio, ox: movil ? 0 : 0.34, ...cambios });
   const mapaGas = (p: number) => gas({ x: 190, z: 40, dist: entre(3300, 4300, suave(p)), alza: entre(58, 50, p), giro: entre(10, -4, p), onda: 40 + 2400 * Math.pow(tope(p * 1.25), 1.5), alto: 170 });
-  const frontera = (p: number) => gas({ x: entre(70, 90, p), z: -20, dist: entre(1150, 980, p), alza: entre(21, 17, p), giro: entre(-30, -8, p), alto: 100, ox: 0, oy: movil ? 0.05 : -0.3 });
+  const frontera = (p: number) => gas({ x: entre(70, 90, p), z: -20, dist: entre(1150, 980, p), alza: entre(21, 17, p), giro: entre(-30, -8, p), alto: 100, ox: 0, oy: movil ? 0.5 : -0.3 });
 
   const cuerpo = (n: number, vuelta: number, cambios: Partial<Estado> = {}): Estado => ({ ...frontera(1), vuelo: 1, figura: n, vuelta, ...figura, ...cambios });
-  const plusa = (p: number) => cuerpo(0, entre(-0.9, 0.7, p));
+  const plusa = (p: number) => cuerpo(0, entre(-0.9, 0.7, p), movil ? { fy: entre(0.46, 0.66, p), tam: 0.56 } : {});
   const servicios = (p: number) => porPasos([cuerpo(1, -0.5), cuerpo(2, 0.5), cuerpo(3, -0.35), cuerpo(4, 0.75)], p, 0.5);
   const fuera = cuerpo(4, 1.6, { luces: 0, tam: 1.5 });
 

@@ -1283,8 +1283,8 @@ body {
   }
 
   .mv-servicios li button {
-    font-size: min(9.6vw, 2.6rem);
-    line-height: 1.18;
+    font-size: min(7.9vw, 2.6rem);
+    line-height: 1.24;
   }
 
   .mv-servicios li p {
