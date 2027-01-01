@@ -23,30 +23,27 @@ Optimized to achieve maximum scores in Lighthouse for both mobile and desktop, p
 ## LINK: https://pagespeed.web.dev/analysis/https-www-yeraygarrido-dev/y5u26q9two?hl=es-ES&form_factor=mobile
 ## Tech Stack
 
-- **Core:** React 19 + Vite (No heavy frameworks like Next.js required for this phase to maximize speed).
-- **Styling:** Tailwind CSS v4 for a utility-first, brutalist, and fully responsive design.
-- **Animations:** GSAP (GreenSock) & ScrollTrigger for high-performance timeline and scroll animations without layout thrashing.
-- **I18n:** Custom React Context implementation for seamless English/Spanish/Basque switching without URL parameters or reloads.
-- **Data & API:** Public static XML endpoint available for direct terminal consumption:
+- **Core:** React 19, TypeScript and Vite. Every page is prerendered in Spanish, Basque and English.
+- **Styling:** plain CSS, one typeface and light and dark modes.
+- **Motion:** no animation libraries; scroll-driven code in `src/web/motor`.
+- **Content:** JSON files in `src/data`, checked before every build.
+- **Structured CV**, for the terminal:
   ```bash
-  curl https://yeraygarrido.dev/api/cv.xml
+  curl https://yeraygarrido.dev/cv.xml
   ```
-
-## Roadmap / Upcoming Features
-
-- [ ] Complete the "Projects" section architecture and populate it with case studies.
-- [ ] Implement a dynamic project flow and filtering system.
 
 ## Project Structure
 
 ```plaintext
-├── /public       # Static assets, sitemap, robots.txt, and public XML API
+├── /public        # Static assets, papers and structured CV
+├── /scripts       # Checks, sitemap, prerendering and share images
 ├── /src
-│   ├── /components  # Modular, isolated UI and animation components
-│   ├── /context     # Global state management (Language/I18n)
-│   ├── App.tsx      # Main application layout and lazy-loading boundaries
-│   └── main.tsx     # App entry point
+│   ├── /data      # All the content: one file per project, plus media, journey, photos…
+│   └── /web       # The code that renders it
+└── /api           # Cached usage figures
 ```
+
+Adding a project is adding a file: `npm run proyecto -- my-app "My app"`. See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) (in Spanish).
 
 ## Local Development
 
@@ -54,10 +51,10 @@ Optimized to achieve maximum scores in Lighthouse for both mobile and desktop, p
 
 ```bash
 # Clone the repository
-git clone https://github.com/Garridoparrayeray/yeraygarrido.com.git
+git clone https://github.com/Garridoparrayeray/yeraygarrido.dev.git
 
 # Navigate to the directory
-cd yeraygarrido.com
+cd yeraygarrido.dev
 
 # Install dependencies
 npm install
@@ -90,30 +87,27 @@ Arquitectura optimizada al extremo para lograr puntuaciones perfectas en Lightho
 ## LINK: https://pagespeed.web.dev/analysis/https-www-yeraygarrido-dev/y5u26q9two?hl=es-ES&form_factor=mobile
 ## Stack Tecnológico
 
-- **Núcleo:** React 19 + Vite (sin necesidad de frameworks pesados como Next.js para esta fase).
-- **Estilos:** Tailwind CSS v4 para un diseño de estética brutalista, responsivo y utility-first.
-- **Animaciones:** GSAP (GreenSock) y ScrollTrigger para animaciones de alto rendimiento basadas en línea de tiempo evitando el layout thrashing.
-- **I18n (Internacionalización):** Implementación personalizada con React Context para un cambio fluido entre Inglés/Español/Euskera sin parámetros en la URL.
-- **Datos y API:** Endpoint estático público disponible en `/api/cv.xml` para consumo directo desde terminal:
+- **Base:** React 19, TypeScript y Vite. Cada página se escribe ya hecha en castellano, euskera e inglés.
+- **Estilos:** CSS sin más, una sola letra y modo claro y oscuro.
+- **Movimiento:** sin librerías de animación; el código que sigue al desplazamiento está en `src/web/motor`.
+- **Contenido:** archivos JSON en `src/data`, revisados antes de cada construcción.
+- **CV estructurado**, para la terminal:
   ```bash
-  curl https://yeraygarrido.dev/api/cv.xml
+  curl https://yeraygarrido.dev/cv.xml
   ```
-
-## Próximas implementaciones
-
-- [ ] Desarrollo de la sección de "Proyectos" con casos de estudio detallados.
-- [ ] Implementar un flujo correcto de navegación y filtrado de proyectos.
 
 ## Estructura del Proyecto
 
 ```plaintext
-├── /public       # Activos estáticos, mapa del sitio, robots.txt y la API XML pública
+├── /public        # Archivos estáticos, papers y CV estructurado
+├── /scripts       # Revisión, mapa del sitio, páginas e imágenes para compartir
 ├── /src
-│   ├── /components  # Componentes modulares, aislados de interfaz de usuario y animación
-│   ├── /context     # Gestión del estado global (Idioma/I18n)
-│   ├── App.tsx      # Diseño principal y fronteras de carga diferida (Lazy Loading)
-│   └── main.tsx     # Punto de entrada de la aplicación
+│   ├── /data      # Todo el contenido: un archivo por proyecto, y medios, recorrido, fotos…
+│   └── /web       # El código que lo pinta
+└── /api           # Cifras de uso, guardadas unos minutos
 ```
+
+Añadir un proyecto es añadir un archivo: `npm run proyecto -- mi-app "Mi app"`. Está explicado en [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
 
 ## Instalación y Desarrollo
 
@@ -121,10 +115,10 @@ Arquitectura optimizada al extremo para lograr puntuaciones perfectas en Lightho
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/Garridoparrayeray/yeraygarrido.com.git
+git clone https://github.com/Garridoparrayeray/yeraygarrido.dev.git
 
 # Navegar al directorio
-cd yeraygarrido.com
+cd yeraygarrido.dev
 
 # Instalar dependencias
 npm install

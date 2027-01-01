@@ -1,33 +1,35 @@
-import { PROYECTOS, esProyecto, type Clave } from "./rutas";
-import { FICHAS, ficha } from "./proyectos";
-import { LEGAL } from "./legal";
+import investigacion from "../data/investigacion.json";
+import legal from "../data/legal.json";
+import servicios from "../data/servicios.json";
+import sobre from "../data/sobre.json";
+import { loc, unir } from "./idioma";
+import { APARICIONES } from "./medios";
+import { PROYECTOS, proyecto } from "./proyectos";
+import { EN_MARCHA } from "./recorrido";
+import { pagina } from "./rutas";
+import { SITIO } from "./sitio";
 import { T } from "./textos";
-import { IDIOMA } from "./rutas";
 
 // Título y descripción de cada página, para el navegador, los buscadores y al compartir
-export const cabecera = (clave: Clave): { titulo: string; descripcion: string; nombre: string } => {
-  const con = (nombre: string, descripcion: string, titulo = nombre) => ({ titulo: `${titulo} · Yeray Garrido`, descripcion, nombre });
+const DESCRIPCIONES: Record<string, () => string> = {
+  proyectos: () => `${loc(pagina("proyectos").resumen)}: ${[...PROYECTOS.map((p) => p.nombre), ...EN_MARCHA.map((hito) => loc(hito.titulo))].join(", ")}.`,
+  recorrido: () => `${T.recorrido.entrada} ${SITIO.nombre}, ${SITIO.lugar}.`,
+  medios: () => T.medios.descripcion(unir([...new Set(APARICIONES.map((item) => item.medio))])),
+  investigacion: () => `${T.investigacion.entrada} ${loc(investigacion.nota)}`,
+  servicios: () => `${T.servicios.entrada} ${servicios.map(({ titulo }) => loc(titulo)).join(", ")}. ${SITIO.nombre}.`,
+  "sobre-mi": () => sobre.parrafos.map((texto) => loc(texto)).join(" "),
+  contacto: () => T.contacto.descripcion,
+  legal: () => loc(legal.descripcion),
+};
+
+export const cabecera = (clave: string) => {
+  const con = (nombre: string, descripcion: string, titulo = nombre) => ({ titulo: `${titulo} · ${SITIO.nombre}`, descripcion, nombre });
   if (clave === "inicio") {
-    return { titulo: T.titulo, descripcion: T.descripcion, nombre: "Yeray Garrido" };
+    return { titulo: T.titulo, descripcion: T.descripcion, nombre: SITIO.nombre };
   }
-  if (clave === "contacto") {
-    return con(T.menu.contacto, T.contacto.descripcion);
+  const p = proyecto(clave);
+  if (p) {
+    return con(p.nombre, `${loc(p.lema)} ${loc(p.que)}`, `${p.nombre}, ${loc(p.tipo).toLowerCase()}`);
   }
-  if (clave === "legal") {
-    return con(LEGAL[IDIOMA].titulo, LEGAL[IDIOMA].descripcion);
-  }
-  if (esProyecto(clave)) {
-    const p = ficha(clave);
-    return con(p.nombre, `${p.lema} ${p.que}`, `${p.nombre}, ${p.tipo.toLowerCase()}`);
-  }
-  const nombre = T.secciones[clave][0];
-  const descripciones: Record<string, string> = {
-    proyectos: `${T.secciones.proyectos[1]}: ${PROYECTOS.map((p) => FICHAS[p].nombre).join(", ")}, Pelotazo, noteplus.`,
-    recorrido: `${T.recorrido.entrada} Yeray Garrido, Getxo.`,
-    medios: T.medios.descripcion,
-    investigacion: `${T.investigacion.entrada} ${T.investigacion.nota}`,
-    servicios: `${T.servicios.entrada} ${T.servicios.lista.map(([titulo]) => titulo).join(", ")}. Yeray Garrido.`,
-    "sobre-mi": `${T.sobre.parrafos.join(" ")}`,
-  };
-  return con(nombre, descripciones[clave]);
+  return con(loc(pagina(clave).nombre), DESCRIPCIONES[clave]());
 };

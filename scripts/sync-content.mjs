@@ -16,11 +16,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { CLAVES, IDIOMAS, SITIO, ruta } from "./sitio.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-const SITE_URL = "https://yeraygarrido.dev";
+const SITE_URL = SITIO.url;
 const AUTHOR = {
   name: "Yeray Garrido",
   givenName: "Yeray",
@@ -546,49 +547,18 @@ ${cardsHtml}
 `;
 }
 
-const PAGINAS_WEB = [
-  { ruta: "", prioridad: "1.0", frecuencia: "weekly" },
-  { ruta: "proyectos/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "recorrido/", prioridad: "0.7", frecuencia: "monthly" },
-  { ruta: "medios/", prioridad: "0.8", frecuencia: "weekly" },
-  { ruta: "investigacion/", prioridad: "0.7", frecuencia: "monthly" },
-  { ruta: "servicios/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "sobre-mi/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "contacto/", prioridad: "0.7", frecuencia: "yearly" },
-  { ruta: "plusa/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "bideplus/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "gasolinera-plus/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "ygarchive/", prioridad: "0.8", frecuencia: "monthly" },
-  { ruta: "zalbi/", prioridad: "0.7", frecuencia: "monthly" },
-  { ruta: "galdutakoak/", prioridad: "0.7", frecuencia: "monthly" },
-  { ruta: "legal/", prioridad: "0.3", frecuencia: "yearly" },
-];
-
-const IDIOMAS_WEB = ["es", "eu", "en"];
-
-function direccionWeb(idioma, ruta) {
-  if (idioma === "es") {
-    return `${SITE_URL}/${ruta}`;
-  }
-  return `${SITE_URL}/${idioma}/${ruta}`;
-}
-
+// Las páginas de la web y los proyectos, cada una en sus idiomas (src/data)
 function renderPaginasWeb(todayIso) {
-  return PAGINAS_WEB.flatMap((pagina) =>
-    IDIOMAS_WEB.map((idioma) => {
+  const enlace = (clave, idioma) => `${SITE_URL}${ruta(clave, idioma)}`;
+  return CLAVES.flatMap((clave) =>
+    IDIOMAS.map((idioma) => {
       const alternas = [
-        ...IDIOMAS_WEB.map((otro) => `    <xhtml:link rel="alternate" hreflang="${otro}" href="${direccionWeb(otro, pagina.ruta)}" />`),
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${direccionWeb("es", pagina.ruta)}" />`,
-      ].join(String.fromCharCode(10));
-      return `  <url>
-    <loc>${direccionWeb(idioma, pagina.ruta)}</loc>
-${alternas}
-    <lastmod>${todayIso}</lastmod>
-    <changefreq>${pagina.frecuencia}</changefreq>
-    <priority>${pagina.prioridad}</priority>
-  </url>`;
+        ...IDIOMAS.map((otro) => `    <xhtml:link rel="alternate" hreflang="${otro}" href="${enlace(clave, otro)}" />`),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${enlace(clave, IDIOMAS[0])}" />`,
+      ].join("\n");
+      return `  <url>\n    <loc>${enlace(clave, idioma)}</loc>\n${alternas}\n    <lastmod>${todayIso}</lastmod>\n  </url>`;
     })
-  ).join(String.fromCharCode(10, 10));
+  ).join("\n\n");
 }
 
 function renderSitemapXml(papers, todayIso) {

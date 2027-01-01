@@ -1,0 +1,78 @@
+{
+  "parrafos": [
+    {
+      "es": "Crecí en Romo, en Getxo. El bachillerato no era lo mío; programar, sí.",
+      "eu": "Romon hazi nintzen, Getxon. Batxilergoa ez zen nirea; programatzea, bai.",
+      "en": "I grew up in Romo, in Getxo. School wasn't for me; coding was."
+    },
+    {
+      "es": "En 2025 me hice autónomo y, como no llegaban clientes, me puse a construir. De ahí salieron Bide+, Gasolinera+ y Plusa.",
+      "eu": "2025ean autonomo egin nintzen eta, bezerorik iristen ez zenez, eraikitzen hasi nintzen. Hortik atera ziren Bide+, Gasolinera+ eta Plusa.",
+      "en": "In 2025 I became self-employed and, as no clients came, I started building. That's where Bide+, Gasolinera+ and Plusa came from."
+    }
+  ],
+  "retrato": {
+    "foto": "/img/web/retrato.webp",
+    "alt": {
+      "es": "Yeray Garrido con su cámara de fotos",
+      "eu": "Yeray Garrido bere argazki-kamerarekin",
+      "en": "Yeray Garrido holding a camera"
+    }
+  },
+  "campus": {
+    "foto": "/img/web/urduliz.webp",
+    "alt": {
+      "es": "Yeray Garrido en el campus de 42 Urduliz",
+      "eu": "Yeray Garrido 42 Urdulizeko campusean",
+      "en": "Yeray Garrido at the 42 Urduliz campus"
+    },
+    "pie": {
+      "es": "En 42 Urduliz. Foto: Fundación Telefónica",
+      "eu": "42 Urdulizen. Argazkia: Fundación Telefónica",
+      "en": "At 42 Urduliz. Photo: Fundación Telefónica"
+    }
+  },
+  "estudios": [
+    {
+      "ano": "2021",
+      "texto": {
+        "es": "Fundación EDE. Certificado de desarrollo web, con un 9 de media.",
+        "eu": "Fundación EDE. Web garapeneko ziurtagiria, 9ko batez bestekoarekin.",
+        "en": "Fundación EDE. Web development certificate, with an average grade of 9 out of 10."
+      }
+    },
+    {
+      "ano": "2022",
+      "texto": {
+        "es": "Reciclanet, mi primer trabajo. Y 42 Urduliz, programación en C.",
+        "eu": "Reciclanet, nire lehen lana. Eta 42 Urduliz, C programazioa.",
+        "en": "Reciclanet, my first job. And 42 Urduliz, programming in C."
+      }
+    },
+    {
+      "ano": "2023",
+      "texto": {
+        "es": "Glocalium. Prácticas: dos plugins en PHP y auditorías de seguridad.",
+        "eu": "Glocalium. Praktikak: PHPko bi plugin eta segurtasun-auditoriak.",
+        "en": "Glocalium. Internship: two PHP plugins and security audits."
+      }
+    },
+    {
+      "ano": "2024",
+      "texto": {
+        "es": "CIFP Zornotza. Grado superior de Desarrollo de Aplicaciones Web, en FP dual.",
+        "eu": "CIFP Zornotza. Web Aplikazioen Garapeneko goi-mailako zikloa, LH dualean.",
+        "en": "CIFP Zornotza. Higher degree in Web Application Development, as a dual programme."
+      }
+    },
+    {
+      "ano": "2026",
+      "texto": {
+        "es": "Horión. Módulos de ERP a medida: un cliente de correo, software de gimnasios y gestión industrial.",
+        "eu": "Horión. Neurrirako ERP moduluak: posta-bezero bat, gimnasioetako softwarea eta industria-kudeaketa.",
+        "en": "Horión. Custom ERP modules: an email client, gym software and industrial management."
+      }
+    }
+  ],
+  "archivo": "ygarchive"
+}

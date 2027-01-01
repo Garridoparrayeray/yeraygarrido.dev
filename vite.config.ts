@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
+import { CLAVES, IDIOMAS, SITIO, ruta } from './scripts/sitio.mjs';
 
 /**
  * Serves static sub-directory index.html pages inside public/ (dev) and dist/ (preview),
@@ -45,20 +46,15 @@ function staticSubdirIndexPlugin(): Plugin {
   };
 }
 
-function casosTrayectoPlugin(): Plugin {
-  const rutaCaso = /^\/(?:(?:eu|en)\/)?(?:bideplus|gasolinera-plus|plusa|ygarchive|zalbi|galdutakoak|proyectos|recorrido|medios|investigacion|servicios|sobre-mi|contacto|legal)\/?$/;
-  const rutaInicio = /^\/(?:eu|en)\/?$/;
+// En desarrollo, cada página de src/data se sirve con su plantilla: index.html la portada y caso.html las demás
+function paginasPlugin(): Plugin {
+  const plantillas = new Map(CLAVES.flatMap((clave) => IDIOMAS.map((idioma) => [ruta(clave, idioma), clave === 'inicio' ? '/index.html' : '/caso.html'] as const)));
   return {
-    name: 'casos-trayecto',
+    name: 'paginas',
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        const ruta = (req.url || '/').split('?')[0];
-        if (rutaCaso.test(ruta)) {
-          req.url = '/caso.html';
-        }
-        if (rutaInicio.test(ruta)) {
-          req.url = '/index.html';
-        }
+        const pedida = (req.url || '/').split('?')[0].replace(/\/?$/, '/');
+        req.url = plantillas.get(pedida) || req.url;
         next();
       });
     },
@@ -69,9 +65,12 @@ export default defineConfig(() => {
   return {
     plugins: [
       staticSubdirIndexPlugin(),
-      casosTrayectoPlugin(),
+      paginasPlugin(),
       react(),
     ],
+    define: {
+      __ANO__: new Date().getFullYear(),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -97,14 +96,14 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       proxy: {
         '/api/uso': {
-          target: 'https://plusa.es',
+          target: SITIO.plusa.api,
           changeOrigin: true,
-          rewrite: (ruta: string) => ruta.replace(/^\/api\/uso\?app=([a-z-]+).*$/, '/api/public/apps/$1/uso'),
+          rewrite: (pedida: string) => pedida.replace(/^\/api\/uso\?app=([a-z-]+).*$/, '/apps/$1/uso'),
         },
         '/bide-api': {
           target: 'https://www.bideplus.eus',
           changeOrigin: true,
-          rewrite: (ruta: string) => ruta.replace(/^\/bide-api/, '/api'),
+          rewrite: (pedida: string) => pedida.replace(/^\/bide-api/, '/api'),
         },
       },
     },

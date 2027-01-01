@@ -1,0 +1,19 @@
+[
+  {
+    "pagina": "bideplus",
+    "sitio": "izquierda"
+  },
+  {
+    "pagina": "gasolinera-plus",
+    "sitio": "derecha"
+  },
+  {
+    "nombre": "Gastro+",
+    "sitio": "abajo",
+    "color": "#e2577c"
+  },
+  {
+    "nombre": "Gastro+ Business",
+    "sitio": "arriba"
+  }
+]

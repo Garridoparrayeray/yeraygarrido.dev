@@ -1,14 +1,13 @@
-import type { Clave } from "./rutas";
+import { FAMILIA, type Sitio } from "../proyectos";
 
 // El punto del logo: una bola que se hace cruz, gira y vuelve a ser bola.
 // La bola y la cruz tienen las mismas doce esquinas, así que pasar de una a otra es moverlas de sitio.
 type Par = [number, number];
 export const PUNTO = { x: 1924.7, y: -73.9, r: 89.9 };
 
-// Cada proyecto lleva el punto de su color, como en sus logos (public/img/logos/yg-*.svg). Plusa lleva los cuatro.
-export const COLORES: Partial<Record<Clave, string>> = { bideplus: "#3fb68b", "gasolinera-plus": "#ff7a1a", galdutakoak: "#355bff" };
-// Las cuatro apps de Plusa, desde arriba y en el sentido del reloj. La primera es blanca o negra, según el fondo.
-export const COLORES_PLUSA = ["currentColor", "#ff7a1a", "#e2577c", "#3fb68b"];
+// Los colores de la familia, desde arriba y en el sentido del reloj. La pieza sin color propio es blanca o negra, según el fondo.
+const GIRO: Sitio[] = ["arriba", "derecha", "abajo", "izquierda"];
+export const COLORES_FAMILIA = GIRO.map((sitio) => FAMILIA.find((pieza) => pieza.sitio === sitio)!.color);
 
 const gira = ([x, y]: Par): Par => [-y, x];
 const mezcla = (a: Par, b: Par, t: number): Par => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];

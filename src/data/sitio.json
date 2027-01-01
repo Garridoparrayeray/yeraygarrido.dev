@@ -1,0 +1,81 @@
+{
+  "nombre": "Yeray Garrido",
+  "lugar": "Getxo",
+  "url": "https://yeraygarrido.dev",
+  "correo": "garridoparrayeraytx@gmail.com",
+  "idiomas": [
+    {
+      "codigo": "es",
+      "nombre": "Castellano",
+      "region": "es_ES",
+      "miles": ".",
+      "porcentaje": "{n} %",
+      "y": "y"
+    },
+    {
+      "codigo": "eu",
+      "nombre": "Euskara",
+      "region": "eu_ES",
+      "miles": ".",
+      "porcentaje": "% {n}",
+      "y": "eta"
+    },
+    {
+      "codigo": "en",
+      "nombre": "English",
+      "region": "en_GB",
+      "miles": ",",
+      "porcentaje": "{n} %",
+      "y": "and"
+    }
+  ],
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "enlace": "https://www.linkedin.com/in/yeray-garrido",
+      "usuario": "yeray-garrido",
+      "enContacto": true
+    },
+    {
+      "nombre": "GitHub",
+      "enlace": "https://github.com/Garridoparrayeray"
+    },
+    {
+      "nombre": "ORCID",
+      "enlace": "https://orcid.org/0009-0008-0459-0294"
+    }
+  ],
+  "apoyo": [
+    {
+      "nombre": {
+        "es": "Invítame a un café",
+        "eu": "Gonbidatu nazazu kafe batera",
+        "en": "Buy me a coffee"
+      },
+      "enlace": "https://buy.stripe.com/28E3cv7ou1F04S0ekI9IQ00?client_reference_id=portfolio"
+    },
+    {
+      "nombre": "Ko-fi",
+      "enlace": "https://ko-fi.com/ygarrido"
+    }
+  ],
+  "cv": "/CV_YerayGarrido_{idioma}.pdf",
+  "plusa": {
+    "api": "https://plusa.es/api/public",
+    "app": "yeraygarrido-dev",
+    "calendario": "yeraygarrido-dev"
+  },
+  "enlacesAntiguos": {
+    "#parada-1": "recorrido",
+    "#parada-2": "recorrido",
+    "#parada-3": "galdutakoak",
+    "#parada-4": "recorrido",
+    "#parada-5": "bideplus",
+    "#gasolinera": "gasolinera-plus",
+    "#parada-6": "plusa",
+    "#parada-7": "investigacion",
+    "#medios": "medios",
+    "#parada-8": "servicios",
+    "#contacto": "contacto"
+  }
+}

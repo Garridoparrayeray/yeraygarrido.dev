@@ -1,0 +1,82 @@
+[
+  {
+    "titulo": {
+      "es": "Webs",
+      "eu": "Webak",
+      "en": "Websites"
+    },
+    "texto": {
+      "es": "Cargan al momento y las actualizas tú, sin tocar código.",
+      "eu": "Berehala kargatzen dira eta zuk eguneratzen dituzu, kodea ukitu gabe.",
+      "en": "They load at once and you update them yourself, with no code."
+    },
+    "enlace": {
+      "texto": {
+        "es": "Así es la de Zalbi",
+        "eu": "Horrelakoa da Zalbirena",
+        "en": "See the one for Zalbi"
+      },
+      "pagina": "zalbi"
+    }
+  },
+  {
+    "titulo": {
+      "es": "Apps",
+      "eu": "Appak",
+      "en": "Apps"
+    },
+    "texto": {
+      "es": "Desde el primer boceto hasta Google Play, con gente usándola de verdad.",
+      "eu": "Lehen zirriborrotik Google Playra, jendeak benetan erabiltzeko.",
+      "en": "From the first sketch to Google Play, with real people using them."
+    },
+    "enlace": {
+      "texto": {
+        "es": "Así nació Gasolinera+",
+        "eu": "Horrela sortu zen Gasolinera+",
+        "en": "How Gasolinera+ started"
+      },
+      "pagina": "gasolinera-plus"
+    }
+  },
+  {
+    "titulo": {
+      "es": "Programas de empresa",
+      "eu": "Enpresa-programak",
+      "en": "Business software"
+    },
+    "texto": {
+      "es": "El que tu equipo necesita y no encuentra hecho. En Horión hago módulos de ERP a medida.",
+      "eu": "Zure taldeak behar duena eta eginda aurkitzen ez duena. Horiónen ERP moduluak egiten ditut, neurrira.",
+      "en": "What your team needs and can't find ready-made. At Horión I build custom ERP modules."
+    },
+    "enlace": {
+      "texto": {
+        "es": "Así es el de Bermeo",
+        "eu": "Horrelakoa da Bermeokoa",
+        "en": "See the one for Bermeo"
+      },
+      "pagina": "galdutakoak"
+    }
+  },
+  {
+    "titulo": {
+      "es": "Juegos",
+      "eu": "Jokoak",
+      "en": "Games"
+    },
+    "texto": {
+      "es": "El primero se llama Pelotazo y está en marcha.",
+      "eu": "Lehenengoak Pelotazo du izena, eta martxan dago.",
+      "en": "The first one is called Pelotazo and it's under way."
+    },
+    "enlace": {
+      "texto": {
+        "es": "Ver lo que viene",
+        "eu": "Datorrena ikusi",
+        "en": "See what's next"
+      },
+      "pagina": "recorrido"
+    }
+  }
+]

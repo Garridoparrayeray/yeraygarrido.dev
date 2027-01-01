@@ -82,8 +82,8 @@ nav > a[aria-current] { background-size: 100% 1.5px; }
 #marca svg { display: block; width: 78px; overflow: visible; }
 #marca .bola { fill: var(--punto, var(--arena)); transition: fill .3s, opacity .3s; }
 #marca .cuatro { opacity: 0; transition: opacity .3s; }
-#marca[data-de="plusa"] .bola { opacity: 0; }
-#marca[data-de="plusa"] .cuatro { opacity: 1; }
+#marca[data-familia="true"] .bola { opacity: 0; }
+#marca[data-familia="true"] .cuatro { opacity: 1; }
 #menu { display: none; }
 #cabecera nav { display: flex; gap: clamp(16px, 2.3vw, 34px); margin-left: auto; font-weight: 550; font-size: 17px; }
 #cabecera nav a { padding: 10px 0; white-space: nowrap; }
@@ -275,17 +275,18 @@ a .signo, .pro .signo { transition: rotate .8s var(--sale); }
 .testigo img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 20%; clip-path: circle(0 at 50% 50%); transition: clip-path .01s .8s; }
 .testigo img.on { z-index: 1; clip-path: circle(75% at 50% 50%); transition: clip-path .8s var(--sale); }
 .suya { display: none; }
-.linea-t { position: relative; padding-left: 58px; }
-.linea-t::before { content: ""; position: absolute; left: 10px; top: 14px; bottom: 0; width: 2px; background: repeating-linear-gradient(var(--gris) 0 7px, transparent 7px 15px); }
-.linea-t .hecho { position: absolute; left: 10px; top: 14px; width: 2px; height: 100%; background: var(--tinta); transform-origin: 50% 0; transform: scaleY(0); }
-.linea-t li:not(.hecho) { position: relative; padding: 0 0 46px; }
-.linea-t li:not(.hecho)::before { content: ""; position: absolute; left: -54px; top: 9px; width: 14px; height: 14px; border-radius: 50%; background: var(--papel); border: 2px solid var(--tinta); }
+/* La línea y sus puntos comparten «--eje»: el centro de la línea, a esa distancia del borde */
+.linea-t { --eje: 11px; --hueco: 58px; position: relative; padding-left: var(--hueco); }
+.linea-t::before { content: ""; position: absolute; left: calc(var(--eje) - 1px); top: 14px; bottom: 0; width: 2px; background: repeating-linear-gradient(var(--gris) 0 7px, transparent 7px 15px); }
+.linea-t .hecho { position: absolute; left: calc(var(--eje) - 1px); top: 14px; width: 2px; height: 100%; background: var(--tinta); transform-origin: 50% 0; transform: scaleY(0); }
+.linea-t li:not(.hecho) { --alto: 0px; position: relative; padding: var(--alto) 0 46px; }
+.linea-t li:not(.hecho)::before { content: ""; position: absolute; left: calc(var(--eje) - var(--hueco)); top: calc(var(--alto) + .75em); translate: -50% -50%; box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; background: var(--papel); border: 2px solid var(--tinta); }
 .linea-t li.fue::before { background: var(--tinta); }
 .linea-t b { font-weight: 500; color: var(--gris); }
 .linea-t strong { display: block; font-weight: 750; font-size: clamp(26px, 2.9vw, 48px); line-height: 1.06; letter-spacing: -.045em; }
 .linea-t p { max-width: 28em; margin-top: 6px; color: color-mix(in srgb, var(--tinta) 82%, transparent); }
-.linea-t li.hoy:not(.hecho) { padding: 22px 0 64px; }
-.linea-t li.hoy:not(.hecho)::before { left: -69px; top: 21px; width: 44px; height: 44px; background: var(--arena); border: 0; animation: late 2.4s ease-in-out infinite; }
+.linea-t li.hoy:not(.hecho) { --alto: 22px; padding-bottom: 64px; }
+.linea-t li.hoy:not(.hecho)::before { width: 44px; height: 44px; background: var(--arena); border: 0; animation: late 2.4s ease-in-out infinite; }
 .linea-t li.hoy strong { font-size: clamp(44px, 6vw, 100px); letter-spacing: -.06em; }
 @keyframes late { 50% { scale: 1.16; } }
 
@@ -525,10 +526,9 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .rollo li { height: 62vw; }
   .camino { gap: 54px; }
   .camino > div:first-child { position: static; }
-  .linea-t { padding-left: 44px; }
+  .linea-t { --hueco: 44px; }
   .linea-t li:not(.hecho) { padding-bottom: 36px; }
-  .linea-t li:not(.hecho)::before { left: -40px; top: 8px; }
-  .linea-t li.hoy:not(.hecho)::before { left: -51px; top: 16px; width: 36px; height: 36px; }
+  .linea-t li.hoy:not(.hecho)::before { width: 36px; height: 36px; }
   .emision { height: 128vw; margin: 40px -20px 0; }
   .emision .marco > img { object-position: 88% 50%; }
   .emision h2 { font-size: min(15.4vw, 72px); }

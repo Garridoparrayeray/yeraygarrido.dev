@@ -42,7 +42,8 @@
       "/img/projects/bideplus_mapa_mobile.webp",
       "/img/projects/bideplus_euskotren_mobile.webp",
       "/img/projects/bideplus_renfe_mobile.webp"
-    ]
+    ],
+    "enWeb": false
   },
   {
     "id": "gasolinera-plus",
@@ -82,7 +83,8 @@
       "/img/projects/gasolinera_coche_desktop.webp",
       "/img/projects/gasolinera_mobile.webp",
       "/img/projects/gasolinera_viaje_mobile.webp"
-    ]
+    ],
+    "enWeb": false
   },
   {
     "id": "portfolio-arquitectura",
@@ -120,7 +122,8 @@
       "/img/projects/portfolio_captura.webp",
       "/img/projects/all_proyects_portfolio.webp",
       "/img/projects/mobile_stack_view_portfolio.webp"
-    ]
+    ],
+    "enWeb": false
   },
   {
     "id": "zalbi",
@@ -158,7 +161,8 @@
       "/img/projects/zalbi_captura.webp",
       "/img/projects/zalbi_mobile_img.webp",
       "/img/projects/zalbi_footer_img.webp"
-    ]
+    ],
+    "enWeb": false
   },
   {
     "id": "card-psa-tracker",
@@ -250,7 +254,8 @@
       "/img/projects/archive4.webp",
       "/img/projects/archive5.webp",
       "/img/projects/fto.webp"
-    ]
+    ],
+    "enWeb": false
   },
   {
     "id": "gastroaccess",

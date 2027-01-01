@@ -1,0 +1,177 @@
+{
+  "orden": 2,
+  "grupo": "propio",
+  "nombre": "Gasolinera+",
+  "ano": "2026",
+  "tipo": {
+    "es": "App",
+    "eu": "Appa",
+    "en": "App"
+  },
+  "lema": {
+    "es": "La gasolinera más barata cerca de ti, con los precios oficiales de hoy.",
+    "eu": "Zure inguruko gasolindegirik merkeena, gaurko prezio ofizialekin.",
+    "en": "The cheapest petrol station near you, at today's official prices."
+  },
+  "que": {
+    "es": "Te enseña dónde es más barato repostar, cerca de ti o en mitad de un viaje, y cuánto gasta de verdad tu coche.",
+    "eu": "Erregaia hartzea non den merkeagoa erakusten dizu, zure inguruan edo bidaia baten erdian, eta zure autoak benetan zenbat gastatzen duen.",
+    "en": "It shows you where it's cheapest to fill up, nearby or halfway through a trip, and what your car really uses."
+  },
+  "enlaces": [
+    {
+      "tipo": "abrir",
+      "destino": "https://gasolineraplus.app/"
+    },
+    {
+      "tipo": "play",
+      "destino": "https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus&referrer=utm_source%3Dyeraygarrido%26utm_medium%3Dportfolio"
+    }
+  ],
+  "punto": "#ff7a1a",
+  "fondo": "#ff7a1a",
+  "luz": "#0a0a0c",
+  "foto": "/img/web/grabacion-2.webp",
+  "moviles": [
+    "/img/web/app-gas-lista.webp",
+    "/img/web/app-gas-ruta.webp",
+    "/img/web/app-gas-coche.webp",
+    "/img/web/app-gas-precios.webp"
+  ],
+  "app": {
+    "id": "gasolinera-plus",
+    "visitors": 1920,
+    "visits": 3864
+  },
+  "portada": {
+    "foto": "/img/web/grabacion-2.webp",
+    "alt": {
+      "es": "Yeray Garrido enseña Gasolinera+ en su móvil, delante del cartel de precios",
+      "eu": "Yeray Garrido Gasolinera+ erakusten mugikorrean, prezioen kartelaren aurrean",
+      "en": "Yeray Garrido showing Gasolinera+ on his phone in front of the price board"
+    },
+    "movil": "/img/web/app-gas-lista.webp",
+    "cifra": 0,
+    "enlace": "play"
+  },
+  "cifras": [
+    {
+      "valor": "4",
+      "texto": {
+        "es": "países: España, Portugal, Francia e Italia",
+        "eu": "herrialde: Espainia, Portugal, Frantzia eta Italia",
+        "en": "countries: Spain, Portugal, France and Italy"
+      },
+      "corto": {
+        "es": "países",
+        "eu": "herrialde",
+        "en": "countries"
+      }
+    },
+    {
+      "valor": {
+        "es": "+11.000",
+        "eu": "11.000+",
+        "en": "11,000+"
+      },
+      "texto": {
+        "es": "gasolineras con precio cada día",
+        "eu": "gasolindegi, egunero prezioarekin",
+        "en": "stations priced every day"
+      }
+    }
+  ],
+  "hace": [
+    {
+      "titulo": {
+        "es": "Las más baratas, cerca",
+        "eu": "Merkeenak, hurbil",
+        "en": "The cheapest, nearby"
+      },
+      "texto": {
+        "es": "Lista y mapa en la misma pantalla, por carburante, distancia y horario.",
+        "eu": "Zerrenda eta mapa pantaila berean, erregaiaren, distantziaren eta ordutegiaren arabera.",
+        "en": "List and map on the same screen, by fuel, distance and opening hours."
+      },
+      "pantalla": "/img/web/app-gas-lista.webp"
+    },
+    {
+      "titulo": {
+        "es": "Dónde parar en tu ruta",
+        "eu": "Non gelditu bidean",
+        "en": "Where to stop on your route"
+      },
+      "texto": {
+        "es": "Pones origen y destino, eliges si evitar peajes y ves las más baratas del camino.",
+        "eu": "Jatorria eta helmuga sartu, ordainsariak saihestu nahi dituzun aukeratu eta bideko merkeenak ikusten dituzu.",
+        "en": "Enter start and destination, choose whether to avoid tolls and see the cheapest along the way."
+      },
+      "pantalla": "/img/web/app-gas-ruta.webp"
+    },
+    {
+      "titulo": {
+        "es": "Lo que gasta tu coche",
+        "eu": "Zure autoak gastatzen duena",
+        "en": "What your car uses"
+      },
+      "texto": {
+        "es": "Apuntas los repostajes y te da el consumo real, el coste por kilómetro y el gasto del mes.",
+        "eu": "Hornikuntzak idatzi eta benetako kontsumoa, kilometroko kostua eta hileko gastua ematen dizkizu.",
+        "en": "Log your fill-ups and get real consumption, cost per kilometre and monthly spend."
+      },
+      "pantalla": "/img/web/app-gas-coche.webp"
+    },
+    {
+      "titulo": {
+        "es": "Cómo va el precio",
+        "eu": "Prezioa nola doan",
+        "en": "How prices are moving"
+      },
+      "texto": {
+        "es": "El histórico de cada carburante y la media de cada provincia.",
+        "eu": "Erregai bakoitzaren historikoa eta probintzia bakoitzeko batez bestekoa.",
+        "en": "The history of each fuel and the average for each province."
+      },
+      "pantalla": "/img/web/app-gas-precios.webp"
+    }
+  ],
+  "nace": [
+    {
+      "titulo": {
+        "es": "El problema",
+        "eu": "Arazoa",
+        "en": "The problem"
+      },
+      "texto": {
+        "es": "Buscar gasolina barata solía ser abrir una app lenta, con anuncios o con precios viejos.",
+        "eu": "Gasolina merkea bilatzeko, app motel bat ireki behar izaten zen, iragarkiekin edo prezio zaharrekin.",
+        "en": "Finding cheap petrol used to mean opening a slow app, full of ads or with old prices."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo que hice",
+        "eu": "Egin nuena",
+        "en": "What I did"
+      },
+      "texto": {
+        "es": "Mientras Bide+ crecía, usé la misma forma de trabajar: datos oficiales, respuesta rápida y tus datos en tu móvil.",
+        "eu": "Bide+ hazten ari zen bitartean, lan egiteko modu bera erabili nuen: datu ofizialak, erantzun azkarra eta zure datuak zure mugikorrean.",
+        "en": "While Bide+ was growing, I used the same way of working: official data, quick answers and your data on your phone."
+      }
+    },
+    {
+      "titulo": {
+        "es": "En qué quedó",
+        "eu": "Zertan geratu zen",
+        "en": "Where it got to"
+      },
+      "texto": {
+        "es": "Está en Google Play y la contó el diario francés Sud Ouest.",
+        "eu": "Google Playn dago, eta Sud Ouest egunkari frantsesak kontatu zuen.",
+        "en": "It's on Google Play, and the French daily Sud Ouest told its story."
+      }
+    }
+  ],
+  "schema": "https://gasolineraplus.app/#app"
+}

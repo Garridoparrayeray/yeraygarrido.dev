@@ -8,18 +8,53 @@
 
 ## 0. La web de 2027: qué se cambia y dónde
 
-La web vive en `src/web/`. Lo que cambias tú está en archivos de datos, sin tocar código:
+Todo el contenido está en `src/data/`. El código de `src/web/` solo lo pinta: añadir o quitar algo es cambiar un archivo de datos.
 
-| Qué | Dónde |
+| Quiero… | Toco… |
 |---|---|
-| **Fotos de «Sobre mí»** | `src/data/fotos.json`. Copia la foto a `public/img/web/` y añade un bloque con `imagen`, `forma` (`ancha`, `alta` o `cuadrada`), `pie` y, si no es tuya, `credito`. Con `"portada": true` sale en el carrete de la portada en vez de en «Sobre mí». Se colocan solas, haya tres o veinte. |
-| **Recorrido y lo que viene** | `src/data/recorrido.json`. `"estado": "marcha"` es lo que estás haciendo; cuando salga, quita el estado y pon `cuando`. Solo puede haber un `"estado": "hoy"`. Con `foto` (y `credito`), esa imagen acompaña a ese momento. |
-| **Medios** | `npm run medio` (ver «Medios», al final). |
-| **Páginas de proyecto** | `src/web/proyectos.ts` |
-| **Resto de textos, en los tres idiomas** | `src/web/textos.ts` |
-| **Huecos del calendario** | En plusa.es → Agenda → `yeraygarrido-dev` |
+| **Añadir un proyecto** | `npm run proyecto -- pelotazo "Pelotazo"`, relleno el archivo que crea, `npm run compartir` y listo |
+| **Quitar un proyecto** | Borro su archivo de `src/data/proyectos/`. Si algo lo enlazaba, `npm run revisar` dice dónde |
+| **Cambiar un proyecto** | `src/data/proyectos/<dirección>.json`: textos, cifras, pantallas, colores y orden |
+| **Destacarlo en la portada** | Le pongo `portada` en su archivo (foto, móvil, qué cifra y qué enlace). Sin `portada`, no sale |
+| **Añadir una aparición en medios** | `npm run medio` (ver «Medios», al final) |
+| **El recorrido y lo que viene** | `src/data/recorrido.json`. `"estado": "marcha"` es lo que estoy haciendo; cuando salga, quito el estado y pongo `cuando`. Solo puede haber un `"estado": "hoy"` |
+| **Las fotos mías** | `src/data/fotos.json`: `imagen`, `forma` (`ancha`, `alta` o `cuadrada`) y `pie`. Con `"portada": true` van al carrete de la portada |
+| **Las apps del logo de Plusa** | `src/data/familia.json`: una por sitio. Con `pagina` coge el nombre y el color de su proyecto; sin ella sale «Próximamente» |
+| **Para qué me escriben** | `src/data/contacto.json`. Con `"muestra": "calendario"` sale la agenda y con `"correo"` solo se pide el correo. Se enlaza así: `/contacto/#prensa` |
+| **Lo que ofrezco** | `src/data/servicios.json` |
+| **Sobre mí, estudios y trabajo** | `src/data/sobre.json` |
+| **El titular y la foto de entrada** | `src/data/portada.json` |
+| **Las barras de Investigación** | `src/data/investigacion.json`. Los trabajos salen de `papers.json`, con su título corto en `enWeb` |
+| **El menú y los nombres de las páginas** | `src/data/paginas.json`. Con `"menu": true` va arriba |
+| **Correo, redes, apoyo, idiomas** | `src/data/sitio.json` |
+| **Botones y avisos** | `src/web/textos.ts` |
+| **Huecos del calendario** | plusa.es → Agenda → `yeraygarrido-dev` |
 
-Los usuarios y visitas al mes salen de Plusa. `api/uso.js` guarda la respuesta diez minutos para que un pico de visitas no llegue al servidor. Si cambias títulos o fotos, `node scripts/imagenes-compartir.mjs` rehace las imágenes que salen al compartir un enlace.
+**Un texto** es `{ "es": "…", "eu": "…", "en": "…" }`, o una sola cadena si es igual en los tres idiomas. **Una foto** se copia a `public/img/web/` y se escribe con su ruta entera: `/img/web/parada.webp`. Como el navegador las guarda un año, una foto cambiada tiene que llevar otro nombre.
+
+`npm run revisar` comprueba que no falte un idioma, una foto, una página enlazada ni una imagen para compartir. Se ejecuta solo antes de cada construcción: si algo falta, no se publica y dice el archivo y el campo.
+
+**Añadir una página que no sea un proyecto:** una entrada en `paginas.json`, su componente en `src/web/paginas/`, una línea en `paginas/index.ts` y su descripción en `cabeceras.ts`.
+
+**Añadir un idioma:** en `sitio.json`, en `textos.ts` y en cada texto de `src/data`. `npm run revisar` va diciendo lo que queda.
+
+Los usuarios y visitas al mes salen de Plusa por el `app.id` de cada proyecto, y los totales se suman solos. `api/uso.js` guarda la respuesta diez minutos para que un pico de visitas no llegue al servidor.
+
+### El código, por encima
+
+```
+src/web/
+  idioma.ts  rutas.ts  sitio.ts  proyectos.ts  recorrido.ts  medios.ts   leen src/data
+  paginas/       una página por archivo; index.ts dice cuál pinta cada una
+  logo/          el YG, su punto y el logo de Plusa
+  motor/         lo que se mueve: la entrada, la cruz, el telón y el carrete
+  piezas.tsx     fotos, enlaces, móviles y pie, compartidos por todas
+  Carta.tsx  Reserva.tsx  Directo.tsx  Visor.tsx  Tema.tsx
+scripts/
+  sitio.mjs      lee src/data para los guiones y para Vite
+  revisar.mjs    avisa de lo que falta
+  prerender.mjs  escribe cada página en cada idioma
+```
 
 Las secciones 1 a 4 describen versiones anteriores de la web.
 
@@ -361,6 +396,6 @@ Para añadir una aparición **no hace falta tocar código ni usar IA**:
 npm run medio
 ```
 
-Te va preguntando tipo, medio, fecha, título, resumen, enlace y foto, y lo guarda en `src/data/medios.json`. Solo el título en castellano es obligatorio: si dejas vacío el euskera o el inglés, se usa el castellano. La foto se copia a `public/img/medios/`. La página se ordena sola: la tele arriba y a pantalla completa, la prensa con su titular en grande y las redes al final. Si pones el titular tal como salió (`titular`), el trozo de `resalta` sale subrayado y `traduccion` va debajo. El día de la emisión pone «Hoy», y la víspera «Mañana». Para publicar: `git add -A && git commit -m "Nueva aparición en medios" && git push`.
+Te va preguntando tipo, medio, fecha, título, titular, enlace y foto, y lo guarda en `src/data/medios.json`. Solo el título en castellano es obligatorio: si dejas vacío el euskera o el inglés, se usa el castellano. La foto se copia a `public/img/medios/`. La página se ordena sola: la tele arriba y a pantalla completa, la prensa con su titular en grande y las redes al final. Si pones el titular tal como salió (`titular`), el trozo de `resalta` sale subrayado y `traduccion` va debajo. El día de la emisión pone «Hoy», y la víspera «Mañana». Para publicar: `git add -A && git commit -m "Nueva aparición en medios" && git push`.
 
 A mano también vale: añade un objeto a `src/data/medios.json` con `tipo` (`tv`, `prensa`, `podcast`, `charla` o `redes`), `medio`, `fecha` (`AAAA-MM-DD`), `titulo`, y opcionalmente `resumen`, `enlace`, `imagen` (ruta que empieza por `/img/`), `credito` `producto` (`gasolinera-plus`: además sale como "Salió en…" dentro del capítulo de esa app) y `destacado` (`true`: sale grande aunque haya algo más reciente). Las de tipo `redes` (Instagram, etc.) salen en la sección de medios pero no en la franja "Salió en…" de la portada. `titulo` y `resumen` pueden ser un texto o `{ "es": "", "eu": "", "en": "" }`. Si se queda sin ninguna aparición, la sección desaparece sola.

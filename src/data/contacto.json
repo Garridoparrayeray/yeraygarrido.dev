@@ -1,0 +1,68 @@
+[
+  {
+    "id": "saludo",
+    "texto": {
+      "es": "Para saludar",
+      "eu": "Agurtzeko",
+      "en": "Just saying hi"
+    }
+  },
+  {
+    "id": "reunion",
+    "texto": {
+      "es": "Una reunión",
+      "eu": "Bilera bat",
+      "en": "A meeting"
+    },
+    "muestra": "calendario"
+  },
+  {
+    "id": "web",
+    "texto": {
+      "es": "Una web",
+      "eu": "Web bat",
+      "en": "A website"
+    }
+  },
+  {
+    "id": "app",
+    "texto": {
+      "es": "Una app",
+      "eu": "App bat",
+      "en": "An app"
+    }
+  },
+  {
+    "id": "programa",
+    "texto": {
+      "es": "Un programa de empresa",
+      "eu": "Enpresa-programa bat",
+      "en": "Business software"
+    }
+  },
+  {
+    "id": "juego",
+    "texto": {
+      "es": "Un juego",
+      "eu": "Joko bat",
+      "en": "A game"
+    }
+  },
+  {
+    "id": "prensa",
+    "texto": {
+      "es": "Prensa",
+      "eu": "Prentsa",
+      "en": "Press"
+    }
+  },
+  {
+    "id": "aviso",
+    "texto": {
+      "es": "Avísame de lo nuevo",
+      "eu": "Abisatu berriez",
+      "en": "Tell me what's new"
+    },
+    "muestra": "correo"
+  }
+]
