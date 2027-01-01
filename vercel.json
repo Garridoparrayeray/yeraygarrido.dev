@@ -11,8 +11,8 @@
       "permanent": true
     },
     {
-      "source": "/es/:ruta*",
-      "destination": "/:ruta*",
+      "source": "/es/(.*)",
+      "destination": "/$1",
       "permanent": true
     }
   ],
