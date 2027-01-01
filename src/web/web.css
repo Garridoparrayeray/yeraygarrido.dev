@@ -486,7 +486,8 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .rueda, .casa-plusa > div:first-child { grid-template-columns: minmax(0, 1fr); }
   .rueda { gap: 44px; }
   .rueda button { max-width: 78vw; }
-  .rueda strong { font-size: 30px; }
+  .rueda strong { font-size: min(6.5vw, 30px); }
+  .rueda li > * { gap: 12px; }
   .casa-plusa { padding: 74px 20px 64px; margin-bottom: 84px; }
   .casa-plusa > div:first-child { margin-bottom: 44px; }
   .casa-plusa h2 { grid-row: auto; margin-bottom: 18px; }
@@ -525,6 +526,8 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .apar { gap: 44px; }
   .barras li { grid-template-columns: minmax(0, 1fr); }
   .fotos .alta, .fotos .cuadrada { flex-basis: 40%; }
+  .fotos figure { flex-grow: 1; }
+  .fotos .alta .marco { aspect-ratio: 1; }
   .barras i { height: 64px; font-size: 27px; padding-right: 9px; }
   .yo .marco { order: -1; aspect-ratio: 1; }
   .escribe, .hablarlo { grid-template-columns: minmax(0, 1fr); }

@@ -179,7 +179,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         tipo: "Marca y lanzador",
         lema: "La casa de mis apps: una marca, un lanzador y un panel para cuidar de todas.",
         que: "Reúne en un solo icono las apps que usas y los atajos que más miras. Por detrás tiene un panel privado desde el que las llevo todas.",
-        cifras: [["3", "apps publicadas"], ["1", "en camino"]],
+        cifras: [["2", "apps publicadas"], ["2", "en camino"]],
         hace: [
           ["Solo lo que usas", "Marcas las apps que quieres llevar y el logo enciende sus piezas."],
           ["Directo a tu pantalla", "Guardas atajos a lo que más miras: tu parada, tus avisos o el mapa de precios."],
@@ -188,14 +188,14 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["El problema", "Bide+ y Gasolinera+ ya estaban en marcha, cada una por su lado."],
           ["Lo que hice", "Una sola marca, las mismas reglas para todas y un único sitio para cuidarlas."],
-          ["Lo siguiente", "Gastro+ ya está abierta: busca bares y restaurantes de Euskadi accesibles, sin gluten o con horas tranquilas. Ahora viene Gastro+ Business, para los locales."],
+          ["Lo siguiente", "Próximamente, Gastro+: bares y restaurantes de Euskadi accesibles, sin gluten o con horas tranquilas. Y Gastro+ Business, para los locales."],
         ],
       },
       eu: {
         tipo: "Marka eta abiarazlea",
         lema: "Nire appen etxea: marka bat, abiarazle bat eta denak zaintzeko panel bat.",
         que: "Erabiltzen dituzun appak eta gehien begiratzen dituzun lasterbideak ikono bakar batean biltzen ditu. Atzean panel pribatu bat du, handik eramaten ditut denak.",
-        cifras: [["3", "app argitaratuta"], ["1", "bidean"]],
+        cifras: [["2", "app argitaratuta"], ["2", "bidean"]],
         hace: [
           ["Erabiltzen duzuna bakarrik", "Eraman nahi dituzun appak markatzen dituzu, eta logoak haien piezak pizten ditu."],
           ["Zuzenean zure pantailara", "Gehien begiratzen duzunerako lasterbideak gordetzen dituzu: zure geltokia, zure abisuak edo prezioen mapa."],
@@ -204,14 +204,14 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["Arazoa", "Bide+ eta Gasolinera+ martxan zeuden jada, bakoitza bere aldetik."],
           ["Egin nuena", "Marka bakarra, arau berak denentzat eta denak zaintzeko leku bakarra."],
-          ["Hurrengoa", "Gastro+ zabalik dago jada: Euskadiko taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak bilatzeko. Orain Gastro+ Business dator, lokalentzat."],
+          ["Hurrengoa", "Laster, Gastro+: Euskadiko taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak. Eta Gastro+ Business, lokalentzat."],
         ],
       },
       en: {
         tipo: "Brand and launcher",
         lema: "The home of my apps: one brand, one launcher and one panel to look after them all.",
         que: "It gathers the apps you use and the shortcuts you check most behind a single icon. Behind the scenes, a private panel lets me run them all.",
-        cifras: [["3", "apps live"], ["1", "on the way"]],
+        cifras: [["2", "apps live"], ["2", "on the way"]],
         hace: [
           ["Only what you use", "Pick the apps you want to carry and the logo lights up their pieces."],
           ["Straight to your screen", "Save shortcuts to what you check most: your stop, your alerts or the price map."],
@@ -220,7 +220,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["The problem", "Bide+ and Gasolinera+ were already running, each on its own."],
           ["What I did", "One brand, the same rules for all of them and a single place to look after them."],
-          ["What's next", "Gastro+ is already open: it finds bars and restaurants in the Basque Country that are accessible, gluten-free or have quiet hours. Next comes Gastro+ Business, for the venues."],
+          ["What's next", "Coming soon, Gastro+: bars and restaurants in the Basque Country that are accessible, gluten-free or have quiet hours. And Gastro+ Business, for the venues."],
         ],
       },
     },
@@ -232,28 +232,28 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
     fondo: "#d5c6b1",
     web: "web-archivo-tira",
     movil: "app-archivo",
-    mas: ["mia-tigre-bosteza", "mia-elefantes"],
+    mas: ["mia-tigre-bosteza", "mia-petirrojo", "mia-macaon", "mia-elefantes"],
     enlaces: [{ tipo: "visitar", destino: "https://archive.yeraygarrido.dev/" }],
     siguiente: "zalbi",
     textos: {
       es: {
         tipo: "Fotografía",
         lema: "Mi archivo de fotografía, hecho desde cero.",
-        que: "Mis fotos de fauna, naturaleza y calle. En el ordenador se recorren como una tira de negativos; en el móvil, como un carrete.",
+        que: "Mis fotos de animales, coches, motos y macro. En el ordenador se recorren como una tira de negativos; en el móvil, como un carrete.",
         cifras: [],
         nace: [["Por qué", "Empecé a hacer fotos buscando calma. Quería un sitio propio donde volver a ellas."]],
       },
       eu: {
         tipo: "Argazkilaritza",
         lema: "Nire argazki-artxiboa, hutsetik egina.",
-        que: "Faunaren, naturaren eta kalearen nire argazkiak. Ordenagailuan negatibo-zerrenda bat bezala ikusten dira; mugikorrean, karrete bat bezala.",
+        que: "Animalien, autoen, motoen eta makroaren nire argazkiak. Ordenagailuan negatibo-zerrenda bat bezala ikusten dira; mugikorrean, karrete bat bezala.",
         cifras: [],
         nace: [["Zergatik", "Lasaitasun bila hasi nintzen argazkiak egiten. Haietara itzultzeko leku propio bat nahi nuen."]],
       },
       en: {
         tipo: "Photography",
         lema: "My photography archive, built from scratch.",
-        que: "My photos of wildlife, nature and streets. On a computer you browse them like a strip of negatives; on a phone, like a roll of film.",
+        que: "My photos of animals, cars, motorbikes and macro. On a computer you browse them like a strip of negatives; on a phone, like a roll of film.",
         cifras: [],
         nace: [["Why", "I started taking photos looking for calm. I wanted a place of my own to come back to them."]],
       },

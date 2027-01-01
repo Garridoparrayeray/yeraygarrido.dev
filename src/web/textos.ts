@@ -36,7 +36,7 @@ const es = {
     verServicios: "Ver qué hago",
     escribirme: "Escribirme",
   },
-  proyectos: { mios: "Mis productos", otros: "Para otros", marcha: "En marcha", mas: "Otras cosas que he hecho", alMes: "al mes", pronto: "Pronto", nueva: "Nueva", gastro: "Bares y restaurantes", codigo: "Código" },
+  proyectos: { mios: "Mis productos", otros: "Para otros", marcha: "En marcha", mas: "Otras cosas que he hecho", alMes: "al mes", pronto: "Próximamente", codigo: "Código" },
   visor: { titulo: "Foto ampliada", anterior: "Foto anterior", siguiente: "Foto siguiente" },
   plusa: { texto: "La casa de mis apps. Cada pieza del logo es una de ellas.", girar: "Girar el logo de Plusa", ver: "Conocer Plusa" },
   ficha: {
@@ -112,7 +112,7 @@ const es = {
       ["2026", "Horión. Módulos de ERP a medida: un cliente de correo, software de gimnasios y gestión industrial."],
     ],
     fotosTitulo: "Cuando no programo",
-    fotos: "Hago fotos de fauna, naturaleza y calle.",
+    fotos: "Hago fotos: animales, coches, motos y cosas muy pequeñas.",
     verFotos: "Ver YGArchive",
   },
   contacto: {
@@ -174,7 +174,7 @@ const eu: Textos = {
     verServicios: "Zer egiten dudan ikusi",
     escribirme: "Idatzi niri",
   },
-  proyectos: { mios: "Nire produktuak", otros: "Besteentzat", marcha: "Martxan", mas: "Egin ditudan beste gauza batzuk", alMes: "hilean", pronto: "Laster", nueva: "Berria", gastro: "Tabernak eta jatetxeak", codigo: "Kodea" },
+  proyectos: { mios: "Nire produktuak", otros: "Besteentzat", marcha: "Martxan", mas: "Egin ditudan beste gauza batzuk", alMes: "hilean", pronto: "Laster", codigo: "Kodea" },
   visor: { titulo: "Argazkia handituta", anterior: "Aurreko argazkia", siguiente: "Hurrengo argazkia" },
   plusa: { texto: "Nire appen etxea. Logoaren pieza bakoitza haietako bat da.", girar: "Plusaren logoa biratu", ver: "Plusa ezagutu" },
   ficha: {
@@ -250,7 +250,7 @@ const eu: Textos = {
       ["2026", "Horión. Neurrirako ERP moduluak: posta-bezero bat, gimnasioetako softwarea eta industria-kudeaketa."],
     ],
     fotosTitulo: "Programatzen ez dudanean",
-    fotos: "Faunaren, naturaren eta kalearen argazkiak egiten ditut.",
+    fotos: "Argazkiak egiten ditut: animaliak, autoak, motoak eta gauza oso txikiak.",
     verFotos: "YGArchive ikusi",
   },
   contacto: {
@@ -310,7 +310,7 @@ const en: Textos = {
     verServicios: "See what I do",
     escribirme: "Write to me",
   },
-  proyectos: { mios: "My products", otros: "For others", marcha: "Under way", mas: "Other things I have made", alMes: "a month", pronto: "Soon", nueva: "New", gastro: "Bars and restaurants", codigo: "Code" },
+  proyectos: { mios: "My products", otros: "For others", marcha: "Under way", mas: "Other things I have made", alMes: "a month", pronto: "Coming soon", codigo: "Code" },
   visor: { titulo: "Enlarged photo", anterior: "Previous photo", siguiente: "Next photo" },
   plusa: { texto: "The home of my apps. Each piece of the logo is one of them.", girar: "Spin the Plusa logo", ver: "Meet Plusa" },
   ficha: {
@@ -386,7 +386,7 @@ const en: Textos = {
       ["2026", "Horión. Custom ERP modules: an email client, gym software and industrial management."],
     ],
     fotosTitulo: "When I'm not coding",
-    fotos: "I photograph wildlife, nature and streets.",
+    fotos: "I take photos: animals, cars, motorbikes and very small things.",
     verFotos: "See YGArchive",
   },
   contacto: {
