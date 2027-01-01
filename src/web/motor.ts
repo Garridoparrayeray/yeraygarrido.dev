@@ -1,4 +1,5 @@
-import { PUNTO } from "./piezas";
+import type { Clave } from "./rutas";
+import { COLORES, PUNTO, trazo } from "./punto";
 
 // Todo lo que se mueve al bajar: la entrada por el punto del logo, las fotos, los móviles y la línea del recorrido.
 // React pinta las páginas; aquí solo se tocan estilos y clases.
@@ -8,6 +9,32 @@ const tope = (x: number) => Math.min(Math.max(x, 0), 1);
 const suave = (x: number) => x * x * (3 - 2 * x);
 
 export const quieto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// La bola del logo se hace cruz, da una vuelta y vuelve a ser bola
+const CRUZAR = 1100;
+const turnos = new WeakMap<Element, number>();
+const cruzar = (logo: Element, pausa = 0) => {
+  const punto = $<SVGElement>(".punto", logo)!;
+  const bola = $<SVGElement>(".bola", punto)!;
+  const cuatro = $$<SVGElement>(".cuatro path", punto);
+  const turno = (turnos.get(logo) || 0) + 1;
+  turnos.set(logo, turno);
+  const empieza = performance.now() + pausa;
+  const paso = (ahora: number) => {
+    if (turnos.get(logo) !== turno) {
+      return;
+    }
+    const p = tope((ahora - empieza) / CRUZAR);
+    const forma = suave(tope(p / 0.24)) * (1 - suave(tope((p - 0.76) / 0.24)));
+    bola.setAttribute("d", trazo(forma));
+    cuatro.forEach((pieza, i) => pieza.setAttribute("d", trazo(forma, i)));
+    punto.setAttribute("transform", `rotate(${(360 * suave(tope((p - 0.1) / 0.76))).toFixed(2)}) scale(${(1 + 0.16 * forma).toFixed(4)})`);
+    if (p < 1) {
+      requestAnimationFrame(paso);
+    }
+  };
+  requestAnimationFrame(paso);
+};
 
 type Entrada = { inicio: HTMLElement; escena: HTMLElement; letras: SVGElement; ventana: HTMLElement; dentro: HTMLElement; firma: HTMLElement; titular: HTMLElement };
 
@@ -59,7 +86,8 @@ export const arrancar = () => {
   const cabecera = $("#cabecera")!;
   const marca = $("#marca")!;
   const sinMover = quieto();
-  const nacido = performance.now();
+  let libre = 0;
+  let tramos: HTMLElement[] = [];
   let entrada: Entrada | null = null;
   let paralajes: HTMLElement[] = [];
   let moviles: HTMLElement[] = [];
@@ -89,6 +117,33 @@ export const arrancar = () => {
     { rootMargin: "0px 0px -14% 0px" },
   );
 
+  // De qué proyecto se está hablando: en su página, siempre él; en la portada, el que ocupa la pantalla
+  const proyecto = () => {
+    const mitad = window.innerHeight * 0.45;
+    const tramo = tramos.find((t) => {
+      const b = t.getBoundingClientRect();
+      return t.tagName === "MAIN" || (b.top < mitad && b.bottom > mitad);
+    });
+    return tramo?.dataset.punto || "";
+  };
+  const vestir = (de: string) => {
+    marca.dataset.de = de;
+    marca.style.setProperty("--punto", COLORES[de as Clave] || "var(--arena)");
+  };
+  // Al llegar a una página, el punto saluda: el grande de la portada o el de la cabecera
+  const saludar = (pausa: number) => {
+    if (sinMover) {
+      return;
+    }
+    if (entrada && window.scrollY < 3) {
+      cruzar(entrada.escena, pausa);
+      libre = performance.now() + pausa + CRUZAR;
+      return;
+    }
+    libre = 0;
+    cruzar(marca, pausa);
+  };
+
   // Se llama cada vez que cambia la página
   const preparar = () => {
     const inicio = $("#inicio");
@@ -96,6 +151,9 @@ export const arrancar = () => {
     if (inicio) {
       entrada = { inicio, escena: $(".escena")!, letras: $<SVGElement>("#letras")!, ventana: $(".ventana")!, dentro: $(".dentro")!, firma: $(".firma")!, titular: $(".titular")! };
     }
+    libre = Infinity;
+    tramos = $$("[data-punto]");
+    vestir(proyecto());
     paralajes = $$(".marco:not(.fija) > img");
     moviles = $$(".caja .movil, .lamina .movil");
     oscuros = $$("[data-claro], .pieweb");
@@ -155,8 +213,9 @@ export const arrancar = () => {
     e.dentro.style.opacity = tope((r / r0 - 1.15) / 2.6).toFixed(3);
     e.dentro.style.transform = `translate(${(tx + sx * -12).toFixed(1)}px,${(ty + sy * -8).toFixed(1)}px) scale(${(1.1 - 0.07 * tope((p - 0.1) / 0.9)).toFixed(4)})`;
     e.firma.style.opacity = (1 - tope((p - 0.03) / 0.1)).toFixed(3);
-    const llega = p > 0.56;
-    e.titular.classList.toggle("ver", llega);
+    e.titular.classList.toggle("ver", p > 0.56);
+    // La cabecera coge su fondo justo cuando la foto va a pasar por debajo del menú
+    const llega = y - r < cabecera.offsetHeight;
     marca.classList.toggle("on", llega);
     cabecera.classList.toggle("barra", llega);
   };
@@ -178,14 +237,14 @@ export const arrancar = () => {
     sy += (my - sy) * (1 - Math.exp(-dt * 4));
     const h = window.innerHeight;
     if (entrada) {
-      const largo = entrada.inicio.offsetHeight - h;
+      const largo = entrada.inicio.offsetHeight - entrada.escena.clientHeight;
       if (sinMover) {
         cabecera.classList.toggle("barra", real > h * 0.4);
         marca.classList.toggle("on", real > h * 0.4);
         entrada.titular.classList.add("ver");
       } else if (real < largo + h * 1.5) {
-        // El punto cae con CSS nada más abrir; cuando termina, o si se baja antes, lo lleva el desplazamiento
-        if (real > 2 || t - nacido > 1500) {
+        // Primero el punto saluda; cuando termina, o si se baja antes, lo lleva el desplazamiento
+        if (real > 2 || t > libre) {
           entrada.escena.classList.add("viva");
           pintarEntrada(entrada, tope(Y / largo));
         } else {
@@ -253,6 +312,13 @@ export const arrancar = () => {
       const lleno = Math.min(Math.max(h * 0.62 - b.top, 0), hasta);
       $(".hecho", via)!.style.transform = `scaleY(${(lleno / b.height).toFixed(4)})`;
     }
+    const de = proyecto();
+    if (de !== marca.dataset.de) {
+      vestir(de);
+      if (!sinMover) {
+        cruzar(marca);
+      }
+    }
     cabecera.classList.toggle(
       "claro",
       oscuros.some((o) => {
@@ -307,25 +373,43 @@ export const arrancar = () => {
     document.removeEventListener("pointerover", alEntrar);
     document.removeEventListener("pointermove", alSeguir);
   };
-  return { preparar, parar, esconderFoto: () => asoma.classList.remove("on") };
+  return { preparar, saludar, parar, esconderFoto: () => asoma.classList.remove("on") };
 };
 
-// El punto del logo hace de telón: crece desde donde se ha pulsado, tapa, y vuelve a su sitio
-export const telon = async (x: number, y: number, cambiar: () => void) => {
+// El punto del logo hace de telón: crece desde donde se ha pulsado, tapa, y vuelve a ser el punto de la página nueva.
+// Devuelve si ha llegado al final: otro toque mientras se recoge lo corta y empieza de nuevo.
+export const telon = async (x: number, y: number, color: string, cambiar: () => void) => {
   const tela = $(".telon")!;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const R = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+  const raiz = document.documentElement;
+  const circulo = (radio: number, cx: number, cy: number) => ({ clipPath: `circle(${radio}px at ${cx}px ${cy}px)` });
+  const lejos = (cx: number, cy: number) => Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+  const mover = (fases: Keyframe[], duration: number, easing: string) =>
+    tela.animate(fases, { duration, easing, fill: "forwards" }).finished.then(
+      () => true,
+      () => false,
+    );
+  tela.getAnimations().forEach((anterior) => anterior.cancel());
+  raiz.classList.add("cambiando");
+  tela.style.background = color;
   tela.style.visibility = "visible";
-  const tapa = tela.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 460, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
-  await tapa.finished;
+  if (!(await mover([circulo(0, x, y), circulo(lejos(x, y), x, y)], 460, "cubic-bezier(.6,0,.3,1)"))) {
+    return false;
+  }
   cambiar();
-  const c = $("#marca circle")!.getBoundingClientRect();
+  // En la portada vuelve al punto grande; en las demás, al de la cabecera
+  let bola = $<SVGElement>("#marca .bola")!;
+  const grande = $<SVGElement>(".logo-fijo .bola");
+  if (grande && window.scrollY < 3) {
+    bola = grande;
+  }
+  const c = bola.getBoundingClientRect();
   const px = c.left + c.width / 2;
   const py = c.top + c.height / 2;
-  const vuelve = tela.animate([{ clipPath: `circle(${Math.hypot(w - px, h - py)}px at ${px}px ${py}px)` }, { clipPath: `circle(${c.width / 2}px at ${px}px ${py}px)` }], { duration: 720, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
-  await vuelve.finished;
+  if (!(await mover([circulo(lejos(px, py), px, py), circulo(c.width / 2, px, py)], 720, "cubic-bezier(.7,0,.2,1)"))) {
+    return false;
+  }
   tela.style.visibility = "hidden";
-  tapa.cancel();
-  vuelve.cancel();
+  tela.getAnimations().forEach((hecha) => hecha.cancel());
+  raiz.classList.remove("cambiando");
+  return true;
 };

@@ -6,7 +6,8 @@ import { IDIOMA, IDIOMAS, NOMBRES_IDIOMA, claveDe, esProyecto, ruta, type Clave 
 import { T } from "./textos";
 import { cabecera } from "./cabeceras";
 import { arrancar, quieto, telon } from "./motor";
-import { LETRAS, Pie } from "./piezas";
+import { LETRAS, Pie, Punto } from "./piezas";
+import { COLORES } from "./punto";
 import { Visor } from "./Visor";
 import { Contacto, Ficha, Inicio, Investigacion, Legal, Medios, Proyectos, Recorrido, Servicios, SobreMi } from "./paginas";
 
@@ -104,6 +105,7 @@ export default function App({ inicial }: { inicial: Clave }) {
   useEffect(() => {
     const nuevo = arrancar();
     nuevo.preparar();
+    nuevo.saludar(300);
     motor.current = nuevo;
     return () => nuevo.parar();
   }, []);
@@ -144,13 +146,16 @@ export default function App({ inicial }: { inicial: Clave }) {
           principal.tabIndex = -1;
           principal.focus({ preventScroll: true });
         }
+        ocupado = false; // desde aquí ya se puede volver a tocar
       };
       if (quieto()) {
         cambiar();
       } else {
-        await telon(x, y, cambiar);
+        const entero = await telon(x, y, COLORES[destino] || "", cambiar);
+        if (entero && motor.current) {
+          motor.current.saludar(0);
+        }
       }
-      ocupado = false;
       // Si se ha pulsado «atrás» mientras tanto, se va a lo que diga la dirección
       const ahora = claveDe(window.location.pathname);
       if (ahora && ahora !== actual) {
@@ -168,8 +173,8 @@ export default function App({ inicial }: { inicial: Clave }) {
         return;
       }
       e.preventDefault();
-      setAbierto(false);
       if (destino === actual) {
+        setAbierto(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -228,7 +233,7 @@ export default function App({ inicial }: { inicial: Clave }) {
     <>
       <header id="cabecera" className={{ true: "barra", false: "" }[String(dentro) as "true" | "false"]} data-abierto={abierto}>
         <a id="marca" className={{ true: "on", false: "" }[String(dentro) as "true" | "false"]} href={ruta("inicio")} aria-label={`YG. ${T.menu.inicio}`}>
-          <svg viewBox="-87.8 -859.8 2196.3 969.7"><path fill="currentColor" d={LETRAS} /><circle cx="1924.7" cy="-73.9" r="89.9" fill="#d5c6b1" /></svg>
+          <svg viewBox="-87.8 -859.8 2196.3 969.7"><path fill="currentColor" d={LETRAS} /><Punto plusa /></svg>
         </a>
         <button id="menu" type="button" aria-expanded={abierto} aria-controls="secciones" onClick={() => setAbierto(!abierto)}>{abierto ? T.menu.cerrar : T.menu.abrir}</button>
         <nav id="secciones" aria-label={T.menu.principal}>

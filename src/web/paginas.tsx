@@ -7,8 +7,7 @@ import { IDIOMA, PROYECTOS, SECCIONES, ruta, type Clave, type ClaveProyecto, typ
 import { T, conMiles } from "./textos";
 import { FICHAS, PLAY, ficha } from "./proyectos";
 import { LEGAL } from "./legal";
-import { Carril, Carta, Cuenta, Directas, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, foto, textoEnlace } from "./piezas";
-import { Reserva } from "./Reserva";
+import { REUNION, Carril, Carta, Cuenta, Directas, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, Punto, foto, textoEnlace } from "./piezas";
 import { Nombre, Rotor, Rueda } from "./Rueda";
 import { sumar, useUso } from "./uso";
 
@@ -96,6 +95,10 @@ function Cuando({ item }: { item: Aparicion }) {
 
 /* ---------- Portada ---------- */
 
+// Cuántas apps hay: las que ya tienen usuarios propios y las que están «en marcha» en recorrido.json. Se cuentan solas.
+const PUBLICADAS = PROYECTOS.filter((clave) => FICHAS[clave].uso?.length === 1).length;
+const EN_MARCHA = HITOS.filter((hito) => hito.estado === "marcha").length;
+
 export function Inicio() {
   const uso = useUso();
   const total = sumar(uso, ["bide-plus", "gasolinera-plus"], "visitors");
@@ -117,7 +120,7 @@ export function Inicio() {
     <main id="casa">
       <section id="inicio">
         <div className="escena">
-          <svg className="logo-fijo" viewBox="0 -750 2015 750" role="img" aria-label="YG."><path d={LETRAS} /><circle cx="1924.7" cy="-73.9" r="89.9" /></svg>
+          <svg className="logo-fijo" viewBox="0 -750 2015 750" role="img" aria-label="YG."><path d={LETRAS} /><Punto /></svg>
           <svg className="logo-vivo" aria-hidden="true"><path id="letras" d={LETRAS} /></svg>
           <div className="ventana">
             <div className="dentro">
@@ -128,7 +131,7 @@ export function Inicio() {
             </div>
           </div>
           <h1 className="titular">{T.inicio.titular.map((linea) => <span key={linea} className="linea"><span>{linea} </span></span>)}</h1>
-          <p className="firma"><span>Yeray Garrido</span><span><b>{conMiles(total)}</b> {T.inicio.alMes}</span><span>{T.inicio.frase}</span></p>
+          <p className="firma"><span>Yeray Garrido</span><span><b>{conMiles(total)}</b> {T.inicio.confian.replace(/\.$/, "")}</span><span><b>{PUBLICADAS}</b> {T.inicio.publicadas} <b>{EN_MARCHA}</b> {T.inicio.enMarcha}</span><span>{T.inicio.frase}</span></p>
         </div>
       </section>
 
@@ -147,7 +150,7 @@ export function Inicio() {
         </div>
       </section>
 
-      <section className="pro">
+      <section className="pro" data-punto="bideplus">
         <div>
           <h2><Nombre de="Bide+" /></h2>
           <p className="entra">{ficha("bideplus").lema}</p>
@@ -157,7 +160,7 @@ export function Inicio() {
         <div className="caja"><div className="marco"><Foto src={foto("parada")} alt={T.inicio.fotoParada} ver /></div><Movil nombre="app-bide-parada" clase="esq izq" alt={`${T.ficha.pantalla} Bide+`} /></div>
       </section>
 
-      <section className="pro inv">
+      <section className="pro inv" data-punto="gasolinera-plus">
         <div>
           <h2><Nombre de="Gasolinera+" /></h2>
           <p className="entra">{ficha("gasolinera-plus").lema}</p>
@@ -167,7 +170,7 @@ export function Inicio() {
         <div className="caja"><div className="marco"><Foto src={foto("grabacion-2")} alt={T.inicio.fotoGas} ver /></div><Movil nombre="app-gas-lista" clase="esq" alt={`${T.ficha.pantalla} Gasolinera+`} /></div>
       </section>
 
-      <section className="casa-plusa" data-claro="">
+      <section className="casa-plusa" data-claro="" data-punto="plusa">
         <div><h2>Plusa</h2><p className="entra">{T.plusa.texto}</p><Enlaces><Enlace href={ruta("plusa")}>{T.plusa.ver}</Enlace></Enlaces></div>
         <Rueda />
       </section>
@@ -270,7 +273,7 @@ export function Ficha({ clave }: { clave: ClaveProyecto }) {
     usuarios = T.ficha.sumando;
   }
   return (
-    <main className="pag">
+    <main className="pag" data-punto={clave}>
       <div className="cabe">
         <div><h1 className={clase}><Nombre de={p.nombre} /></h1><p className="entra">{p.lema}</p></div>
         <Enlaces>{p.enlaces.map((enlace) => <Enlace key={enlace.destino} href={enlace.destino}>{textoEnlace(enlace, p.nombre)}</Enlace>)}</Enlaces>
@@ -459,22 +462,14 @@ export function SobreMi() {
   );
 }
 
-// Lo primero es escribir. La reunión queda debajo, para quien la prefiera.
-// «#reunion», «#prensa» y «#aviso» abren la página ya en su sitio.
+// «#reunion», «#prensa» y «#aviso» abren la página con su opción ya elegida
 export function Contacto() {
-  const [abierto, setAbierto] = useState(false);
   const [elegida, setElegida] = useState(0);
   useLayout(() => {
     const mirar = () => {
-      const ancla = window.location.hash;
-      if (ancla === "#reunion") {
-        setAbierto(true);
-      }
-      if (ancla === "#prensa") {
-        setElegida(T.contacto.opciones.length - 2);
-      }
-      if (ancla === "#aviso") {
-        setElegida(T.contacto.opciones.length - 1);
+      const opcion = { "#reunion": REUNION, "#prensa": T.contacto.opciones.length - 2, "#aviso": T.contacto.opciones.length - 1 }[window.location.hash];
+      if (opcion) {
+        setElegida(opcion);
       }
     };
     mirar();
@@ -485,14 +480,6 @@ export function Contacto() {
     <main className="pag contacto">
       <h1>{T.contacto.titulo}</h1>
       <div className="escribe"><Carta key={elegida} elegida={elegida} /><Directas /></div>
-      <section className="hablarlo" id="reunion">
-        <h2>{T.contacto.hablarlo}</h2>
-        <div>
-          <p className="entra">{T.contacto.hablarloTexto}</p>
-          {!abierto && <Enlaces><button type="button" className="enl" onClick={() => setAbierto(true)}>{T.contacto.calendario}</button></Enlaces>}
-        </div>
-      </section>
-      {abierto && <Reserva />}
     </main>
   );
 }
