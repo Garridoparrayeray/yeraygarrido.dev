@@ -39,6 +39,34 @@ export const Movil = ({ nombre, alt = "", clase = "", ver = false }: { nombre: s
   <div className={`movil ${clase}`}><Foto src={foto(nombre)} alt={alt} ver={ver} /></div>
 );
 
+// Las pantallas de una app. En el ordenador van tres a la vista; en el móvil se pasan con el dedo, con sus puntos debajo.
+export function Carril({ nombres, alt }: { nombres: string[]; alt: string }) {
+  const tira = useRef<HTMLDivElement>(null);
+  const [cual, setCual] = useState(0);
+  const mirar = () => {
+    const t = tira.current;
+    if (!t) {
+      return;
+    }
+    const centro = t.scrollLeft + t.clientWidth / 2;
+    const lejos = [...t.children].map((hijo) => Math.abs((hijo as HTMLElement).offsetLeft + (hijo as HTMLElement).offsetWidth / 2 - centro));
+    setCual(lejos.indexOf(Math.min(...lejos)));
+  };
+  const ir = (i: number) => {
+    const t = tira.current;
+    const hijo = t && (t.children[i] as HTMLElement);
+    if (t && hijo) {
+      t.scrollTo({ left: hijo.offsetLeft - (t.clientWidth - hijo.offsetWidth) / 2, behavior: "smooth" });
+    }
+  };
+  return (
+    <>
+      <div className="carril" data-grupo="" ref={tira} onScroll={mirar}>{nombres.map((nombre, i) => <Movil key={nombre} nombre={nombre} clase={`c${i}`} alt={`${alt} ${i + 1}`} ver />)}</div>
+      <div className="puntos">{nombres.map((nombre, i) => <button key={nombre} type="button" aria-label={`${alt} ${i + 1}`} aria-current={i === cual} onClick={() => ir(i)} />)}</div>
+    </>
+  );
+}
+
 export const textoEnlace = (enlace: Proyecto["enlaces"][number], nombre: string) => {
   if (enlace.tipo === "abrir") {
     return `${T.ficha.abrir} ${nombre}`;

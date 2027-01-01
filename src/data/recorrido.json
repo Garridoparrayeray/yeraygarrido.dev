@@ -145,9 +145,9 @@
     },
     "titulo": "",
     "texto": {
-      "es": "La historia llega a ETB1 y ETB2.",
-      "eu": "Istorioa ETB1era eta ETB2ra iristen da.",
-      "en": "The story reaches ETB1 and ETB2."
+      "es": "La historia llega a ETB1 y ETB2. Y Gastro+ ya está abierta.",
+      "eu": "Istorioa ETB1era eta ETB2ra iristen da. Eta Gastro+ zabalik dago jada.",
+      "en": "The story reaches ETB1 and ETB2. And Gastro+ is now open."
     },
     "pagina": "medios",
     "foto": "/img/web/parada-entera.webp"
@@ -172,16 +172,12 @@
   },
   {
     "estado": "marcha",
-    "titulo": {
-      "es": "Gastro+ y Gastro+ Business",
-      "eu": "Gastro+ eta Gastro+ Business",
-      "en": "Gastro+ and Gastro+ Business"
-    },
+    "titulo": "Gastro+ Business",
     "texto": {
-      "es": "Dos apps para la hostelería.",
-      "eu": "Ostalaritzarako bi app.",
-      "en": "Two apps for bars and restaurants."
+      "es": "Para bares y restaurantes.",
+      "eu": "Taberna eta jatetxeentzat.",
+      "en": "For bars and restaurants."
     },
-    "foto": "/img/trayecto/gastro-plus.webp"
+    "foto": "/img/web/gastro-business.webp"
   }
 ]

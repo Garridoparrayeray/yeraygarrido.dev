@@ -41,7 +41,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
     foto: "app-bide-casa",
     fondo: "#01573c",
     pieza: "movilidad",
-    moviles: ["app-bide-ruta", "app-bide-parada", "app-bide-estado"],
+    moviles: ["app-bide-parada", "app-bide-ruta", "app-bide-estado", "app-bide-mapa"],
     pantallas: ["app-bide-parada", "app-bide-ruta", "app-bide-mapa", "app-bide-estado"],
     uso: ["bide-plus"],
     enlaces: [{ tipo: "abrir", destino: "https://www.bideplus.eus/" }],
@@ -107,7 +107,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
     fondo: "#ff7a1a",
     pieza: "energia",
     luz: "#0a0a0c",
-    moviles: ["app-gas-ruta", "app-gas-lista", "app-gas-coche"],
+    moviles: ["app-gas-lista", "app-gas-ruta", "app-gas-coche", "app-gas-precios"],
     pantallas: ["app-gas-lista", "app-gas-ruta", "app-gas-coche", "app-gas-precios"],
     uso: ["gasolinera-plus"],
     enlaces: [{ tipo: "abrir", destino: "https://gasolineraplus.app/" }, { tipo: "play", destino: PLAY }],
@@ -179,7 +179,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         tipo: "Marca y lanzador",
         lema: "La casa de mis apps: una marca, un lanzador y un panel para cuidar de todas.",
         que: "Reúne en un solo icono las apps que usas y los atajos que más miras. Por detrás tiene un panel privado desde el que las llevo todas.",
-        cifras: [["2", "apps publicadas"], ["2", "en camino"]],
+        cifras: [["3", "apps publicadas"], ["1", "en camino"]],
         hace: [
           ["Solo lo que usas", "Marcas las apps que quieres llevar y el logo enciende sus piezas."],
           ["Directo a tu pantalla", "Guardas atajos a lo que más miras: tu parada, tus avisos o el mapa de precios."],
@@ -188,14 +188,14 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["El problema", "Bide+ y Gasolinera+ ya estaban en marcha, cada una por su lado."],
           ["Lo que hice", "Una sola marca, las mismas reglas para todas y un único sitio para cuidarlas."],
-          ["Lo siguiente", "Gastro+ y Gastro+ Business, para la hostelería."],
+          ["Lo siguiente", "Gastro+ ya está abierta: busca bares y restaurantes de Euskadi accesibles, sin gluten o con horas tranquilas. Ahora viene Gastro+ Business, para los locales."],
         ],
       },
       eu: {
         tipo: "Marka eta abiarazlea",
         lema: "Nire appen etxea: marka bat, abiarazle bat eta denak zaintzeko panel bat.",
         que: "Erabiltzen dituzun appak eta gehien begiratzen dituzun lasterbideak ikono bakar batean biltzen ditu. Atzean panel pribatu bat du, handik eramaten ditut denak.",
-        cifras: [["2", "app argitaratuta"], ["2", "bidean"]],
+        cifras: [["3", "app argitaratuta"], ["1", "bidean"]],
         hace: [
           ["Erabiltzen duzuna bakarrik", "Eraman nahi dituzun appak markatzen dituzu, eta logoak haien piezak pizten ditu."],
           ["Zuzenean zure pantailara", "Gehien begiratzen duzunerako lasterbideak gordetzen dituzu: zure geltokia, zure abisuak edo prezioen mapa."],
@@ -204,14 +204,14 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["Arazoa", "Bide+ eta Gasolinera+ martxan zeuden jada, bakoitza bere aldetik."],
           ["Egin nuena", "Marka bakarra, arau berak denentzat eta denak zaintzeko leku bakarra."],
-          ["Hurrengoa", "Gastro+ eta Gastro+ Business, ostalaritzarako."],
+          ["Hurrengoa", "Gastro+ zabalik dago jada: Euskadiko taberna eta jatetxe irisgarriak, glutenik gabekoak edo ordu lasaiak dituztenak bilatzeko. Orain Gastro+ Business dator, lokalentzat."],
         ],
       },
       en: {
         tipo: "Brand and launcher",
         lema: "The home of my apps: one brand, one launcher and one panel to look after them all.",
         que: "It gathers the apps you use and the shortcuts you check most behind a single icon. Behind the scenes, a private panel lets me run them all.",
-        cifras: [["2", "apps live"], ["2", "on the way"]],
+        cifras: [["3", "apps live"], ["1", "on the way"]],
         hace: [
           ["Only what you use", "Pick the apps you want to carry and the logo lights up their pieces."],
           ["Straight to your screen", "Save shortcuts to what you check most: your stop, your alerts or the price map."],
@@ -220,7 +220,7 @@ export const FICHAS: Record<ClaveProyecto, Proyecto> = {
         nace: [
           ["The problem", "Bide+ and Gasolinera+ were already running, each on its own."],
           ["What I did", "One brand, the same rules for all of them and a single place to look after them."],
-          ["What's next", "Gastro+ and Gastro+ Business, for bars and restaurants."],
+          ["What's next", "Gastro+ is already open: it finds bars and restaurants in the Basque Country that are accessible, gluten-free or have quiet hours. Next comes Gastro+ Business, for the venues."],
         ],
       },
     },

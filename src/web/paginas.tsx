@@ -7,9 +7,9 @@ import { IDIOMA, PROYECTOS, SECCIONES, ruta, type Clave, type ClaveProyecto, typ
 import { T, conMiles } from "./textos";
 import { FICHAS, PLAY, ficha } from "./proyectos";
 import { LEGAL } from "./legal";
-import { Carta, Cuenta, Directas, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, foto, textoEnlace } from "./piezas";
+import { Carril, Carta, Cuenta, Directas, Directo, Enlace, Enlaces, Foto, LETRAS, Movil, foto, textoEnlace } from "./piezas";
 import { Reserva } from "./Reserva";
-import { Nombre, Rotor, Rueda } from "./Rueda";
+import { GASTRO, Nombre, Rotor, Rueda } from "./Rueda";
 import { sumar, useUso } from "./uso";
 
 type Texto = string | Partial<Record<Idioma, string>>;
@@ -205,18 +205,21 @@ export function Inicio() {
 
 /* ---------- Proyectos ---------- */
 
-function Filas({ claves }: { claves: ClaveProyecto[] }) {
+function Filas({ claves, children }: { claves: ClaveProyecto[]; children?: ReactNode }) {
   const uso = useUso();
+  const fila = (clave: ClaveProyecto) => {
+    const p = ficha(clave);
+    let dato = p.ano;
+    if (p.uso) {
+      dato = `${conMiles(sumar(uso, p.uso, "visitors"))} ${T.proyectos.alMes}`;
+    }
+    return <li key={clave}><a href={ruta(clave)} data-foto={foto(p.foto)}><strong><Nombre de={p.nombre} /></strong><span>{p.tipo}</span><span>{dato}</span></a></li>;
+  };
   return (
     <ul className="gran tres">
-      {claves.map((clave) => {
-        const p = ficha(clave);
-        let dato = p.ano;
-        if (p.uso) {
-          dato = `${conMiles(sumar(uso, p.uso, "visitors"))} ${T.proyectos.alMes}`;
-        }
-        return <li key={clave}><a href={ruta(clave)} data-foto={foto(p.foto)}><strong><Nombre de={p.nombre} /></strong><span>{p.tipo}</span><span>{dato}</span></a></li>;
-      })}
+      {claves.slice(0, 2).map(fila)}
+      {children}
+      {claves.slice(2).map(fila)}
     </ul>
   );
 }
@@ -228,7 +231,7 @@ export function Proyectos() {
   return (
     <main className="pag">
       <h1>{T.secciones.proyectos[0]}</h1>
-      <div className="tramo"><h2>{T.proyectos.mios}</h2><Filas claves={PROYECTOS.slice(0, 4)} /></div>
+      <div className="tramo"><h2>{T.proyectos.mios}</h2><Filas claves={PROYECTOS.slice(0, 4)}><li><a href={GASTRO} target="_blank" rel="noopener" data-foto={foto("app-gastro")}><strong><Nombre de="Gastro+" /></strong><span>{T.proyectos.gastro}</span><span>{T.proyectos.nueva}</span></a></li></Filas></div>
       <div className="tramo"><h2>{T.proyectos.otros}</h2><Filas claves={PROYECTOS.slice(4)} /></div>
       <div className="tramo">
         <h2>{T.proyectos.marcha}</h2>
@@ -275,7 +278,7 @@ export function Ficha({ clave }: { clave: ClaveProyecto }) {
         <Enlaces>{p.enlaces.map((enlace) => <Enlace key={enlace.destino} href={enlace.destino}>{textoEnlace(enlace, p.nombre)}</Enlace>)}</Enlaces>
       </div>
       {clave === "plusa" && <div className="lamina familia"><Rueda /></div>}
-      {p.moviles && <div className="lamina" data-grupo="" style={{ background: p.fondo }}><Rotor encendida={p.pieza} color={p.luz} clase="detras" />{p.moviles.map((nombre, i) => <Movil key={nombre} nombre={nombre} clase={`m${i + 1}`} alt={`${T.ficha.pantalla} ${p.nombre}`} ver />)}</div>}
+      {p.moviles && <div className="lamina apps" style={{ background: p.fondo }}><Rotor encendida={p.pieza} color={p.luz} clase="emblema" apagada={0.3} /><Carril nombres={p.moviles} alt={`${T.ficha.pantalla} ${p.nombre}`} /></div>}
       {p.web && <div className="lamina ancha" data-grupo="" style={{ background: p.fondo }}><div className="web"><Foto src={foto(p.web)} alt={`${T.ficha.pantalla} ${p.nombre}`} ansiosa ver /></div>{p.movil && <Movil nombre={p.movil} clase="junto-a" alt={`${T.ficha.pantalla} ${p.nombre}`} ver />}</div>}
       {(p.uso || p.cifras.length > 0) && (
         <div className="cifras">

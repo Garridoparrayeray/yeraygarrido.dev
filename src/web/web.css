@@ -159,8 +159,8 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 .gran.dosc li > * { grid-template-columns: minmax(0, 1fr) 24em; }
 .gran a:hover { padding-left: 20px; }
 .gran strong { font-weight: 800; font-size: clamp(34px, 5vw, 86px); line-height: 1; letter-spacing: -.055em; }
-.gran span { color: var(--gris); }
-.gran.tres span:last-child { text-align: right; }
+.gran span:not(.signo) { color: var(--gris); }
+.gran.tres a > span:last-child { text-align: right; }
 
 .rollo { overflow: hidden; padding-bottom: 17vh; }
 .rollo > div, .junto { display: flex; justify-content: space-between; align-items: end; gap: 10px 40px; margin-bottom: 5vh; }
@@ -201,12 +201,16 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 .cabe .entra { margin-top: 30px; }
 .cabe .enls { margin: 0 0 1vh; }
 .lamina { position: relative; height: 84vh; margin: 8vh calc(var(--m) * -1) 0; overflow: hidden; }
-.lamina > .movil { height: auto; width: min(23vw, 41vh); top: 15vh; translate: -50% 0; }
-.lamina > .m1 { left: 23%; }
-.lamina > .m2 { left: 50%; top: 8vh; }
-.lamina > .m3 { left: 77%; }
+.lamina.apps { height: 92vh; }
+.emblema { position: absolute; left: 50%; top: 5.5vh; width: 11vh; translate: -50% 0; color: #fff; }
+.carril { position: absolute; inset: 0; }
+.carril .movil { height: auto; width: min(23vw, 41vh); top: 27vh; translate: -50% 0; }
+.carril .c0 { left: 50%; top: 20vh; }
+.carril .c1 { left: 23%; }
+.carril .c2 { left: 77%; }
+.carril .c3, .puntos { display: none; }
 .lamina .web { position: absolute; left: 7vw; right: 7vw; top: 9vh; overflow: hidden; border-radius: 12px 12px 0 0; }
-.lamina > .junto-a { left: auto; right: 3.4vw; top: auto; bottom: -9vh; width: min(17vw, 31vh); translate: none; }
+.lamina > .junto-a { left: auto; right: 3.4vw; top: auto; bottom: -9vh; height: auto; width: min(17vw, 31vh); translate: none; }
 
 /* ---------- El logo de Plusa gira solo, al bajar y cuando se le da ---------- */
 .rotor { display: block; overflow: visible; }
@@ -214,7 +218,6 @@ h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; le
 .rotor .empujon { transition: rotate 1.7s var(--sale); }
 .rotor rect { transition: fill .35s, opacity .35s; }
 @keyframes gira { to { rotate: 360deg; } }
-.rotor.detras { position: absolute; left: 50%; top: 50%; width: max(108vw, 150vh); translate: -50% -50%; color: #000; }
 .signo { display: inline-block; transform-origin: 50% 57%; }
 a .signo, .pro .signo { transition: rotate .8s var(--sale); }
 a:hover .signo, .pro:hover .signo { rotate: 180deg; }
@@ -465,9 +468,16 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .que > h2 { margin-bottom: 0; }
   .nota { margin-top: 84px; }
   .lamina { height: 118vw; margin: 44px -20px 0; }
-  .lamina > .movil { width: 60vw; top: 30px; }
-  .lamina > .m1 { left: -17%; top: 62px; }
-  .lamina > .m3 { left: 117%; top: 62px; }
+  .lamina.apps { height: auto; padding: 26px 0 20px; }
+  .emblema { position: static; width: 19vw; margin: 0 auto 26px; translate: none; }
+  .carril { position: relative; inset: auto; display: flex; gap: 6vw; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 20vw; }
+  .carril::-webkit-scrollbar, .hace-app ol::-webkit-scrollbar { display: none; }
+  .carril .movil { position: relative; flex: none; width: 60vw; left: auto; top: auto; translate: none; scroll-snap-align: center; }
+  .carril .c3 { display: block; }
+  .puntos { display: flex; justify-content: center; margin-top: 12px; }
+  .puntos button { display: grid; place-items: center; width: 34px; height: 44px; }
+  .puntos button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; opacity: .45; transition: scale .4s var(--sale), opacity .3s; }
+  .puntos [aria-current="true"]::before { scale: 1.7; opacity: 1; }
   .lamina > .junto-a { right: 16px; bottom: -34px; width: 27vw; }
   .visor[open] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto auto; }
   .visor p { padding-bottom: 0; }
@@ -485,10 +495,12 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .lamina .web { left: 20px; right: 20px; top: 26px; }
   .cifras { gap: 26px 34px; padding-top: 54px; }
   .directo { margin: 50px -20px 0; padding: 24px 20px; }
-  .hace-app li { padding: 0 0 56px; opacity: 1; }
+  /* Qué hace: una tarjeta por función, que también se pasan con el dedo */
+  .hace-app ol { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
+  .hace-app li, .hace-app li.on { flex: none; display: flex; flex-direction: column; width: 80vw; padding: 0; opacity: 1; scroll-snap-align: start; }
   .fijo { display: none; }
-  .solo-movil { display: block; position: relative; height: 118vw; margin-top: 26px; background: var(--suave); }
-  .solo-movil .movil { height: 86%; }
+  .solo-movil { order: -1; display: block; position: relative; height: 122vw; margin-bottom: 20px; background: var(--suave); }
+  .solo-movil .movil { height: 90%; }
   .mas { gap: 20px; padding-top: 44px; }
   .otro { margin: 84px -20px -84px; padding: 48px 20px 56px; }
   .testigo { display: none; }
