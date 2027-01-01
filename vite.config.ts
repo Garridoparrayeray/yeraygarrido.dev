@@ -71,11 +71,6 @@ export default defineConfig(() => {
     define: {
       __ANO__: new Date().getFullYear(),
     },
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
     build: {
       cssCodeSplit: true,
       minify: 'terser' as const,
