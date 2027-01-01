@@ -12,6 +12,7 @@ type Registro = {
   tipo: TipoAparicion;
   medio: Texto;
   fecha: string; // AAAA-MM-DD
+  cuando?: { texto: Texto; hasta: string; luego: Texto }; // en vez del día exacto: «texto» hasta esa fecha y después «luego»
   titulo: Texto;
   resumen?: Texto;
   enlace?: string;
@@ -30,6 +31,7 @@ export type Aparicion = {
   tipo: TipoAparicion;
   medio: string;
   fecha: string;
+  cuando?: { texto: string; hasta: string; luego: string };
   titulo: Record<Idioma, string>;
   resumen: Record<Idioma, string>;
   enlace?: string;
@@ -97,6 +99,7 @@ export const APARICIONES: Aparicion[] = (datos as Registro[])
     tipo: registro.tipo,
     medio: enTresIdiomas(registro.medio)[IDIOMA],
     fecha: registro.fecha,
+    cuando: registro.cuando && { texto: enTresIdiomas(registro.cuando.texto)[IDIOMA], hasta: registro.cuando.hasta, luego: enTresIdiomas(registro.cuando.luego)[IDIOMA] },
     titulo: enTresIdiomas(registro.titulo),
     resumen: enTresIdiomas(registro.resumen),
     enlace: registro.enlace,

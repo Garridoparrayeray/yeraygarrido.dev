@@ -3,6 +3,11 @@
     "tipo": "tv",
     "medio": { "es": "ETB1 y ETB2", "eu": "ETB1 eta ETB2", "en": "ETB1 and ETB2" },
     "fecha": "2027-01-02",
+    "cuando": {
+      "hasta": "2027-01-03",
+      "texto": { "es": "Este fin de semana", "eu": "Asteburu honetan", "en": "This weekend" },
+      "luego": { "es": "Enero de 2027", "eu": "2027ko urtarrila", "en": "January 2027" }
+    },
     "titulo": {
       "es": "La historia de Bide+ y Gasolinera+, en la tele",
       "eu": "Bide+ eta Gasolinera+ appen istorioa, telebistan",

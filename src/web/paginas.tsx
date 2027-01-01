@@ -68,6 +68,31 @@ const Nota = ({ titulo, texto, children }: { titulo: string; texto: string; chil
   <div className="nota"><h2>{titulo}</h2><div><p className="entra">{texto}</p><Enlaces>{children}</Enlaces></div></div>
 );
 
+// El día de la emisión dice «Hoy», y la víspera «Mañana». Si no hay día cerrado, lo que ponga «cuando» en medios.json.
+// Se calcula en el navegador de quien mira.
+function Cuando({ item }: { item: Aparicion }) {
+  const { fecha, cuando } = item;
+  const escrita = cuando?.texto || formatearFecha(fecha, IDIOMA);
+  const [texto, setTexto] = useState(escrita);
+  useEffect(() => {
+    const ahora = new Date();
+    if (cuando) {
+      if (ahora.getTime() > new Date(`${cuando.hasta}T23:59:59`).getTime()) {
+        setTexto(cuando.luego);
+      }
+      return;
+    }
+    const dias = Math.round((new Date(`${fecha}T12:00:00`).getTime() - new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 12).getTime()) / 86400000);
+    if (dias === 0) {
+      setTexto(`${T.medios.hoy}, ${escrita}`);
+    }
+    if (dias === 1) {
+      setTexto(`${T.medios.manana}, ${escrita}`);
+    }
+  }, [fecha, cuando, escrita]);
+  return <>{texto}</>;
+}
+
 /* ---------- Portada ---------- */
 
 export function Inicio() {
@@ -116,7 +141,7 @@ export function Inicio() {
       <section className="contando">
         <h2>{T.inicio.contando}</h2>
         <div>
-          <ul className="filas">{PRENSA.slice(0, 3).map((item) => <li key={item.id}><a href={ruta("medios")} data-foto={item.imagen}><strong>{item.medio}</strong><span>{formatearFecha(item.fecha, IDIOMA)}</span></a></li>)}</ul>
+          <ul className="filas">{PRENSA.slice(0, 3).map((item) => <li key={item.id}><a href={ruta("medios")} data-foto={item.imagen}><strong>{item.medio}</strong><span><Cuando item={item} /></span></a></li>)}</ul>
           <Enlaces><Enlace href={ruta("medios")}>{T.inicio.verMedios}</Enlace></Enlaces>
         </div>
       </section>
@@ -300,23 +325,6 @@ export function Recorrido() {
   );
 }
 
-// El día de la emisión dice «Hoy», y la víspera «Mañana». Se calcula en el navegador de quien mira.
-function Cuando({ fecha }: { fecha: string }) {
-  const escrita = formatearFecha(fecha, IDIOMA);
-  const [texto, setTexto] = useState(escrita);
-  useEffect(() => {
-    const ahora = new Date();
-    const dias = Math.round((new Date(`${fecha}T12:00:00`).getTime() - new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 12).getTime()) / 86400000);
-    if (dias === 0) {
-      setTexto(`${T.medios.hoy}, ${escrita}`);
-    }
-    if (dias === 1) {
-      setTexto(`${T.medios.manana}, ${escrita}`);
-    }
-  }, [fecha, escrita]);
-  return <>{texto}</>;
-}
-
 // El titular tal como se publicó, con una parte subrayada
 function Titular({ item }: { item: Aparicion }) {
   const entero = item.titular || item.titulo[IDIOMA];
@@ -340,7 +348,7 @@ export function Medios() {
         <section key={item.id} className="emision">
           {item.imagen && <div className="marco"><Foto src={item.imagen} alt={T.inicio.foto} ansiosa /></div>}
           <div>
-            <p><i aria-hidden="true" /><Cuando fecha={item.fecha} /></p>
+            <p><i aria-hidden="true" /><Cuando item={item} /></p>
             <h2>{item.medio}</h2>
             <p>{item.titulo[IDIOMA]}</p>
             {item.enlace && <Enlaces><Enlace href={item.enlace}>{T.medios.verlo}</Enlace></Enlaces>}
