@@ -98,9 +98,10 @@ nav > a[aria-current] { background-size: 100% 1.5px; }
 .telon { position: fixed; inset: 0; z-index: 30; background: var(--arena); visibility: hidden; pointer-events: none; }
 /* Mientras el telón tapa, la cabecera y el menú cambian de golpe: si no, se verían desvanecerse por detrás */
 .cambiando #cabecera, .cambiando #cabecera * { transition: none; }
-.asoma { position: fixed; left: 0; top: 0; z-index: 5; width: 23vw; pointer-events: none; opacity: 0; transition: opacity .25s; }
-.asoma.on { opacity: 1; }
-.asoma img { max-height: 46vh; object-fit: cover; object-position: top; }
+.asoma { position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; }
+.asoma img { max-height: 44vh; object-fit: cover; object-position: top; clip-path: inset(0 0 100%); transition: clip-path .3s var(--sale); }
+.asoma.on { transition: transform .55s var(--sale); }
+.asoma.on img { clip-path: inset(0); transition-duration: .6s; }
 
 /* ---------- Entrada: el logo, y por su punto se entra en la foto ---------- */
 #inicio { height: 340vh; }
