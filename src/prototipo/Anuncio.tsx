@@ -35,7 +35,9 @@ export function Anuncio() {
     let temporizador = 0;
     let mostrado = false;
     const alMover = () => {
-      if (mostrado || window.scrollY <= window.innerHeight * 0.9) {
+      // La portada ya enseña Gasolinera+: el aviso espera a que empiece la historia
+      const historia = document.getElementById("parada-1");
+      if (mostrado || !historia || historia.getBoundingClientRect().top > window.innerHeight * 0.2) {
         return;
       }
       mostrado = true;

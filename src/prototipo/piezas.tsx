@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { APARICIONES } from "./medios";
 import { IDIOMA, T } from "./textos";
 import { C, rutaLegal } from "./casos/casos";
 
@@ -259,21 +260,10 @@ const cuandoSale = (salida: Salida) => {
   return T.directo.enMinutos(salida.etaMinutes);
 };
 
-export function EnDirecto() {
+// Próximas salidas del A3513 en la parada de Elantxobe, al minuto
+const useSalidas = () => {
   const [salidas, setSalidas] = useState<Salida[] | null>(null);
   const [fuente, setFuente] = useState("");
-  const caja = useRef<HTMLElement>(null);
-  const altoPrevio = useRef(0);
-  useEffect(() => {
-    if (!caja.current) {
-      return;
-    }
-    const alto = caja.current.offsetHeight;
-    if (altoPrevio.current !== 0 && alto !== altoPrevio.current) {
-      ScrollTrigger.refresh();
-    }
-    altoPrevio.current = alto;
-  }, [salidas]);
   useEffect(() => {
     let activo = true;
     const pedir = () => {
@@ -305,7 +295,23 @@ export function EnDirecto() {
       window.clearInterval(intervalo);
     };
   }, []);
+  return { salidas, fuente };
+};
 
+export function EnDirecto() {
+  const { salidas, fuente } = useSalidas();
+  const caja = useRef<HTMLElement>(null);
+  const altoPrevio = useRef(0);
+  useEffect(() => {
+    if (!caja.current) {
+      return;
+    }
+    const alto = caja.current.offsetHeight;
+    if (altoPrevio.current !== 0 && alto !== altoPrevio.current) {
+      ScrollTrigger.refresh();
+    }
+    altoPrevio.current = alto;
+  }, [salidas]);
   let contenido: ReactNode = <p className="tr-directo-nota">{T.directo.consultando}</p>;
   if (salidas && salidas.length === 0) {
     contenido = <p className="tr-directo-nota">{T.directo.sinDatos}</p>;
@@ -443,42 +449,98 @@ if (typeof window !== "undefined") {
   pedirUsoGlobal();
 }
 
-const aPruebasPortada = (total: UsoCrudo): Metrica[] => {
-  if (!total) {
-    return T.portada.pruebas;
-  }
-  return [
-    { valor: conMiles(total.visitors), texto: T.portada.usuarios30 },
-    { valor: conMiles(total.visits), texto: T.portada.visitas30 },
-    T.portada.extraPrueba,
-  ];
-};
-
-const PRUEBAS_CARGANDO: Metrica[] = T.portada.pruebas;
-
-export function PruebasPortada() {
-  const [items, setItems] = useState<Metrica[]>(PRUEBAS_CARGANDO);
+export function UsuariosPortada() {
+  const [usuarios, setUsuarios] = useState("");
   useEffect(() => {
     let activo = true;
     pedirUsoGlobal().then((total) => {
-      if (!activo) {
-        return;
+      if (activo && total) {
+        setUsuarios(conMiles(total.visitors));
       }
-      setItems(aPruebasPortada(total));
     });
     return () => {
       activo = false;
     };
   }, []);
   return (
-    <ul className="tr-pruebas">
-      {items.map((prueba) => (
-        <li key={prueba.texto}>
-          <strong>{prueba.valor}</strong>
-          <span>{prueba.texto}</span>
-        </li>
+    <p className="tr-usuarios">
+      {usuarios && <><strong>{usuarios}</strong> {T.portada.usuarios30}</>}
+    </p>
+  );
+}
+
+// El programa se emite este día: hasta entonces se anuncia y después se cuenta como una aparición más
+const EMISION_ETB = "2027-01-02";
+
+export function Prensa() {
+  const [emitido, setEmitido] = useState(false);
+  useEffect(() => {
+    setEmitido(new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" }) > EMISION_ETB);
+  }, []);
+  const medios = Array.from(new Set(APARICIONES.filter((item) => item.tipo !== "redes").map((item) => item.medio))).slice(0, 2);
+  let cuando = T.portada.esteSabado;
+  if (emitido) {
+    cuando = T.portada.enLaTele;
+  }
+  return (
+    <div className="tr-prensa">
+      {medios.map((medio) => (
+        <a key={medio} href="#medios">
+          <span>{T.portada.salio}</span>
+          <strong>{medio}</strong>
+        </a>
       ))}
-    </ul>
+      <p>
+        <span>{cuando}</span>
+        <strong>{T.portada.etb}</strong>
+      </p>
+    </div>
+  );
+}
+
+const PLAY = "https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus&referrer=utm_source%3Dyeraygarrido%26utm_medium%3Dportada";
+
+// Lo que aparece dentro de cada dibujo del hilo, con una frase al lado
+export function ActosPortada() {
+  const { salidas } = useSalidas();
+  const [tele, bide, gas] = T.portada.actos;
+  let proximo = T.directo.consultando;
+  if (salidas && salidas.length > 0) {
+    proximo = `${salidas[0].lineCode} ${T.directo.hacia(salidas[0].headsign)}, ${cuandoSale(salidas[0])}`;
+  } else if (salidas) {
+    proximo = T.portada.sinBus;
+  }
+  return (
+    <>
+      <div className="tr-acto">
+        <h2>{tele.titulo}</h2>
+        <p>{tele.texto}</p>
+        <Prensa />
+      </div>
+      <div className="tr-acto">
+        <h2>{bide.titulo}</h2>
+        <p>{bide.texto}</p>
+        <p className="tr-acto-vivo">
+          <span>{T.directo.titulo}</span>
+          <strong>{proximo}</strong>
+        </p>
+        <div className="tr-acciones">
+          <a className="tr-boton tr-boton-claro" href="https://www.bideplus.eus/" target="_blank" rel="noopener">{T.portada.abrirBide}</a>
+          <a className="tr-boton tr-boton-borde" href="#parada-5">{T.portada.verCaso}</a>
+        </div>
+      </div>
+      <div className="tr-acto">
+        <h2>{gas.titulo}</h2>
+        <p>{gas.texto}</p>
+        <div className="tr-acciones">
+          <a className="tr-boton tr-boton-claro" href="https://gasolineraplus.app/" target="_blank" rel="noopener">{T.portada.abrirGas}</a>
+          <a className="tr-boton tr-boton-borde" href={PLAY} target="_blank" rel="noopener">{T.portada.googlePlay}</a>
+        </div>
+      </div>
+      <div className="tr-pantalla tr-pantalla-tele" aria-hidden="true"><img src="/img/trayecto/sudouest-gasolinera.webp" alt="" decoding="async" /></div>
+      <div className="tr-pantalla tr-pantalla-bus" aria-hidden="true"><b>A3513 Elantxobe</b><img src="/img/trayecto/bide-01.webp" alt="" decoding="async" /><i /><i /></div>
+      <div className="tr-pantalla tr-pantalla-gas" aria-hidden="true"><img src="/img/trayecto/gasolinera-01.webp" alt="" decoding="async" /></div>
+    </>
   );
 }
 
