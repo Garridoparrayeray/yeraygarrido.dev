@@ -54,6 +54,9 @@ try {
   const resumenEs = await preguntar("Resumen en castellano (1-2 frases, Enter para omitir): ");
   const resumenEu = resumenEs ? await preguntar("  Resumen en euskera (Enter = igual): ") : "";
   const resumenEn = resumenEs ? await preguntar("  Resumen en inglés (Enter = igual): ") : "";
+  const titular = await preguntar("Titular tal como salió publicado, sale en grande (Enter para omitir): ");
+  const lengua = titular ? await preguntar("  ¿En qué idioma está? es, eu, fr… (Enter si es castellano): ") : "";
+  const resalta = titular ? await preguntar("  Trozo del titular para subrayar, copiado igual (Enter para omitir): ") : "";
   const producto = await preguntar("¿Habla de un producto? gasolinera-plus, bide-plus… (Enter para omitir): ");
   const enlace = await preguntar("Enlace al artículo o vídeo (Enter para omitir): ");
   const destacado = (await preguntar("¿Destacarla como la principal aunque haya algo más reciente? (s/N): ")).toLowerCase() === "s";
@@ -63,6 +66,9 @@ try {
   const entrada = { tipo, medio, fecha };
   entrada.titulo = { es: tituloEs, eu: tituloEu || tituloEs, en: tituloEn || tituloEs };
   if (resumenEs) entrada.resumen = { es: resumenEs, eu: resumenEu || resumenEs, en: resumenEn || resumenEs };
+  if (titular) entrada.titular = titular;
+  if (titular) entrada.lengua = lengua || "es";
+  if (resalta) entrada.resalta = resalta;
   if (enlace) entrada.enlace = enlace;
   if (producto) entrada.producto = producto;
   if (destacado) entrada.destacado = true;

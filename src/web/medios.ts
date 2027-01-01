@@ -1,4 +1,4 @@
-import type { Idioma } from "./rutas";
+import { IDIOMA, type Idioma } from "./rutas";
 import datos from "../data/medios.json";
 
 // Para añadir una aparición NO hace falta tocar este archivo: ejecuta `npm run medio`
@@ -10,13 +10,17 @@ type Texto = string | Partial<Record<Idioma, string>>;
 
 type Registro = {
   tipo: TipoAparicion;
-  medio: string;
+  medio: Texto;
   fecha: string; // AAAA-MM-DD
   titulo: Texto;
   resumen?: Texto;
   enlace?: string;
   imagen?: string;
   credito?: Texto;
+  titular?: string; // el titular tal como salió publicado: se enseña en grande
+  resalta?: string; // trozo del titular que se subraya
+  lengua?: string; // idioma del titular si no es el de la web: "fr"…
+  traduccion?: Texto;
   producto?: string; // "gasolinera-plus", "bide-plus"…: sale también en el capítulo de esa app
   destacado?: boolean; // sale grande aunque haya algo más reciente
 };
@@ -31,6 +35,10 @@ export type Aparicion = {
   enlace?: string;
   imagen?: string;
   credito?: Record<Idioma, string>;
+  titular?: string;
+  resalta?: string;
+  lengua?: string;
+  traduccion?: Record<Idioma, string>;
   producto?: string;
   destacado?: boolean;
 };
@@ -85,15 +93,19 @@ export function formatearFecha(fecha: string, idioma: Idioma): string {
 // Lo destacado primero (sale grande), después tele y prensa, y al final las redes. Dentro de cada grupo, lo más reciente.
 export const APARICIONES: Aparicion[] = (datos as Registro[])
   .map((registro, i) => ({
-    id: `${registro.fecha}-${registro.medio}-${i}`,
+    id: `${registro.fecha}-${i}`,
     tipo: registro.tipo,
-    medio: registro.medio,
+    medio: enTresIdiomas(registro.medio)[IDIOMA],
     fecha: registro.fecha,
     titulo: enTresIdiomas(registro.titulo),
     resumen: enTresIdiomas(registro.resumen),
     enlace: registro.enlace,
     imagen: registro.imagen,
     credito: registro.credito ? enTresIdiomas(registro.credito) : undefined,
+    titular: registro.titular,
+    resalta: registro.resalta,
+    lengua: registro.lengua,
+    traduccion: registro.traduccion ? enTresIdiomas(registro.traduccion) : undefined,
     producto: registro.producto,
     destacado: registro.destacado,
   }))

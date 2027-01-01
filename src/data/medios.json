@@ -1,7 +1,7 @@
 [
   {
     "tipo": "tv",
-    "medio": "ETB1 y ETB2",
+    "medio": { "es": "ETB1 y ETB2", "eu": "ETB1 eta ETB2", "en": "ETB1 and ETB2" },
     "fecha": "2027-01-02",
     "titulo": {
       "es": "La historia de Bide+ y Gasolinera+, en la tele",
@@ -28,7 +28,15 @@
     "enlace": "https://www.sudouest.fr/pyrenees-atlantiques/hendaye/prix-des-carburants-en-france-ce-basque-propose-une-application-transfrontaliere-gratuite-et-sans-publicite-pour-trouver-les-stations-les-moins-cheres-31785310.php",
     "imagen": "/img/web/sudouest.webp",
     "credito": "Foto: Pierre Mailharin / Sud Ouest",
-    "producto": "gasolinera-plus"
+    "producto": "gasolinera-plus",
+    "titular": "Prix des carburants en France : ce Basque propose une application transfrontalière gratuite et sans publicité pour trouver les stations les moins chères",
+    "resalta": "ce Basque propose une application transfrontalière",
+    "lengua": "fr",
+    "traduccion": {
+      "es": "Precio de los carburantes en Francia: este vasco propone una aplicación transfronteriza, gratuita y sin publicidad, para encontrar las gasolineras más baratas.",
+      "eu": "Erregaien prezioa Frantzian: euskaldun honek mugaz gaindiko aplikazio bat proposatzen du, doakoa eta publizitaterik gabea, gasolindegirik merkeenak aurkitzeko.",
+      "en": "Fuel prices in France: this Basque offers a free, ad-free cross-border app to find the cheapest stations."
+    }
   },
   {
     "tipo": "redes",
@@ -68,7 +76,7 @@
       "en": "The school's Instagram reel about Bide+, tagged #bideplus, #garraiopublikoa (public transport) and #berrikuntza (innovation)."
     },
     "enlace": "https://www.instagram.com/reel/DgzJJDhswbb/",
-    "imagen": "/img/medios/2026-12-10-cifp-zornotza-bideplus.webp",
+    "imagen": "/img/web/zornotza-reel.webp",
     "credito": {
       "es": "Foto: CIFP Zornotza LHII, vía Instagram",
       "eu": "Argazkia: CIFP Zornotza LHII, Instagramen bidez",

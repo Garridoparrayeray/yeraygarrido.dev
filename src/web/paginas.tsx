@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import otros from "../data/otherProjects.json";
 import hitos from "../data/recorrido.json";
 import fotos from "../data/fotos.json";
-import { APARICIONES, formatearFecha } from "./medios";
+import { APARICIONES, formatearFecha, type Aparicion } from "./medios";
 import { IDIOMA, PROYECTOS, SECCIONES, ruta, type Clave, type ClaveProyecto, type ClaveSeccion, type Idioma } from "./rutas";
 import { T, conMiles } from "./textos";
 import { FICHAS, PLAY, ficha } from "./proyectos";
@@ -116,7 +116,7 @@ export function Inicio() {
       <section className="contando">
         <h2>{T.inicio.contando}</h2>
         <div>
-          <ul className="filas">{PRENSA.slice(0, 3).map((item) => <li key={item.id}><a href={ruta("medios")}><strong>{item.medio}</strong><span>{formatearFecha(item.fecha, IDIOMA)}</span></a></li>)}</ul>
+          <ul className="filas">{PRENSA.slice(0, 3).map((item) => <li key={item.id}><a href={ruta("medios")} data-foto={item.imagen}><strong>{item.medio}</strong><span>{formatearFecha(item.fecha, IDIOMA)}</span></a></li>)}</ul>
           <Enlaces><Enlace href={ruta("medios")}>{T.inicio.verMedios}</Enlace></Enlaces>
         </div>
       </section>
@@ -300,34 +300,108 @@ export function Recorrido() {
   );
 }
 
+// El día de la emisión dice «Hoy», y la víspera «Mañana». Se calcula en el navegador de quien mira.
+function Cuando({ fecha }: { fecha: string }) {
+  const escrita = formatearFecha(fecha, IDIOMA);
+  const [texto, setTexto] = useState(escrita);
+  useEffect(() => {
+    const ahora = new Date();
+    const dias = Math.round((new Date(`${fecha}T12:00:00`).getTime() - new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 12).getTime()) / 86400000);
+    if (dias === 0) {
+      setTexto(`${T.medios.hoy}, ${escrita}`);
+    }
+    if (dias === 1) {
+      setTexto(`${T.medios.manana}, ${escrita}`);
+    }
+  }, [fecha, escrita]);
+  return <>{texto}</>;
+}
+
+// El titular tal como se publicó, con una parte subrayada
+function Titular({ item }: { item: Aparicion }) {
+  const entero = item.titular || item.titulo[IDIOMA];
+  const corte = entero.indexOf(item.resalta || "\n");
+  let dentro: ReactNode = entero;
+  if (corte >= 0 && item.resalta) {
+    dentro = <>{entero.slice(0, corte)}<mark>{item.resalta}</mark>{entero.slice(corte + item.resalta.length)}</>;
+  }
+  return <blockquote lang={item.lengua} cite={item.enlace}>{dentro}</blockquote>;
+}
+
+const TELE = APARICIONES.filter((item) => item.tipo === "tv");
+const ESCRITO = APARICIONES.filter((item) => item.tipo !== "tv" && item.tipo !== "redes");
+const REDES = APARICIONES.filter((item) => item.tipo === "redes");
+const PIEZAS = [
+  { archivo: "/prensa/yeray-garrido.jpg", foto: foto("retrato") },
+  { archivo: "/prensa/logo-yg.png", foto: "/prensa/logo-yg.png" },
+  { archivo: "/prensa/bide-plus.jpg", foto: foto("bide-2") },
+  { archivo: "/prensa/gasolinera-plus.jpg", foto: foto("gas-1") },
+];
+
 export function Medios() {
   const uso = useUso();
+  const [copiado, setCopiado] = useState(false);
+  const bio = T.medios.bio(conMiles(sumar(uso, ["bide-plus", "gasolinera-plus"], "visitors")));
+  const copiar = () => {
+    navigator.clipboard.writeText(bio).then(() => setCopiado(true)).catch(() => setCopiado(false));
+  };
   return (
-    <main className="pag">
+    <main className="pag medios">
       <h1>{T.secciones.medios[0]}</h1>
-      <div className="apar">
-        {APARICIONES.map((item, i) => {
-          let marco = "marco fija";
-          if (i === 0) {
-            marco = "marco";
-          }
-          const dentro = (
-            <>
-              {item.imagen && <div className={marco}><Foto src={item.imagen} /></div>}
-              <strong>{item.medio}</strong>
-              <span>{formatearFecha(item.fecha, IDIOMA)}. {item.titulo[IDIOMA]}</span>
+      {TELE.map((item) => (
+        <section key={item.id} className="emision">
+          {item.imagen && <div className="marco"><Foto src={item.imagen} alt={T.inicio.foto} ansiosa /></div>}
+          <div>
+            <p><i aria-hidden="true" /><Cuando fecha={item.fecha} /></p>
+            <h2>{item.medio}</h2>
+            <p>{item.titulo[IDIOMA]}</p>
+            {item.enlace && <Enlaces><Enlace href={item.enlace}>{T.medios.verlo}</Enlace></Enlaces>}
+          </div>
+        </section>
+      ))}
+      {ESCRITO.length > 0 && (
+        <div className="tramo">
+          <h2>{T.medios.enPrensa}</h2>
+          {ESCRITO.map((item) => (
+            <article key={item.id} className="recorte sube">
+              <div>
+                <p className="de"><strong>{item.medio}</strong> {formatearFecha(item.fecha, IDIOMA)}</p>
+                <Titular item={item} />
+                {item.traduccion && <p className="fino">{item.traduccion[IDIOMA]}</p>}
+                {item.enlace && <Enlaces><Enlace href={item.enlace}>{T.medios.leer(item.medio)}</Enlace></Enlaces>}
+              </div>
+              {item.imagen && <figure><div className="marco fija"><Foto src={item.imagen} alt={item.titulo[IDIOMA]} /></div>{item.credito && <figcaption>{item.credito[IDIOMA]}</figcaption>}</figure>}
+            </article>
+          ))}
+        </div>
+      )}
+      {REDES.length > 0 && (
+        <div className="tramo">
+          <h2>{T.medios.redes}</h2>
+          <div className="apar">{REDES.map((item) => (
+            <a key={item.id} href={item.enlace} target="_blank" rel="noopener">
+              {item.imagen && <div className="marco fija"><Foto src={item.imagen} /></div>}
+              <strong>{item.titulo[IDIOMA]}</strong>
+              <span>{formatearFecha(item.fecha, IDIOMA)}</span>
               {item.credito && <small>{item.credito[IDIOMA]}</small>}
-            </>
-          );
-          if (!item.enlace) {
-            return <div key={item.id}>{dentro}</div>;
-          }
-          return <a key={item.id} href={item.enlace} target="_blank" rel="noopener">{dentro}</a>;
-        })}
-      </div>
-      <Nota titulo={T.medios.prensa} texto={T.medios.bio(conMiles(sumar(uso, ["bide-plus", "gasolinera-plus"], "visitors")))}>
-        <Enlace href={`${ruta("contacto")}#prensa`}>{T.medios.entrevista}</Enlace><Enlace href={ruta("proyectos")}>{T.medios.verProyectos}</Enlace>
-      </Nota>
+            </a>
+          ))}</div>
+        </div>
+      )}
+      <section className="kit">
+        <h2>{T.medios.prensa}</h2>
+        <div>
+          <p className="entra">{bio}</p>
+          <Enlaces>
+            <button type="button" className="enl" onClick={copiar} aria-live="polite">{copiado ? T.medios.copiado : T.medios.copiar}</button>
+            <Enlace href={`${ruta("contacto")}#prensa`}>{T.medios.entrevista}</Enlace>
+          </Enlaces>
+        </div>
+        <h3>{T.medios.descargar}</h3>
+        <ul>{PIEZAS.map((pieza, i) => (
+          <li key={pieza.archivo}><a href={pieza.archivo} download><span><Foto src={pieza.foto} /></span>{T.medios.piezas[i]}</a></li>
+        ))}</ul>
+      </section>
     </main>
   );
 }
@@ -361,7 +435,7 @@ export function Servicios() {
       <ul className="hace tramo">{T.servicios.lista.map(([titulo, texto, enlace], i) => (
         <li key={titulo}><h2>{titulo}</h2><div><p>{texto}</p><Enlaces><Enlace href={ruta(SERVICIOS[i])}>{enlace}</Enlace></Enlaces></div></li>
       ))}</ul>
-      <Nota titulo={T.servicios.hablamos} texto={T.servicios.hablamosTexto}><Enlace href={ruta("contacto")}>{T.inicio.escribirme}</Enlace><Enlace href={`${ruta("contacto")}#llamada`}>{T.servicios.reservar}</Enlace></Nota>
+      <Nota titulo={T.servicios.hablamos} texto={T.servicios.hablamosTexto}><Enlace href={ruta("contacto")}>{T.inicio.escribirme}</Enlace><Enlace href={`${ruta("contacto")}#reunion`}>{T.servicios.reservar}</Enlace></Nota>
     </main>
   );
 }
@@ -394,15 +468,15 @@ export function SobreMi() {
   );
 }
 
-// Lo primero es escribir. La llamada queda debajo, para quien la prefiera.
-// «#llamada», «#prensa» y «#aviso» abren la página ya en su sitio.
+// Lo primero es escribir. La reunión queda debajo, para quien la prefiera.
+// «#reunion», «#prensa» y «#aviso» abren la página ya en su sitio.
 export function Contacto() {
   const [abierto, setAbierto] = useState(false);
   const [elegida, setElegida] = useState(0);
   useLayout(() => {
     const mirar = () => {
       const ancla = window.location.hash;
-      if (ancla === "#llamada") {
+      if (ancla === "#reunion") {
         setAbierto(true);
       }
       if (ancla === "#prensa") {
@@ -420,7 +494,7 @@ export function Contacto() {
     <main className="pag contacto">
       <h1>{T.contacto.titulo}</h1>
       <div className="escribe"><Carta key={elegida} elegida={elegida} /><Directas /></div>
-      <section className="hablarlo" id="llamada">
+      <section className="hablarlo" id="reunion">
         <h2>{T.contacto.hablarlo}</h2>
         <div>
           <p className="entra">{T.contacto.hablarloTexto}</p>

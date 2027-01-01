@@ -12,7 +12,7 @@ type Estado = "cargando" | "lista" | "vacia" | "error";
 
 const TEXTOS = {
   es: {
-    titulo: "Reserva una llamada",
+    titulo: "Reserva una reunión",
     entrada: "Media hora, gratis y sin compromiso.",
     cargando: "Mirando mi agenda…",
     vacia: "Ahora mismo no tengo huecos libres. Escríbeme y buscamos uno.",
@@ -40,7 +40,7 @@ const TEXTOS = {
     politica: "Privacidad",
   },
   eu: {
-    titulo: "Deia erreserbatu",
+    titulo: "Bilera bat erreserbatu",
     entrada: "Ordu erdi, doan eta konpromisorik gabe.",
     cargando: "Nire agenda begiratzen…",
     vacia: "Une honetan ez daukat tarte librerik. Idatzi niri eta bilatuko dugu bat.",
@@ -68,7 +68,7 @@ const TEXTOS = {
     politica: "Pribatutasuna",
   },
   en: {
-    titulo: "Book a call",
+    titulo: "Book a meeting",
     entrada: "Half an hour, free and with no strings attached.",
     cargando: "Checking my calendar…",
     vacia: "I have no free slots right now. Write to me and we'll find one.",
