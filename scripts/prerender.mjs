@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createServer } from "vite";
+import { cargador } from "./cargador.mjs";
 import { esquema } from "./esquema.mjs";
 import { CLAVES, IDIOMAS, PROYECTOS, RAIZ, SITIO, ruta } from "./sitio.mjs";
 
@@ -87,33 +88,7 @@ const trasPintar = (html) => {
   if (modulos.length !== 1) {
     throw new Error(`Se esperaba un único script de módulo y hay ${modulos.length}`);
   }
-  const cargador = `<script>(function () {
-  var hecho = false;
-  var cargar = function () {
-    if (hecho) {
-      return;
-    }
-    hecho = true;
-    ${JSON.stringify(precargas)}.forEach(function (ruta) { var enlace = document.createElement("link"); enlace.rel = "modulepreload"; enlace.href = ruta; document.head.appendChild(enlace); });
-    var guion = document.createElement("script");
-    guion.type = "module";
-    guion.src = ${JSON.stringify(modulos[0])};
-    document.head.appendChild(guion);
-  };
-  setTimeout(cargar, 2500);
-  var tipos = [];
-  if (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) {
-    tipos = PerformanceObserver.supportedEntryTypes;
-  }
-  var tipo = ["largest-contentful-paint", "paint"].filter(function (posible) { return tipos.indexOf(posible) !== -1; })[0];
-  if (!tipo) {
-    requestAnimationFrame(function () { setTimeout(cargar); });
-    return;
-  }
-  var observador = new PerformanceObserver(function () { observador.disconnect(); setTimeout(cargar); });
-  observador.observe({ type: tipo, buffered: true });
-})();</script>`;
-  return html.replace(MODULO, "").replace(PRECARGA, "").replace("</body>", `${cargador}\n</body>`);
+  return html.replace(MODULO, "").replace(PRECARGA, "").replace("</body>", () => `${cargador(modulos[0], precargas, SITIO.correo)}\n</body>`);
 };
 
 const plantillas = {
