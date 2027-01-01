@@ -11,6 +11,48 @@ export const quieto = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 type Entrada = { inicio: HTMLElement; escena: HTMLElement; letras: SVGElement; ventana: HTMLElement; dentro: HTMLElement; firma: HTMLElement; titular: HTMLElement };
 
+// El carrete se desliza con el dedo, con la rueda o arrastrando con el ratón. Desde ese momento ya no se mueve solo.
+const soltar = (tira: HTMLElement) => {
+  let desde = 0;
+  let base = 0;
+  let coger = false;
+  const libre = () => tira.classList.add("suelto");
+  tira.addEventListener("touchmove", libre, { passive: true });
+  tira.addEventListener("keydown", libre);
+  tira.addEventListener(
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        libre();
+      }
+    },
+    { passive: true },
+  );
+  tira.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) {
+      return;
+    }
+    coger = true;
+    desde = e.clientX;
+    base = tira.scrollLeft;
+    tira.setPointerCapture(e.pointerId);
+  });
+  tira.addEventListener("pointermove", (e) => {
+    if (!coger) {
+      return;
+    }
+    libre();
+    tira.classList.add("cogido");
+    tira.scrollLeft = base - (e.clientX - desde);
+  });
+  const dejar = () => {
+    coger = false;
+    tira.classList.remove("cogido");
+  };
+  tira.addEventListener("pointerup", dejar);
+  tira.addEventListener("pointercancel", dejar);
+};
+
 export const arrancar = () => {
   const cabecera = $("#cabecera")!;
   const marca = $("#marca")!;
@@ -59,6 +101,9 @@ export const arrancar = () => {
     const hitos = $$(".linea-t > li:not(.hecho)");
     testigos = $$(".testigo img").map((img) => ({ img, hito: hitos[Number(img.dataset.hito)] }));
     rollo = $(".rollo ul");
+    if (rollo) {
+      soltar(rollo);
+    }
     $$(".marco, .sube").forEach((e) => vigia.observe(e));
     Y = window.scrollY;
     sucio = true;
@@ -181,12 +226,11 @@ export const arrancar = () => {
       }
     });
     testigos.forEach(({ img }, i) => img.classList.toggle("on", i === quien));
-    // El carrete de fotos pasa de lado mientras se baja
-    if (rollo && !sinMover) {
+    // El carrete de fotos pasa de lado mientras se baja, hasta que alguien lo mueve con la mano
+    if (rollo && !sinMover && !rollo.classList.contains("suelto")) {
       const b = rollo.parentElement!.getBoundingClientRect();
       if (b.bottom > -80 && b.top < h + 80) {
-        const sobra = Math.max(0, rollo.scrollWidth - window.innerWidth);
-        rollo.style.transform = `translateX(${(-sobra * tope((h - b.top) / (h + b.height))).toFixed(1)}px)`;
+        rollo.scrollLeft = (rollo.scrollWidth - rollo.clientWidth) * tope((h - b.top) / (h + b.height));
       }
     }
     if (via) {

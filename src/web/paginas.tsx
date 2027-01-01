@@ -180,7 +180,7 @@ export function Inicio() {
 
       <section className="rollo">
         <div><h2>{T.sobre.fotosTitulo}</h2><Enlace href={ruta("ygarchive")}>{T.sobre.verFotos}</Enlace></div>
-        <ul>{FOTOS.filter((f) => f.portada).map((f) => <li key={f.imagen} className={f.forma}><Foto src={f.imagen} alt={loc(f.pie)} /></li>)}</ul>
+        <ul tabIndex={0} aria-label={T.sobre.fotosTitulo}>{FOTOS.filter((f) => f.portada).map((f) => <li key={f.imagen} className={f.forma}><Foto src={f.imagen} alt={loc(f.pie)} /></li>)}</ul>
       </section>
 
       <section className="oscura" data-claro="">
