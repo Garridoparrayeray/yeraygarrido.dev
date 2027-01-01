@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useAtras } from "./atras";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { IDIOMA, IDIOMAS, loc } from "./idioma";
@@ -16,7 +17,9 @@ const MENU = PAGINAS.filter((opcion) => opcion.menu);
 
 export default function App({ inicial }: { inicial: string }) {
   const [abierto, setAbierto] = useState(false);
-  const clave = useNavegacion(inicial, useCallback(() => setAbierto(false), []));
+  const cerrar = useCallback(() => setAbierto(false), []);
+  const clave = useNavegacion(inicial, cerrar);
+  useAtras(abierto, cerrar);
 
   // Con el menú del móvil abierto, la página de debajo no se mueve y Escape lo cierra
   useEffect(() => {

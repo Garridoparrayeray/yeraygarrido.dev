@@ -31,7 +31,7 @@ main:focus { outline: 0; }
 .sr, .trampa { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 h2 { font-weight: 800; font-size: clamp(40px, 5.2vw, 92px); line-height: .94; letter-spacing: var(--junta); }
-.entra { font-weight: 500; font-size: clamp(23px, 2.35vw, 39px); line-height: 1.2; letter-spacing: -.03em; max-width: 23em; }
+.entra { text-wrap: pretty; font-weight: 500; font-size: clamp(23px, 2.35vw, 39px); line-height: 1.2; letter-spacing: -.03em; max-width: 23em; }
 .fino { margin-top: 16px; color: var(--gris); max-width: 38em; }
 .enl, .con a, .pieweb a, nav > a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 0 no-repeat; transition: background-size .5s var(--sale); }
 nav > a[aria-current] { background-size: 100% 1.5px; }
@@ -116,19 +116,19 @@ nav > a[aria-current] { background-size: 100% 1.5px; }
 .firma span { text-wrap: balance; }
 @keyframes asoma { from { opacity: 0; } }
 .titular { position: absolute; left: var(--m); font-weight: 800; line-height: .96; letter-spacing: var(--junta); }
-/* En el ordenador la foto se ve entera, en un marco a la derecha, y el titular se apoya en su base */
-@media (min-width: 861px) {
+/* En el ordenador, y en el móvil tumbado, la foto va en un marco a la derecha y el titular se apoya en su base */
+@media (min-width: 861px), (max-height: 480px) {
   .escena { --ancho: min(57vw, 72svh * var(--f)); --alto: calc(var(--ancho) / var(--f)); --tope: calc(var(--pantalla) + 53svh - var(--alto) / 2); --lado: var(--m); }
   .titular { width: calc(100vw - var(--m) * 2 - var(--ancho) - 2vw); bottom: calc(100% - var(--tope) - var(--alto)); font-size: min(5vw, 11svh); }
 }
 .linea { display: block; overflow: hidden; padding: 0 .06em .1em 0; margin-bottom: -.1em; }
-.linea > span { display: block; transform: translateY(112%); transition: transform 1.1s var(--sale); }
+.linea > span { display: block; text-wrap: balance; transform: translateY(112%); transition: transform 1.1s var(--sale); }
 .linea:nth-child(2) > span { transition-delay: .09s; }
 .ver .linea > span { transform: none; }
 
 /* ---------- Portada ---------- */
 .total { padding: 17vh var(--m) 19vh; }
-.enorme { position: relative; font-weight: 800; font-size: 29vw; line-height: .8; letter-spacing: -.075em; margin-left: -.05em; white-space: nowrap; }
+.enorme { position: relative; font-weight: 800; font-size: 29vw; line-height: .8; letter-spacing: -.05em; margin-left: -.05em; white-space: nowrap; }
 .confian { margin-top: 44px; font-weight: 800; font-size: clamp(34px, 5.2vw, 90px); line-height: .96; letter-spacing: var(--junta); }
 .con { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 44px; margin-top: 9vh; padding-top: 24px; border-top: 1.5px solid var(--raya); }
 .con span { color: var(--gris); margin-right: auto; }
@@ -431,6 +431,15 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
 .pieweb p a { font-size: 17px; }
 
 /* ---------- Móvil ---------- */
+/* El móvil de pie: la foto, a todo el ancho bajo la cabecera, y el titular debajo */
+@media (max-width: 860px) and (min-height: 481px) {
+  .logo-fijo { top: 46%; width: min(80vw, 95svh); }
+  .escena { --letra: min(12.6vw, 7svh); --ancho: 100vw; --alto: min(100vw / var(--fm), 100svh - 104px - var(--letra) * 3); --tope: calc(var(--pantalla) + 62px); --lado: 0px; }
+  .dentro img { object-position: 50% 30%; }
+  .firma { flex-direction: column; gap: 2px; font-size: 19px; }
+  .titular { top: calc(var(--tope) + var(--alto) + 22px); right: 20px; font-size: var(--letra); }
+}
+
 @media (max-width: 860px) {
   :root { --m: 20px; }
   body { font-size: 17.5px; }
@@ -447,12 +456,6 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .idiomas { gap: 26px; margin: 22px 0 0; font-size: 19px; }
 
   #inicio { height: 300vh; }
-  .logo-fijo { top: 46%; width: min(80vw, 95svh); }
-  /* La foto, a todo el ancho bajo la cabecera, y el titular debajo */
-  .escena { --letra: min(12.6vw, 7svh); --ancho: 100vw; --alto: min(100vw / var(--fm), 100svh - 104px - var(--letra) * 3); --tope: calc(var(--pantalla) + 62px); --lado: 0px; }
-  .dentro img { object-position: 50% 30%; }
-  .firma { flex-direction: column; gap: 2px; font-size: 19px; }
-  .titular { top: calc(var(--tope) + var(--alto) + 22px); right: 20px; font-size: var(--letra); }
   .total { padding: 84px 20px 92px; }
   .confian { margin-top: 22px; }
   .con { gap: 0 26px; margin-top: 40px; }
@@ -484,7 +487,7 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
 
   .pag { padding: 104px 20px 84px; }
   .pag h1 { font-size: min(15.4vw, 72px); }
-  .pag h1.largo, .camino h1.largo { font-size: min(14.4vw, 64px); }
+  .pag h1.largo, .camino h1.largo { font-size: min(13.2vw, 64px); }
   .tramo { padding-top: 80px; }
   .que { gap: 16px; }
   .tramo > h2 { margin-bottom: 30px; }
@@ -517,7 +520,10 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .lamina.familia { height: auto; padding: 50px 20px 40px; }
   .lamina.ancha { height: 74vw; }
   .lamina .web { left: 20px; right: 20px; top: 26px; }
-  .cifras { gap: 26px 34px; padding-top: 54px; }
+  .cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; padding-top: 54px; }
+  .cifras b { font-size: min(11.6vw, 54px); }
+  /* Más sitio para el dedo, sin mover el texto */
+  .enl.chico { padding: 10px 0; margin: -10px 0; background-origin: content-box; background-clip: content-box; }
   .directo { margin: 50px -20px 0; padding: 24px 20px; }
   /* Qué hace: una tarjeta por función, que también se pasan con el dedo */
   .hace-app ol { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
@@ -548,7 +554,7 @@ figcaption { margin-top: 12px; font-size: 16px; line-height: 1.35; color: var(--
   .apar { gap: 44px; }
   .barras li { grid-template-columns: minmax(0, 1fr); }
   .fotos { --base: 36vw; }
-  .barras i { height: 64px; font-size: 27px; padding-right: 9px; }
+  .barras i { height: 64px; font-size: min(5.6vw, 27px); padding-right: 5px; }
   .yo .marco { order: -1; }
   .escribe { grid-template-columns: minmax(0, 1fr); }
   .escribe { padding-top: 46px; }

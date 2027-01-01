@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as Puntero } from "react";
 import { flushSync } from "react-dom";
+import { useAtras } from "./atras";
 import { T } from "./textos";
 
 // Las fotos se abren a pantalla completa al tocarlas: crecen desde su sitio y se pasan con el dedo o con las flechas.
@@ -25,6 +26,7 @@ export function Visor() {
   const foto = useRef<HTMLImageElement>(null);
   const [fotos, setFotos] = useState<Abierta[]>([]);
   const [cual, setCual] = useState(0);
+  const [abierto, setAbierto] = useState(false);
   const toque = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export function Visor() {
         setCual(lista.indexOf(el));
       });
       dialogo.showModal();
+      setAbierto(true);
       const img = foto.current;
       if (!img || quieto()) {
         return;
@@ -112,7 +115,9 @@ export function Visor() {
       img.getAnimations().forEach((a) => a.cancel());
     }
     dialogo.close();
+    setAbierto(false);
   };
+  useAtras(abierto, cerrar);
 
   const coger = (e: Puntero) => {
     toque.current = { x: e.clientX, y: e.clientY };
