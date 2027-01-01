@@ -209,7 +209,13 @@ export const arrancar = () => {
           img.style.transform = `translateY(${(-15.2 * tope((h - b.top) / (h + b.height))).toFixed(2)}%)`;
         }
       });
+      const estrecho = window.innerWidth <= 860;
       moviles.forEach((m) => {
+        // En el móvil las pantallas se pasan con el dedo: quietas, para no estorbar
+        if (estrecho && m.parentElement!.className === "carril") {
+          m.style.transform = "";
+          return;
+        }
         const b = m.parentElement!.getBoundingClientRect();
         if (b.bottom > -80 && b.top < h + 80) {
           m.style.transform = `translateY(${((0.5 - tope((h - b.top) / (h + b.height))) * -70).toFixed(1)}px) rotate(${(sx * 2.4).toFixed(2)}deg)`;

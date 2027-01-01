@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { T } from "./textos";
-import { ruta, type ClaveProyecto } from "./rutas";
+import { IDIOMA, ruta, type ClaveProyecto } from "./rutas";
+
+export const GASTRO = { es: "https://gastro.plusa.es/es", eu: "https://gastro.plusa.es/", en: "https://gastro.plusa.es/en" }[IDIOMA];
 
 // El logo de Plusa: cuatro piezas que forman un «+», una por cada app de la familia
 export type Pieza = "movilidad" | "energia" | "hosteleria" | "empresas";
-const PIEZAS: { clave: Pieza; app: string; pagina?: ClaveProyecto; color: string; x: number; y: number; w: number; h: number }[] = [
+const PIEZAS: { clave: Pieza; app: string; pagina?: ClaveProyecto; fuera?: string; color: string; x: number; y: number; w: number; h: number }[] = [
   { clave: "movilidad", app: "Bide+", pagina: "bideplus", color: "#3fb68b", x: -210, y: -52, w: 148, h: 104 },
   { clave: "energia", app: "Gasolinera+", pagina: "gasolinera-plus", color: "#ff7a1a", x: 62, y: -52, w: 148, h: 104 },
-  { clave: "hosteleria", app: "Gastro+", color: "#e2577c", x: -52, y: 62, w: 104, h: 148 },
+  { clave: "hosteleria", app: "Gastro+", fuera: GASTRO, color: "#e2577c", x: -52, y: 62, w: 104, h: 148 },
   { clave: "empresas", app: "Gastro+ Business", color: "#f5f3ee", x: -52, y: -210, w: 104, h: 148 },
 ];
 
 // Sin «encendida» van las cuatro a color. Con ella, solo esa: es lo que hace el logo dentro de cada app.
-export function Rotor({ encendida, color, vueltas = 0, clase = "" }: { encendida?: Pieza | null; color?: string; vueltas?: number; clase?: string }) {
+export function Rotor({ encendida, color, vueltas = 0, clase = "", apagada = 0.13 }: { encendida?: Pieza | null; color?: string; vueltas?: number; clase?: string; apagada?: number }) {
   return (
     <svg className={`rotor ${clase}`} viewBox="-216 -216 432 432" aria-hidden="true">
       <g className="solo">
@@ -22,7 +24,7 @@ export function Rotor({ encendida, color, vueltas = 0, clase = "" }: { encendida
             let opacidad = 1;
             if (encendida && encendida !== p.clave) {
               relleno = "currentColor";
-              opacidad = 0.13;
+              opacidad = apagada;
             } else if (encendida && color) {
               relleno = color;
             }
@@ -51,10 +53,13 @@ export function Rueda() {
       <button type="button" aria-label={T.plusa.girar} onClick={() => setVueltas(vueltas + 1)}><Rotor encendida={encendida} vueltas={vueltas} /></button>
       <ul>
         {PIEZAS.map((p) => {
-          const dentro = <><i style={{ background: p.color }} /><strong><Nombre de={p.app} /></strong>{!p.pagina && <span>{T.proyectos.pronto}</span>}</>;
+          const dentro = <><i style={{ background: p.color }} /><strong><Nombre de={p.app} /></strong>{!p.pagina && !p.fuera && <span>{T.proyectos.pronto}</span>}</>;
           const senalar = { onPointerEnter: () => setEncendida(p.clave), onFocus: () => setEncendida(p.clave), onBlur: () => setEncendida(null) };
           if (p.pagina) {
             return <li key={p.clave}><a href={ruta(p.pagina)} {...senalar}>{dentro}</a></li>;
+          }
+          if (p.fuera) {
+            return <li key={p.clave}><a href={p.fuera} target="_blank" rel="noopener" {...senalar}>{dentro}</a></li>;
           }
           return <li key={p.clave}><p {...senalar}>{dentro}</p></li>;
         })}
